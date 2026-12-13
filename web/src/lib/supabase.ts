@@ -1,7 +1,22 @@
 import { createClient } from '@supabase/supabase-js';
 
-const url = import.meta.env.VITE_SUPABASE_URL ?? 'http://127.0.0.1:54321';
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY ?? 'public-anon-key';
+// `||`, not `??`: a build variable set but left empty arrives as "" and would crash createClient (blank page).
+const live = (import.meta.env.VITE_DATA || 'demo') !== 'demo';
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const rawKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+const url = rawUrl || 'http://127.0.0.1:54321';
+const anonKey = rawKey || 'public-anon-key';
+
+/** Live build without its Supabase settings: main.tsx shows this instead of a blank page. */
+export const configProblem: string | null = !live
+  ? null
+  : !rawUrl
+    ? 'VITE_SUPABASE_URL is missing or empty in this build.'
+    : !/^https?:\/\//.test(rawUrl)
+      ? 'VITE_SUPABASE_URL must start with https://'
+      : !rawKey
+        ? 'VITE_SUPABASE_ANON_KEY is missing or empty in this build.'
+        : null;
 
 export const supabase = createClient(url, anonKey, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
