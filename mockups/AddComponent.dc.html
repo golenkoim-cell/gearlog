@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add component and reminder rule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+input{font:500 15px Inter,sans-serif;color:#F4F5F7}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:15px">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+      <a href="Bike.dc.html" style="font-size:15px;color:#9BA1AB;font-weight:500;width:64px">Cancel</a>
+      <h1 style="margin:0;font-size:17px;font-weight:700">Add component</h1>
+      <span style="width:64px"></span>
+    </div>
+
+    <button style="height:52px;border-radius:16px;border:none;background:#16181C;color:#F4F5F7;display:flex;align-items:center;gap:12px;padding:0 14px;font:500 15px Inter,sans-serif;cursor:pointer">
+      <span style="color:#9BA1AB">On bike</span><span style="flex:1;text-align:left;font-weight:700">ENVE Fray</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9BA1AB" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Start from a template</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{templates}}" as="item" hint-placeholder-count="9">
+          <sc-if value="{{item.selected}}" hint-placeholder-val="{{ false }}">
+            <button aria-pressed="true" onClick="{{item.pick}}" style="height:40px;padding:0 14px;border-radius:20px;border:1px solid #D4FF3A;background:#D4FF3A;color:#0B0C0E;font:700 13px Inter,sans-serif;cursor:pointer">{{item.label}}</button>
+          </sc-if>
+          <sc-if value="{{item.idle}}" hint-placeholder-val="{{ true }}">
+            <button aria-pressed="false" onClick="{{item.pick}}" style="height:40px;padding:0 14px;border-radius:20px;border:1px solid #2A2E35;background:transparent;color:#C9CDD3;font:600 13px Inter,sans-serif;cursor:pointer">{{item.label}}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Track wear by</span>
+      <div role="radiogroup" aria-label="Track wear by" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));background:#16181C;border-radius:14px;padding:4px">
+        <sc-for list="{{triggers}}" as="tr" hint-placeholder-count="4">
+          <sc-if value="{{tr.selected}}" hint-placeholder-val="{{ false }}">
+            <button role="radio" aria-checked="true" onClick="{{tr.pick}}" style="height:38px;border:none;border-radius:10px;background:#2A2E35;color:#F4F5F7;font:700 13px Inter,sans-serif;cursor:pointer">{{tr.label}}</button>
+          </sc-if>
+          <sc-if value="{{tr.idle}}" hint-placeholder-val="{{ true }}">
+            <button role="radio" aria-checked="false" onClick="{{tr.pick}}" style="height:38px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif;cursor:pointer">{{tr.label}}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background:#16181C;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:12px;color:#9BA1AB;font-weight:600">Replace every</span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;letter-spacing:-0.4px">{{interval}}</span>
+        </div>
+        <button aria-label="Decrease interval" style="width:44px;height:44px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;font:600 22px Inter,sans-serif;cursor:pointer">−</button>
+        <button aria-label="Increase interval" style="width:44px;height:44px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;font:600 22px Inter,sans-serif;cursor:pointer">+</button>
+      </div>
+      <span style="font-size:13px;color:#9BA1AB;line-height:1.4">{{hint}}</span>
+      <div style="display:flex;align-items:center;gap:8px;border-top:1px solid #23262C;padding-top:14px">
+        <span style="flex:1;font-size:14px;font-weight:600">Remind me at</span>
+        <button aria-pressed="false" style="height:34px;padding:0 12px;border-radius:10px;border:none;background:#1F2228;color:#C9CDD3;font:600 13px Inter,sans-serif">80%</button>
+        <button aria-pressed="true" style="height:34px;padding:0 12px;border-radius:10px;border:none;background:#F4F5F7;color:#0B0C0E;font:700 13px Inter,sans-serif">90%</button>
+        <button aria-pressed="false" style="height:34px;padding:0 12px;border-radius:10px;border:none;background:#1F2228;color:#C9CDD3;font:600 13px Inter,sans-serif">Due</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Installed on
+        <input value="15 Nov 2026" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#16181C;padding:0 12px;box-sizing:border-box;width:100%">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Already used
+        <input value="Count from rides" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#16181C;padding:0 12px;box-sizing:border-box;width:100%">
+      </label>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:#0B0C0E;border-top:1px solid #1F2228">
+    <a href="Bike.dc.html" style="height:54px;border-radius:16px;background:#D4FF3A;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">{{cta}}</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { t: 'sealant', trig: null };
+}
+renderVals() {
+const T = [
+{ id: 'chain', label: 'Chain', km: '3,000 km', h: '120 h', cal: '12 months', def: 'km' },
+{ id: 'cassette', label: 'Cassette', km: '9,000 km', h: '360 h', cal: '24 months', def: 'km' },
+{ id: 'sealant', label: 'Tubeless sealant', km: '3,000 km', h: '100 h', cal: '3 months', def: 'cal' },
+{ id: 'pads', label: 'Brake pads', km: '2,000 km', h: '80 h', cal: '12 months', def: 'km' },
+{ id: 'tyre', label: 'Tyre', km: '4,000 km', h: '160 h', cal: '24 months', def: 'km' },
+{ id: 'fork', label: 'Fork service', km: '2,500 km', h: '50 h', cal: '12 months', def: 'h' },
+{ id: 'shock', label: 'Shock service', km: '2,500 km', h: '50 h', cal: '12 months', def: 'h' },
+{ id: 'tape', label: 'Bar tape', km: '10,000 km', h: '400 h', cal: '12 months', def: 'cal' },
+{ id: 'cables', label: 'Cables', km: '8,000 km', h: '320 h', cal: '12 months', def: 'cal' }
+];
+const HINTS = {
+km: 'Counts every synced kilometre ridden on this bike.',
+h: 'Counts moving time — the right clock for suspension.',
+cal: 'Counts days, ridden or not. Sealant dries out even in storage.',
+either: 'Whichever limit comes first triggers the reminder.'
+};
+const t = T.find((x) => x.id === this.state.t) || T[2];
+const trig = this.state.trig || t.def;
+const interval = trig === 'either' ? t.cal + ' or ' + t.km : t[trig];
+const templates = T.map((x) => ({
+label: x.label,
+selected: x.id === t.id,
+idle: x.id !== t.id,
+pick: () => this.setState({ t: x.id, trig: null })
+}));
+const triggers = [['km', 'Km'], ['h', 'Hours'], ['cal', 'Date'], ['either', 'Either']].map(([id, label]) => ({
+label,
+selected: id === trig,
+idle: id !== trig,
+pick: () => this.setState({ trig: id })
+}));
+return { templates, triggers, interval, hint: HINTS[trig], cta: 'Add ' + t.label.toLowerCase() };
+}
+}
+</script>
+</body>
+</html>

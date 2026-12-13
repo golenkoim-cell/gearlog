@@ -1,0 +1,9 @@
+# Cloudflare Pages response headers (copied to dist/ by Vite).
+# sw.js and the manifest must revalidate so installed PWAs pick up new versions.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+# Vite emits content-hashed files here; safe to cache forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

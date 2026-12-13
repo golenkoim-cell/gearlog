@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect Strava and Garmin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:58px 20px 0;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;align-items:center;gap:14px;height:44px">
+      <div aria-label="Step 2 of 3" style="flex:1;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
+        <span style="height:4px;border-radius:2px;background:#D4FF3A"></span>
+        <span style="height:4px;border-radius:2px;background:#D4FF3A"></span>
+        <span style="height:4px;border-radius:2px;background:#2A2E35"></span>
+      </div>
+      <a href="Main.dc.html" style="font-size:15px;color:#9BA1AB;font-weight:500;padding:12px 0">Skip</a>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;letter-spacing:-0.6px;line-height:1.1">Connect your rides</h1>
+      <p style="margin:0;font-size:15px;line-height:1.5;color:#9BA1AB">Every ride ages your parts automatically — distance, moving time and the bike you rode. Read-only, nothing is ever posted.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:#16181C;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;border:1px solid rgba(212,255,58,0.35)">
+        <span style="width:46px;height:46px;border-radius:14px;background:#FC4C02;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">S</span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">Strava</span><span style="font-size:12px;color:#9BA1AB">4 bikes found · 1,286 rides imported</span></div>
+        <span style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:#D4FF3A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Connected</span>
+      </div>
+      <div style="background:#16181C;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px">
+        <span style="width:46px;height:46px;border-radius:14px;background:#F4F5F7;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">G</span>
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">Garmin Connect</span><span style="font-size:12px;color:#9BA1AB">Rides from Edge &amp; watches</span></div>
+        <button style="height:40px;padding:0 16px;border-radius:12px;border:none;background:#D4FF3A;color:#0B0C0E;font:700 14px Inter,sans-serif;cursor:pointer">Connect</button>
+      </div>
+      <button style="align-self:flex-start;border:none;background:none;padding:6px 0;color:#C9CDD3;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer">No tracker? Log kilometres manually</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">How rides count</span>
+      <div style="background:#16181C;border-radius:18px;padding:0 14px">
+        <div style="display:flex;align-items:center;gap:12px;height:62px;border-bottom:1px solid #23262C">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Match bikes by Strava gear</span><span style="font-size:12px;color:#9BA1AB">Rides land on the right bike by themselves</span></div>
+          <button role="switch" aria-checked="true" aria-label="Match bikes by Strava gear" style="width:52px;height:32px;border-radius:16px;border:none;background:#D4FF3A;position:relative;flex-shrink:0"><span style="position:absolute;right:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#0B0C0E"></span></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;height:62px;border-bottom:1px solid #23262C">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Indoor rides wear drivetrain only</span><span style="font-size:12px;color:#9BA1AB">Trainer km skip tyres and sealant</span></div>
+          <button role="switch" aria-checked="true" aria-label="Indoor rides wear drivetrain only" style="width:52px;height:32px;border-radius:16px;border:none;background:#D4FF3A;position:relative;flex-shrink:0"><span style="position:absolute;right:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#0B0C0E"></span></button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;height:62px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Backfill past rides</span><span style="font-size:12px;color:#9BA1AB">Age parts from their install date</span></div>
+          <button role="switch" aria-checked="false" aria-label="Backfill past rides" style="width:52px;height:32px;border-radius:16px;border:none;background:#2A2E35;position:relative;flex-shrink:0"><span style="position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#9BA1AB"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:#0B0C0E">
+    <a href="Rides.dc.html" style="height:54px;border-radius:16px;background:#D4FF3A;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">Continue · map your bikes</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

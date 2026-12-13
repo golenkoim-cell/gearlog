@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log replacement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+input{font:500 15px Inter,sans-serif;color:#F4F5F7}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#050506;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div aria-hidden="true" style="position:absolute;left:10px;right:10px;top:46px;height:60px;border-radius:24px 24px 0 0;background:#111215"></div>
+
+  <div style="position:absolute;left:0;right:0;top:58px;bottom:0;background:#16181C;border-radius:28px 28px 0 0;padding:8px 20px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <span aria-hidden="true" style="width:38px;height:5px;border-radius:3px;background:#3A3F48;align-self:center"></span>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:36px">
+      <a href="Component.dc.html" style="font-size:15px;color:#9BA1AB;font-weight:500;width:60px">Cancel</a>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <h1 style="margin:0;font-size:17px;font-weight:700">Log service</h1>
+        <span style="font-size:12px;color:#9BA1AB">Chain · ENVE Fray</span>
+      </div>
+      <span style="width:60px"></span>
+    </div>
+
+    <div role="radiogroup" aria-label="What did you do" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));background:#0B0C0E;border-radius:14px;padding:4px">
+      <button role="radio" aria-checked="true" style="height:36px;border:none;border-radius:10px;background:#D4FF3A;color:#0B0C0E;font:700 13px Inter,sans-serif">Replace</button>
+      <button role="radio" aria-checked="false" style="height:36px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Upgrade</button>
+      <button role="radio" aria-checked="false" style="height:36px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Service</button>
+      <button role="radio" aria-checked="false" style="height:36px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Check</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Date
+        <input value="Today, 7 Dec" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#0B0C0E;padding:0 12px;box-sizing:border-box;width:100%">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Bike odometer
+        <span style="position:relative;display:block">
+          <input value="8,412 km" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#0B0C0E;padding:0 12px;box-sizing:border-box;width:100%">
+          <span style="position:absolute;right:8px;top:12px;font-size:10px;font-weight:700;color:#0B0C0E;background:#D4FF3A;padding:4px 6px;border-radius:6px">AUTO</span>
+        </span>
+      </label>
+    </div>
+
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">New part
+      <input value="SRAM Rival 12-speed chain" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#0B0C0E;padding:0 12px;box-sizing:border-box;width:100%">
+    </label>
+
+    <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+      <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Cost
+        <input value="€ 42.00" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#0B0C0E;padding:0 12px;box-sizing:border-box;width:100%">
+      </label>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Done by
+        <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));height:46px;background:#0B0C0E;border:1px solid #2A2E35;border-radius:12px;padding:3px;box-sizing:border-box">
+          <button aria-pressed="true" style="border:none;border-radius:9px;background:#2A2E35;color:#F4F5F7;font:600 13px Inter,sans-serif">Me</button>
+          <button aria-pressed="false" style="border:none;border-radius:9px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Shop</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="flex:1;font-size:12px;font-weight:600;color:#9BA1AB;line-height:1.35">Old chain goes to</span>
+      <div role="radiogroup" aria-label="Old chain goes to" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));width:228px;height:42px;background:#0B0C0E;border:1px solid #2A2E35;border-radius:12px;padding:3px;box-sizing:border-box">
+        <button role="radio" aria-checked="false" style="border:none;border-radius:9px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Parts bin</button>
+        <button role="radio" aria-checked="false" style="border:none;border-radius:9px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Sold</button>
+        <button role="radio" aria-checked="true" style="border:none;border-radius:9px;background:#2A2E35;color:#F4F5F7;font:600 13px Inter,sans-serif">Scrap</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <button aria-label="Add photo" style="width:72px;height:72px;border-radius:14px;border:1.5px dashed #3A3F48;background:transparent;color:#9BA1AB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 11px Inter,sans-serif;cursor:pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>Photo</button>
+      <button aria-label="Add receipt" style="width:72px;height:72px;border-radius:14px;border:1.5px dashed #3A3F48;background:transparent;color:#9BA1AB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:600 11px Inter,sans-serif;cursor:pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Receipt</button>
+      <div style="flex:1;display:flex;align-items:center;font-size:12px;color:#9BA1AB;line-height:1.45">Snap the box or receipt — model and price fill in automatically.</div>
+    </div>
+
+    <div style="background:#0B0C0E;border-radius:16px;padding:0 14px">
+      <div style="display:flex;align-items:center;gap:12px;height:60px;border-bottom:1px solid #1F2228">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Reset wear counter</span><span style="font-size:12px;color:#9BA1AB">Next reminder at 11,412 km</span></div>
+        <button role="switch" aria-checked="true" aria-label="Reset wear counter" style="width:52px;height:32px;border-radius:16px;border:none;background:#D4FF3A;position:relative;cursor:pointer"><span style="position:absolute;right:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#0B0C0E"></span></button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;height:60px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Also check cassette</span><span style="font-size:12px;color:#9BA1AB">Adds a quick inspection task</span></div>
+        <button role="switch" aria-checked="false" aria-label="Also check cassette" style="width:52px;height:32px;border-radius:16px;border:none;background:#2A2E35;position:relative;cursor:pointer"><span style="position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#9BA1AB"></span></button>
+      </div>
+    </div>
+
+    <a href="Bike.dc.html" style="height:54px;border-radius:16px;background:#D4FF3A;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin-top:auto">Save service</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

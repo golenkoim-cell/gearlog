@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add bike</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+input{font:500 15px Inter,sans-serif;color:#F4F5F7}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:44px">
+      <a href="Main.dc.html" style="font-size:15px;color:#9BA1AB;font-weight:500;width:64px">Cancel</a>
+      <h1 style="margin:0;font-size:17px;font-weight:700">New bike</h1>
+      <span style="width:64px"></span>
+    </div>
+
+    <button style="height:88px;border-radius:22px;border:1.5px dashed #3A3F48;background:#111215;color:#9BA1AB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:600 14px Inter,sans-serif;cursor:pointer">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>
+      Add a photo of your bike
+    </button>
+
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Name
+      <input value="Hardtail build" style="height:48px;border-radius:12px;border:1px solid #2A2E35;background:#16181C;padding:0 12px;box-sizing:border-box;width:100%">
+    </label>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:12px;font-weight:600;color:#9BA1AB">Type</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button aria-pressed="false" style="height:38px;padding:0 14px;border-radius:19px;border:1px solid #2A2E35;background:transparent;color:#C9CDD3;font:600 13px Inter,sans-serif">Road</button>
+        <button aria-pressed="false" style="height:38px;padding:0 14px;border-radius:19px;border:1px solid #2A2E35;background:transparent;color:#C9CDD3;font:600 13px Inter,sans-serif">Gravel</button>
+        <button aria-pressed="true" style="height:38px;padding:0 14px;border-radius:19px;border:1px solid #D4FF3A;background:#D4FF3A;color:#0B0C0E;font:700 13px Inter,sans-serif">Mountain</button>
+        <button aria-pressed="false" style="height:38px;padding:0 14px;border-radius:19px;border:1px solid #2A2E35;background:transparent;color:#C9CDD3;font:600 13px Inter,sans-serif">Commute</button>
+      </div>
+    </div>
+
+    <div style="background:#16181C;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:15px;font-weight:700">Purchase</span>
+        <span style="font-size:12px;color:#9BA1AB">Starts your cost per day and per km</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Price paid
+          <input value="€ 3,900" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#0B0C0E;padding:0 12px;box-sizing:border-box;width:100%">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:#9BA1AB">Date bought
+          <input value="7 Dec 2026" style="height:46px;border-radius:12px;border:1px solid #2A2E35;background:#0B0C0E;padding:0 12px;box-sizing:border-box;width:100%">
+        </label>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;border-top:1px solid #23262C;padding-top:12px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Built from parts</span><span style="font-size:12px;color:#9BA1AB">Add frame, wheels, groupset one by one</span></div>
+        <button role="switch" aria-checked="false" aria-label="Built from parts" style="width:52px;height:32px;border-radius:16px;border:none;background:#2A2E35;position:relative;flex-shrink:0"><span style="position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#9BA1AB"></span></button>
+      </div>
+    </div>
+
+    <div style="background:#16181C;border-radius:18px;padding:0 14px">
+      <div style="display:flex;align-items:center;gap:12px;height:62px;border-bottom:1px solid #23262C">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Strava gear</span><span style="font-size:12px;color:#9BA1AB">Odometer fills in from Strava</span></div>
+        <span style="font-size:14px;color:#9BA1AB">Choose</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;height:62px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px;font-weight:600">Starter parts</span><span style="font-size:12px;color:#9BA1AB">Chain, cassette, tyres, sealant, pads, fork…</span></div>
+        <span style="font-size:14px;font-weight:600;color:#D4FF3A">10 added</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:#0B0C0E;border-top:1px solid #1F2228">
+    <a href="BikeCost.dc.html" style="height:54px;border-radius:16px;background:#D4FF3A;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">Add bike</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

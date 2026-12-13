@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parts bin</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a href="Main.dc.html" aria-label="Back to garage" style="width:44px;height:44px;border-radius:22px;background:#1F2228;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <button aria-label="Add spare part" style="width:44px;height:44px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-0.5px">Parts bin</h1>
+      <p style="margin:0;font-size:14px;line-height:1.45;color:#9BA1AB">Removed parts keep their kilometres. Put one back on any bike and it picks up where it left off.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">On the shelf</span>
+      <div style="background:#16181C;border-radius:20px;padding:0 16px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #23262C">
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;font-weight:600">Stock wheelset</span><span style="font-size:12px;color:#9BA1AB">From ENVE Fray · 2,139 km · since Feb 2025</span></div>
+          <button style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#1F2228;color:#F4F5F7;font:600 14px Inter,sans-serif;cursor:pointer">Install</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #23262C">
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;font-weight:600">Stock saddle</span><span style="font-size:12px;color:#9BA1AB">From ENVE Fray · 5,793 km · since Mar 2026</span></div>
+          <button style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#1F2228;color:#F4F5F7;font:600 14px Inter,sans-serif;cursor:pointer">Install</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 0">
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;font-weight:600">12-speed chain</span><span style="font-size:12px;color:#9BA1AB">New, unused · bought Nov 2026 · €42</span></div>
+          <button style="height:44px;padding:0 16px;border-radius:12px;border:none;background:#D4FF3A;color:#0B0C0E;font:700 14px Inter,sans-serif;cursor:pointer">Install</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Sold &amp; scrapped</span>
+      <div style="background:#16181C;border-radius:20px;padding:0 16px">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #23262C">
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;font-weight:600">Stock tyres</span><span style="font-size:12px;color:#9BA1AB">Fairlight Secan · sold Jun 2026</span></div>
+          <span style="font-size:14px;font-weight:700;color:#D4FF3A">+€40</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 0">
+          <div style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;font-weight:600">12-speed chain</span><span style="font-size:12px;color:#9BA1AB">ENVE Fray · scrapped Feb 2026 · lasted 2,962 km</span></div>
+        </div>
+      </div>
+      <span style="font-size:12px;color:#868C96;line-height:1.45">Money from a sale comes off that bike's cost per day and per km.</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

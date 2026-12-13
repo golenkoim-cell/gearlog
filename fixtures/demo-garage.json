@@ -1,0 +1,96 @@
+{
+  "_about": "Demo mode only. Everything around the ENVE Fray (fray.json) that the other mockup screens show: three illustrative bikes, the parts bin, Strava gear, wear checks. Rides for the other bikes come from simple weekly patterns. 'targetKm' / 'targetHours' set a part's initial usage so it reads like the mockup on asOf; 'odometerKm' sets the starting odometer so the bike shows that total on asOf. Engine tests never read this file.",
+  "frayOverlay": {
+    "type": "gravel",
+    "specs": "Size M · SRAM Rival XPLR AXS 1×12 · 40T ring, 10–44 cassette · DT Swiss GRC 1400 wheels · 45 mm tubeless tyres · flat-mount 160/160 rotors.",
+    "components": {
+      "c-chain-1": { "replacedBy": "c-chain-2" },
+      "c-chain-2": { "replacedBy": "c-chain-3", "retiredReason": "scrapped" },
+      "c-chain-3": { "name": "Chain", "model": "12-speed" }
+    },
+    "wearChecks": [
+      { "componentId": "c-chain-3", "at": "2026-09-12", "value": 0.1, "unit": "%", "replaceAt": 0.75 },
+      { "componentId": "c-chain-3", "at": "2026-10-10", "value": 0.25, "unit": "%", "replaceAt": 0.75 },
+      { "componentId": "c-chain-3", "at": "2026-11-08", "value": 0.4, "unit": "%", "replaceAt": 0.75 },
+      { "componentId": "c-chain-3", "at": "2026-12-01", "value": 0.5, "unit": "%", "replaceAt": 0.75 }
+    ]
+  },
+  "bikes": [
+    {
+      "id": "bike-secan", "name": "Fairlight Secan", "type": "road", "purchasedAt": "2023-05-20", "trackingSince": "2026-06-01",
+      "odometerKm": 14206, "priceCents": 320000,
+      "specs": "Size 56 · Shimano GRX 2×11 · alloy wheels · 38 mm tyres with tubes · mudguards.",
+      "rides": [
+        { "every": "tue", "km": 24, "minutes": 55, "name": "Commute" },
+        { "every": "thu", "km": 24, "minutes": 55, "name": "Commute" },
+        { "every": "sat", "everyOtherWeek": true, "km": 68, "minutes": 170, "name": "Café ride" }
+      ],
+      "components": [
+        { "id": "s-chain", "category": "chain", "name": "Chain", "model": "11-speed", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-07-15", "priceCents": 3200 },
+        { "id": "s-cassette", "category": "cassette", "name": "Cassette", "rule": { "distanceKm": 9000, "notifyAt": 0.9 }, "counterResetAt": "2026-06-01", "targetKm": 4300 },
+        { "id": "s-tyre-front", "category": "tyre", "name": "Tyre · front", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-06-15", "priceCents": 4500 },
+        { "id": "s-tyre-rear", "category": "tyre", "name": "Tyre · rear", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-06-15", "priceCents": 4500 },
+        { "id": "s-pads-front", "category": "brake_pads", "name": "Brake pads · front", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-09-01", "priceCents": 2400 },
+        { "id": "s-pads-rear", "category": "brake_pads", "name": "Brake pads · rear", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-09-15", "targetKm": 1650, "priceCents": 2400 },
+        { "id": "s-bar-tape", "category": "bar_tape", "name": "Bar tape", "rule": { "calendarDays": 365, "notifyAt": 0.9 }, "counterResetAt": "2026-07-01" },
+        { "id": "s-cables", "category": "cables", "name": "Shift cable", "rule": { "calendarDays": 730, "notifyAt": 0.9 }, "counterResetAt": "2026-01-10" }
+      ],
+      "retired": [
+        { "id": "s-stock-tyres", "category": "tyre", "name": "Stock tyres", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-06-01", "retiredAt": "2026-06-15", "retiredReason": "sold", "saleCents": 4000 }
+      ]
+    },
+    {
+      "id": "bike-spark", "name": "Scott Spark", "type": "mountain", "purchasedAt": "2025-04-01", "trackingSince": "2025-04-01",
+      "odometerKm": 4120, "priceCents": 480000,
+      "specs": "Size L · 120 mm Fox 34 SC · Nude shock · TwinLoc · 29 × 2.4 tyres · 170 mm dropper.",
+      "rides": [
+        { "every": "sat", "km": 32, "minutes": 130, "name": "Trail laps" },
+        { "every": "wed", "everyOtherWeek": true, "km": 25, "minutes": 100, "name": "After-work loop" }
+      ],
+      "components": [
+        { "id": "k-chain", "category": "chain", "name": "Chain", "model": "12-speed", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-03-01", "priceCents": 3800 },
+        { "id": "k-cassette", "category": "cassette", "name": "Cassette", "rule": { "distanceKm": 9000, "notifyAt": 0.9 }, "counterResetAt": "2025-04-01" },
+        { "id": "k-tyre-front", "category": "tyre", "name": "Tyre · front", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2025-11-01" },
+        { "id": "k-tyre-rear", "category": "tyre", "name": "Tyre · rear", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-05-10", "priceCents": 6500 },
+        { "id": "k-sealant", "category": "sealant", "name": "Tubeless sealant", "rule": { "calendarDays": 90, "notifyAt": 0.9 }, "counterResetAt": "2026-08-17", "priceCents": 900 },
+        { "id": "k-pads-front", "category": "brake_pads", "name": "Brake pads · front", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-07-01", "priceCents": 2600 },
+        { "id": "k-pads-rear", "category": "brake_pads", "name": "Brake pads · rear", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-07-01", "priceCents": 2600 },
+        { "id": "k-fork", "category": "fork", "name": "Fork lower service", "rule": { "movingHours": 50, "notifyAt": 0.9 }, "counterResetAt": "2026-09-14", "targetHours": 38, "priceCents": 6000 },
+        { "id": "k-shock", "category": "shock", "name": "Shock air-can service", "rule": { "movingHours": 50, "notifyAt": 0.9 }, "counterResetAt": "2026-10-26", "targetHours": 22 },
+        { "id": "k-dropper", "category": "dropper", "name": "Dropper post service", "rule": { "movingHours": 200, "notifyAt": 0.9 }, "counterResetAt": "2026-08-01", "targetHours": 70 }
+      ],
+      "retired": []
+    },
+    {
+      "id": "bike-octane", "name": "Octane One", "type": "mountain", "purchasedAt": "2022-09-10", "trackingSince": "2026-01-01",
+      "odometerKm": 3480, "priceCents": 190000,
+      "specs": "Hardtail · 130 mm RockShox Pike · 27.5 × 2.6 tyres. Not on Strava — rides are logged by hand.",
+      "rides": [
+        { "every": "sun", "everyOtherWeek": true, "km": 28, "minutes": 110, "name": "Woods loop", "source": "manual" }
+      ],
+      "components": [
+        { "id": "o-chain", "category": "chain", "name": "Chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-01-01", "targetKm": 900 },
+        { "id": "o-cassette", "category": "cassette", "name": "Cassette", "rule": { "distanceKm": 9000, "notifyAt": 0.9 }, "counterResetAt": "2026-01-01", "targetKm": 2600 },
+        { "id": "o-tyre-front", "category": "tyre", "name": "Tyre · front", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-01-01", "targetKm": 1200 },
+        { "id": "o-tyre-rear", "category": "tyre", "name": "Tyre · rear", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-01-01", "targetKm": 1400 },
+        { "id": "o-pads-front", "category": "brake_pads", "name": "Brake pads · front", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-01-01", "targetKm": 800 },
+        { "id": "o-pads-rear", "category": "brake_pads", "name": "Brake pads · rear", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-01-01", "targetKm": 900 },
+        { "id": "o-fork", "category": "fork", "name": "Fork lower service", "rule": { "movingHours": 50, "notifyAt": 0.9 }, "counterResetAt": "2026-10-04", "targetHours": 12 }
+      ],
+      "retired": []
+    }
+  ],
+  "partsBin": [
+    { "id": "b-wheelset", "category": "wheel", "name": "Stock wheelset", "rule": { "distanceKm": 20000, "notifyAt": 0.9 }, "counterResetAt": "2024-03-14", "on": { "bikeId": "bike-fray", "from": "2024-03-14", "to": "2025-02-10" } },
+    { "id": "b-saddle", "category": "other", "name": "Stock saddle", "rule": { "distanceKm": 30000, "notifyAt": 0.9 }, "counterResetAt": "2024-03-14", "on": { "bikeId": "bike-fray", "from": "2024-03-14", "to": "2026-03-21" } },
+    { "id": "b-chain-spare", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-11-20", "priceCents": 4200, "purchasedOn": "2026-11-20" }
+  ],
+  "gear": [
+    { "gearId": "b1000001", "name": "Fray", "bikeId": "bike-fray", "indoor": false, "distanceKm": 8412 },
+    { "gearId": "b1000002", "name": "Secan", "bikeId": "bike-secan", "indoor": false, "distanceKm": 14206 },
+    { "gearId": "b1000003", "name": "Spark 29", "bikeId": "bike-spark", "indoor": false, "distanceKm": 4120 },
+    { "gearId": "b1000004", "name": "Indoor trainer", "bikeId": "bike-fray", "indoor": true, "distanceKm": 1120 },
+    { "gearId": "b1000005", "name": "Old commuter", "bikeId": null, "indoor": false, "distanceKm": 6730 }
+  ],
+  "connection": { "provider": "strava", "bikesFound": 4, "ridesImported": 1286, "lastSyncMinutesAgo": 4 }
+}

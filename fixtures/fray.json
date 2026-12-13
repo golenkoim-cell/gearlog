@@ -1,0 +1,77 @@
+{
+  "_about": "Reference data for the ENVE Fray as shown in the mockups. Engine tests assert against these values. asOf is the 'today' of every mockup screen.",
+  "asOf": "2026-12-07",
+  "settings": { "indoorDrivetrainOnly": true },
+  "bike": {
+    "id": "bike-fray",
+    "name": "ENVE Fray",
+    "type": "gravel",
+    "purchasedAt": "2024-03-14",
+    "startingOdometerKm": 0,
+    "stravaGearId": "b1000001",
+    "stravaGearName": "Fray"
+  },
+  "odometerCheckpoints": [
+    { "date": "2024-03-14", "km": 0, "note": "bought new" },
+    { "date": "2025-04-14", "km": 2510, "note": "chain #1 replaced" },
+    { "date": "2025-12-07", "km": 4800, "note": "one year before asOf" },
+    { "date": "2026-02-09", "km": 5472, "note": "chain #2 replaced + new cassette" },
+    { "date": "2026-06-20", "km": 6592, "note": "new rear tyre" },
+    { "date": "2026-11-09", "km": 7512, "note": "start of 28-day pace window" },
+    { "date": "2026-12-07", "km": 8412, "note": "asOf (no Fray ride on asOf itself)" }
+  ],
+  "fixedRides": [
+    { "date": "2026-12-06", "km": 118, "name": "Long Sunday ride" }
+  ],
+  "components": [
+    { "id": "c-chain-1", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2024-03-14", "retiredAt": "2025-04-14" },
+    { "id": "c-chain-2", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2025-04-14", "retiredAt": "2026-02-09" },
+    { "id": "c-chain-3", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-02-09" },
+    { "id": "c-cassette-2", "category": "cassette", "name": "Cassette", "rule": { "distanceKm": 9000, "notifyAt": 0.9 }, "counterResetAt": "2026-02-09" },
+    { "id": "c-sealant", "category": "sealant", "name": "Tubeless sealant", "rule": { "calendarDays": 90, "notifyAt": 0.9 }, "counterResetAt": "2026-10-27" },
+    { "id": "c-tyre-rear", "category": "tyre", "name": "Rear tyre", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-06-20" },
+    { "id": "c-pads-front", "category": "brake_pads", "name": "Brake pads · front", "rule": { "distanceKm": 2000, "notifyAt": 0.9 }, "counterResetAt": "2026-10-05" },
+    { "id": "c-rotor-rear", "category": "rotor", "name": "Rotor · rear", "rule": { "distanceKm": 15000, "notifyAt": 0.9 }, "counterResetAt": "2026-09-15" },
+    { "id": "c-bar-tape", "category": "bar_tape", "name": "Bar tape", "rule": { "calendarDays": 365, "notifyAt": 0.9 }, "counterResetAt": "2026-02-14" },
+    { "id": "c-cables", "category": "cables", "name": "Shift cable", "rule": { "calendarDays": 730, "notifyAt": 0.9 }, "counterResetAt": "2025-11-30" }
+  ],
+  "installations": [
+    { "componentId": "c-chain-1", "bikeId": "bike-fray", "from": "2024-03-14", "to": "2025-04-14" },
+    { "componentId": "c-chain-2", "bikeId": "bike-fray", "from": "2025-04-14", "to": "2026-02-09" },
+    { "componentId": "c-chain-3", "bikeId": "bike-fray", "from": "2026-02-09", "to": null },
+    { "componentId": "c-cassette-2", "bikeId": "bike-fray", "from": "2026-02-09", "to": null },
+    { "componentId": "c-sealant", "bikeId": "bike-fray", "from": "2024-03-14", "to": null },
+    { "componentId": "c-tyre-rear", "bikeId": "bike-fray", "from": "2026-06-20", "to": null },
+    { "componentId": "c-pads-front", "bikeId": "bike-fray", "from": "2026-10-05", "to": null },
+    { "componentId": "c-rotor-rear", "bikeId": "bike-fray", "from": "2026-09-15", "to": null },
+    { "componentId": "c-bar-tape", "bikeId": "bike-fray", "from": "2026-02-14", "to": null },
+    { "componentId": "c-cables", "bikeId": "bike-fray", "from": "2025-11-30", "to": null }
+  ],
+  "costEntries": [
+    { "id": "e01", "bikeId": "bike-fray", "date": "2024-03-14", "kind": "purchase", "amountCents": 540000, "label": "Bought new" },
+    { "id": "e02", "bikeId": "bike-fray", "date": "2025-02-10", "kind": "upgrade", "amountCents": 115000, "label": "DT Swiss GRC 1400 wheels" },
+    { "id": "e03", "bikeId": "bike-fray", "date": "2026-03-21", "kind": "upgrade", "amountCents": 18000, "label": "Saddle" },
+    { "id": "e04", "bikeId": "bike-fray", "date": "2026-05-02", "kind": "upgrade", "amountCents": 9000, "label": "Handlebar" },
+
+    { "id": "e10", "bikeId": "bike-fray", "date": "2025-04-14", "kind": "wear_part", "amountCents": 3800, "label": "Chain", "componentId": "c-chain-2" },
+    { "id": "e11", "bikeId": "bike-fray", "date": "2025-04-20", "kind": "wear_part", "amountCents": 14700, "label": "Tyre pair" },
+    { "id": "e12", "bikeId": "bike-fray", "date": "2025-06-01", "kind": "wear_part", "amountCents": 900, "label": "Sealant top-up" },
+    { "id": "e13", "bikeId": "bike-fray", "date": "2025-08-30", "kind": "wear_part", "amountCents": 900, "label": "Sealant top-up" },
+    { "id": "e14", "bikeId": "bike-fray", "date": "2025-09-12", "kind": "wear_part", "amountCents": 4800, "label": "Brake pads · front" },
+    { "id": "e15", "bikeId": "bike-fray", "date": "2025-11-25", "kind": "wear_part", "amountCents": 900, "label": "Sealant top-up" },
+    { "id": "e16", "bikeId": "bike-fray", "date": "2025-11-30", "kind": "wear_part", "amountCents": 4000, "label": "Shift cable", "componentId": "c-cables" },
+
+    { "id": "e20", "bikeId": "bike-fray", "date": "2026-02-09", "kind": "wear_part", "amountCents": 4200, "label": "Chain", "componentId": "c-chain-3" },
+    { "id": "e21", "bikeId": "bike-fray", "date": "2026-02-09", "kind": "wear_part", "amountCents": 5700, "label": "Cassette", "componentId": "c-cassette-2" },
+    { "id": "e22", "bikeId": "bike-fray", "date": "2026-02-14", "kind": "wear_part", "amountCents": 3500, "label": "Bar tape", "componentId": "c-bar-tape" },
+    { "id": "e23", "bikeId": "bike-fray", "date": "2026-03-01", "kind": "service", "amountCents": 3000, "label": "Chain wax & lube" },
+    { "id": "e24", "bikeId": "bike-fray", "date": "2026-06-20", "kind": "wear_part", "amountCents": 6200, "label": "Rear tyre", "componentId": "c-tyre-rear" },
+    { "id": "e25", "bikeId": "bike-fray", "date": "2026-07-27", "kind": "wear_part", "amountCents": 900, "label": "Sealant top-up" },
+    { "id": "e26", "bikeId": "bike-fray", "date": "2026-09-15", "kind": "wear_part", "amountCents": 4000, "label": "Rotor · rear", "componentId": "c-rotor-rear" },
+    { "id": "e27", "bikeId": "bike-fray", "date": "2026-10-05", "kind": "wear_part", "amountCents": 5200, "label": "Brake pads · front", "componentId": "c-pads-front" },
+    { "id": "e28", "bikeId": "bike-fray", "date": "2026-10-27", "kind": "wear_part", "amountCents": 900, "label": "Sealant top-up", "componentId": "c-sealant" }
+  ],
+  "extraRides": [
+    { "id": "r-garmin-unassigned", "bikeId": null, "startedAt": "2026-12-07T07:12:00Z", "distanceKm": 64, "movingSeconds": 9660, "indoor": false, "source": "garmin", "name": "Morning gravel loop" }
+  ]
+}
