@@ -102,7 +102,13 @@ bearer itself.
 ## Hosting
 Web: **Cloudflare Pages** (any static host with HTTPS and SPA fallback works). Backend: Supabase project in an EU region.
 
-### Deploy to Cloudflare Pages
+### Deploy to Cloudflare (Workers static assets)
+Cloudflare now creates Git projects as Workers. `wrangler.jsonc` (repo root) serves `web/dist` with SPA fallback;
+Workers Builds runs `npm run build` then `npx wrangler deploy`. Build-time variables (`VITE_*`, `NODE_VERSION`) go
+under **Settings → Build → Variables and secrets**, not the runtime variables. Address: `gearlog.<account>.workers.dev`.
+The table below applies unchanged if you use a classic Pages project instead (no `wrangler.jsonc` needed there).
+
+#### Classic Pages settings
 | Setting | Value |
 |---|---|
 | Root directory | repo root (the npm workspace and the `@domain` alias need `../supabase`) |
