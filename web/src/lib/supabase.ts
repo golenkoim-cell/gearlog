@@ -54,9 +54,13 @@ export function signInWithApple() {
   return supabase.auth.signInWithOAuth({ provider: 'apple', options: { redirectTo: `${window.location.origin}/` } });
 }
 
-/** Email magic link. The email template should link to /auth/callback?token_hash={{ .TokenHash }}&type=email */
-export function signInWithEmail(email: string) {
-  return supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: `${window.location.origin}/auth/callback` } });
+/**
+ * Email magic link. Works with Supabase's default template (session arrives in the URL hash at /auth/callback) and
+ * with the custom one in supabase/templates (token_hash) once custom SMTP allows editing templates.
+ */
+export function signInWithEmail(email: string, next = '/') {
+  const back = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+  return supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: back } });
 }
 
 /**

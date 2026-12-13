@@ -1,5 +1,9 @@
 // /auth/callback — lands here after "Continue with Strava" (strava-auth function) and after email magic links.
-// Exchanges the one-time token for a session, then goes to `next`.
+// Three link shapes reach it:
+//   ?token_hash=…&type=…  Strava sign-in (and custom email templates) → verifyOtp
+//   ?code=…               PKCE email link → exchangeCodeForSession
+//   #access_token=…       Supabase's default email template (implicit flow) → supabase-js reads the hash itself
+// Errors arrive as ?error_description=… or #error_description=… (e.g. an expired link).
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase.ts';
@@ -10,17 +14,47 @@ export function AuthCallback() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const token_hash = params.get('token_hash');
-    const type = (params.get('type') ?? 'magiclink') as 'magiclink' | 'email';
+    const hash = new URLSearchParams(window.location.hash.slice(1));
     const next = params.get('next') ?? '/';
-    if (!token_hash) {
-      setError('Sign-in link is missing its token.');
+    const done = () => navigate(next.startsWith('/') && !next.startsWith('//') ? next : '/', { replace: true });
+    const fail = (message: string) => setError(message);
+
+    const linkError = params.get('error_description') ?? hash.get('error_description');
+    if (linkError) return fail(linkError.replace(/\+/g, ' '));
+
+    const token_hash = params.get('token_hash');
+    const code = params.get('code');
+    if (token_hash) {
+      const type = (params.get('type') ?? 'magiclink') as 'magiclink' | 'email';
+      supabase.auth.verifyOtp({ token_hash, type }).then(({ error }) => (error ? fail(error.message) : done()));
       return;
     }
-    supabase.auth.verifyOtp({ token_hash, type }).then(({ error }) => {
-      if (error) setError(error.message);
-      else navigate(next.startsWith('/') ? next : '/', { replace: true });
+    if (code) {
+      supabase.auth.exchangeCodeForSession(code).then(({ error }) => (error ? fail(error.message) : done()));
+      return;
+    }
+
+    // Default email link: the session comes in the URL hash and supabase-js picks it up on load.
+    let settled = false;
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session && !settled) {
+        settled = true;
+        done();
+      }
     });
+    supabase.auth.getSession().then(({ data: s }) => {
+      if (s.session && !settled) {
+        settled = true;
+        done();
+      }
+    });
+    const timer = setTimeout(() => {
+      if (!settled) fail('This sign-in link is missing its token or has already been used.');
+    }, 6000);
+    return () => {
+      clearTimeout(timer);
+      data.subscription.unsubscribe();
+    };
   }, [params, navigate]);
 
   return (
@@ -28,7 +62,7 @@ export function AuthCallback() {
       {error ? (
         <>
           <h1 className="h2">Couldn’t sign you in</h1>
-          <p className="muted">{error}</p>
+          <p className="muted" role="alert">{error}</p>
           <a className="link-accent" href="/welcome">Try again</a>
         </>
       ) : (

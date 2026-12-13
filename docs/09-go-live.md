@@ -13,8 +13,9 @@ Secrets go into Supabase (`supabase secrets set`), never into `web/.env` or git.
    supabase db push          # runs the three migrations in supabase/migrations
    ```
 4. Auth → URL configuration: Site URL `https://<app-domain>`; redirect URLs `https://<app-domain>/**` and
-   `https://*.<pages-project>.pages.dev/**` (preview deploys). `supabase/config.toml` has the same for local dev.
-5. Auth → Email templates → Magic link **and** Confirm signup: paste `supabase/templates/magic_link.html`.
+   `https://*-gearlog.<account>.workers.dev/**` (preview builds). `supabase/config.toml` has the same for local dev.
+5. Email templates: not needed. The default Supabase template works (`/auth/callback` reads the session from the
+   link). Templates are locked on the built-in sender anyway; `supabase/templates/magic_link.html` is for when you add custom SMTP.
 6. Auth → Providers → Email: on. Apple: later (needs an Apple Developer account).
 
 ## 2. Strava API app (owner)
@@ -34,10 +35,12 @@ supabase functions deploy sync-worker recompute
 ```
 The webhook subscription (`STRAVA_SUBSCRIPTION_ID`) and VAPID keys are M3/M4.
 
-## 4. Web app on Cloudflare Pages (owner)
-Push this repo to GitHub, then Pages → Connect → settings from `docs/02-architecture.md` → "Deploy to Cloudflare
-Pages". Env vars: `NODE_VERSION=22`, `VITE_DATA=supabase`, `VITE_SUPABASE_URL=https://<ref>.supabase.co`,
-`VITE_SUPABASE_ANON_KEY=<anon key>`.
+## 4. Web app on Cloudflare (owner)
+Push this repo to GitHub, then Workers & Pages → Create → Connect to Git (Cloudflare makes it a Worker; `wrangler.jsonc`
+serves `web/dist`). **Settings → Build → Variables and secrets** (build-time, not runtime): `NODE_VERSION=22`,
+`VITE_DATA=supabase`, `VITE_SUPABASE_URL=https://<ref>.supabase.co` (exactly — no quotes, spaces or trailing slash),
+`VITE_SUPABASE_ANON_KEY=<publishable key>`. A bad value now shows "This build isn't configured" instead of a blank page.
+Live: `https://gearlog.golenkoim.workers.dev` (project `yyniwmcqokpbpohwufhe`).
 
 ## 5. Spike: Strava sign-in from the installed app (first thing to test)
 On the iPhone: open `https://<app-domain>` in Safari → Share → Add to Home Screen → open from the icon →

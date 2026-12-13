@@ -20,7 +20,7 @@ export const auth = {
   },
   async email(address: string): Promise<SignInResult> {
     if (isDemo) return 'signed_in';
-    const { error } = await signInWithEmail(address);
+    const { error } = await signInWithEmail(address, '/connect?onboarding=1');
     if (error) throw error;
     return 'email_sent';
   },
