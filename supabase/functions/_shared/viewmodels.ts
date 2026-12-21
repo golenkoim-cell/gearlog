@@ -15,11 +15,18 @@ import {
   costSeries,
   costYearAgo,
   forecastDue,
+  addDays,
+  partsAgedByRide,
+  RESET_CATEGORIES,
+  ruleFor,
+  starterSet,
   suggestedRetireKm,
+  TEMPLATES,
+  WEAR_CHECKS,
   toMs,
   wearState,
 } from './domain/index.ts';
-import type { Bike, Component, CostEntry, GearKind, Installation, Ride, Settings, Trigger, WearState, WearStatus } from './domain/index.ts';
+import type { Bike, BikeType, Component, ComponentCategory, CostEntry, GearKind, Installation, Ride, Settings, Trigger, WearRule, WearState, WearStatus } from './domain/index.ts';
 
 // ───────────────────────────── input ─────────────────────────────
 export interface GearBike extends Bike {
@@ -49,6 +56,37 @@ export interface GearData {
   retiredShoeKm: number[];
   partsBinCount: number;
   lastSyncAt: string | null;
+  /** components columns the engine does not need: retired reason, spare price. Keyed by component id. */
+  partExtras: Record<string, PartExtra>;
+  /** Strava gear seen on the account (bikes and shoes), mapped or not. */
+  mappings: GearMapping[];
+  profile: ProfileSettings;
+  stravaConnected: boolean;
+}
+
+export interface PartExtra {
+  retiredReason: 'sold' | 'scrapped' | null;
+  priceCents: number | null;
+  purchasedOn: string | null;
+}
+
+export interface GearMapping {
+  id: string;
+  providerGearId: string;
+  name: string;
+  kind: GearKind;
+  /** bikes.id it maps to; null = not added / ignored. */
+  gearId: string | null;
+  indoor: boolean;
+  /** Strava's running total for the gear. */
+  distanceKm: number | null;
+  retired: boolean;
+}
+
+export interface ProfileSettings {
+  indoorDrivetrainOnly: boolean;
+  backfillPastRides: boolean;
+  walksWearShoes: boolean;
 }
 
 // ───────────────────────────── output ────────────────────────────
@@ -167,7 +205,162 @@ export interface ShoesVM {
   active: ShoeVM[];
   retiredCount: number;
   retiredKm: number;
+  /** Strava shoes not added yet (active pairs only) — "Add a pair" offers them with their km. */
+  importable: StravaGearVM[];
 }
+
+export interface StravaGearVM {
+  gearId: string;
+  name: string;
+  distanceKm: number;
+}
+
+export type ActivityKind = 'ride' | 'run' | 'walk';
+
+export interface GearChoiceVM {
+  id: string;
+  name: string;
+  kind: GearKind;
+}
+
+export interface InboxItemVM {
+  id: string;
+  name: string;
+  source: string;
+  startedAt: string;
+  distanceKm: number;
+  movingSeconds: number;
+  kind: ActivityKind;
+  /** Pre-selected answer to "Which bike was this?": the most-used gear of this kind over the last 30 days. */
+  suggestedGearId: string | null;
+}
+
+export interface MappingVM {
+  id: string;
+  /** What Strava calls it. */
+  name: string;
+  kind: GearKind;
+  gearId: string | null;
+  gearName: string | null;
+  indoor: boolean;
+}
+
+export interface ActivityRowVM {
+  id: string;
+  name: string;
+  startedAt: string;
+  distanceKm: number;
+  movingSeconds: number;
+  kind: ActivityKind;
+  gearId: string;
+  gearName: string;
+  /** Parts whose km or ride-hour clock this activity moved (calendar-only parts don't count). */
+  agedParts: number;
+}
+
+export interface ActivityVM {
+  lastSyncAt: string | null;
+  inbox: InboxItemVM[];
+  choices: GearChoiceVM[];
+  mappings: MappingVM[];
+  /** Last 30 days, newest first. */
+  recent: ActivityRowVM[];
+}
+
+export interface BinPartVM {
+  id: string;
+  name: string;
+  category: ComponentCategory;
+  /** Last gear it was on; null = bought as a spare, never fitted. */
+  fromGearName: string | null;
+  km: number;
+  /** When it came off (or was bought, for spares). */
+  since: string | null;
+  priceCents: number | null;
+}
+
+export interface GonePartVM {
+  id: string;
+  name: string;
+  gearName: string | null;
+  fate: 'sold' | 'scrapped';
+  date: string;
+  km: number;
+  /** Sale price (sold parts) — comes off that bike's cost. */
+  saleCents: number | null;
+}
+
+export interface PartsBinVM {
+  onShelf: BinPartVM[];
+  gone: GonePartVM[];
+  /** Bikes a part can go on. */
+  choices: GearChoiceVM[];
+}
+
+export interface ProfileVM {
+  strava: { connected: boolean; lastSyncAt: string | null; gearFound: number; activitiesImported: number };
+  settings: ProfileSettings;
+  partsBinCount: number;
+}
+
+export interface RuleVM {
+  distanceKm: number | null;
+  movingHours: number | null;
+  calendarDays: number | null;
+  notifyAt: number;
+}
+
+export interface StarterPartVM {
+  templateId: string;
+  category: ComponentCategory;
+  name: string;
+  rule: RuleVM;
+}
+
+export interface AddBikeVM {
+  types: BikeType[];
+  /** One-tap parts per type (mountain includes the rear shock; untick it for a hardtail). */
+  starterSets: Record<BikeType, StarterPartVM[]>;
+  /** Strava bikes not added yet, with Strava's odometer. */
+  stravaGear: StravaGearVM[];
+}
+
+export type ClockVM = 'distance' | 'moving_time' | 'calendar' | 'either';
+
+export interface TemplateVM {
+  id: string;
+  category: ComponentCategory;
+  name: string;
+  defaultClock: ClockVM;
+  /** The rule each "Track wear by" choice produces with the template's limits. The form only edits the numbers. */
+  rules: Record<ClockVM, RuleVM>;
+}
+
+export interface AddPartVM {
+  gearId: string;
+  gearName: string;
+  odometerKm: number;
+  templates: TemplateVM[];
+}
+
+export type LogMode = 'replace' | 'upgrade' | 'service' | 'check';
+
+export interface LogVM {
+  componentId: string;
+  name: string;
+  category: ComponentCategory;
+  gearId: string;
+  gearName: string;
+  odometerKm: number;
+  /** Service for parts that are reset rather than swapped (sealant, suspension), Replace otherwise. */
+  defaultMode: LogMode;
+  /** Where the clock lands after a replace or reset today: "Next reminder at 11,412 km" / "… on 7 Mar". */
+  nextDue: { value: number; unit: Unit } | { date: string; unit: 'date' } | null;
+  lastPriceCents: number | null;
+  /** Wear check for this category (chain checker %, pad mm); null = no Check mode. */
+  check: { unit: '%' | 'mm'; replaceAt: number; higherIsWorse: boolean } | null;
+}
+
 
 export interface ServiceVM {
   overdue: UpNextVM[];
@@ -377,6 +570,7 @@ export function buildShoes(d: GearData): ShoesVM {
     }),
     retiredCount: d.retiredShoeKm.length,
     retiredKm: d.retiredShoeKm.reduce((a, b) => a + b, 0),
+    importable: unaddedGear(d, 'shoe'),
   };
 }
 
@@ -403,4 +597,194 @@ export function tidy<T>(value: T): T {
 export function buildWidget(d: GearData): WidgetVM {
   const first = evaluate(d).find((e) => e.state.status !== 'ok');
   return { updatedAt: d.asOf, item: first?.item ?? null };
+}
+
+// ───────────────────────────── setup & activity screens ─────────────────
+
+const BIKE_TYPES: BikeType[] = ['road', 'gravel', 'mountain', 'commute', 'other'];
+const ruleVM = (r: WearRule): RuleVM => ({
+  distanceKm: r.distanceKm ?? null,
+  movingHours: r.movingHours ?? null,
+  calendarDays: r.calendarDays ?? null,
+  notifyAt: r.notifyAt,
+});
+const activeGear = (d: GearData) => d.gear.filter((g) => !g.retiredAt);
+const choice = (g: GearBike): GearChoiceVM => ({ id: g.id, name: g.name, kind: g.kind });
+
+/** Strava gear of this kind that is neither added (mapped) nor retired on Strava. */
+function unaddedGear(d: GearData, kind: GearKind): StravaGearVM[] {
+  return d.mappings
+    .filter((m) => m.kind === kind && !m.gearId && !m.retired)
+    .map((m) => ({ gearId: m.providerGearId, name: m.name, distanceKm: m.distanceKm ?? 0 }));
+}
+
+const kindOf = (r: Ride): ActivityKind => r.kind ?? 'ride';
+const gearKindFor = (k: ActivityKind): GearKind => (k === 'ride' ? 'bike' : 'shoe');
+
+export function buildActivity(d: GearData): ActivityVM {
+  const asOf = toMs(d.asOf);
+  const monthAgo = asOf - 30 * 86_400_000;
+  const gearById = new Map(d.gear.map((g) => [g.id, g]));
+  const inWindow = d.rides.filter((r) => toMs(r.startedAt) <= asOf);
+
+  // Most-used active gear of each kind over the last 30 days: the pre-selected answer in the inbox.
+  const suggestion = (k: GearKind): string | null => {
+    const km = new Map<string, number>();
+    for (const r of inWindow) {
+      const g = r.bikeId ? gearById.get(r.bikeId) : undefined;
+      if (!g || g.retiredAt || g.kind !== k || toMs(r.startedAt) < monthAgo) continue;
+      km.set(g.id, (km.get(g.id) ?? 0) + r.distanceKm);
+    }
+    return [...km].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  };
+  const suggested = { bike: suggestion('bike'), shoe: suggestion('shoe') };
+
+  return {
+    lastSyncAt: d.lastSyncAt,
+    inbox: inWindow
+      .filter((r) => r.bikeId === null)
+      .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+      .map((r) => ({
+        id: r.id,
+        name: r.name ?? 'Activity',
+        source: r.source,
+        startedAt: r.startedAt,
+        distanceKm: r.distanceKm,
+        movingSeconds: r.movingSeconds,
+        kind: kindOf(r),
+        suggestedGearId: suggested[gearKindFor(kindOf(r))],
+      })),
+    choices: activeGear(d).map(choice),
+    mappings: d.mappings
+      .filter((m) => !m.retired)
+      .map((m) => ({ id: m.id, name: m.name, kind: m.kind, gearId: m.gearId, gearName: m.gearId ? (gearById.get(m.gearId)?.name ?? null) : null, indoor: m.indoor })),
+    recent: inWindow
+      .filter((r) => r.bikeId !== null && toMs(r.startedAt) >= monthAgo && gearById.has(r.bikeId))
+      .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
+      .map((r) => {
+        const g = gearById.get(r.bikeId!)!;
+        return {
+          id: r.id,
+          name: r.name ?? 'Activity',
+          startedAt: r.startedAt,
+          distanceKm: r.distanceKm,
+          movingSeconds: r.movingSeconds,
+          kind: kindOf(r),
+          gearId: g.id,
+          gearName: g.name,
+          agedParts: partsAgedByRide(r, d.components, d.installations, addDays(r.startedAt, 1), d.settings).length,
+        };
+      }),
+  };
+}
+
+export function buildPartsBin(d: GearData): PartsBinVM {
+  const asOf = toMs(d.asOf);
+  const gearName = (id: string | undefined) => (id ? (d.gear.find((g) => g.id === id)?.name ?? null) : null);
+  const lastInstall = (id: string) =>
+    d.installations.filter((i) => i.componentId === id).sort((a, b) => toMs(b.from) - toMs(a.from))[0];
+  const km = (c: Component, until: string) => componentUsage(c, d.installations, d.rides, until, d.settings).distanceKm;
+  const sale = (id: string) => d.entries.find((e) => e.componentId === id && e.kind === 'sale');
+
+  const onShelf: BinPartVM[] = [];
+  const gone: GonePartVM[] = [];
+  for (const c of d.components) {
+    if (c.category === 'shoe') continue;
+    const last = lastInstall(c.id);
+    const extra = d.partExtras[c.id];
+    if (c.retiredAt) {
+      const s = sale(c.id);
+      gone.push({
+        id: c.id,
+        name: c.name,
+        gearName: gearName(last?.bikeId),
+        fate: extra?.retiredReason ?? (s ? 'sold' : 'scrapped'),
+        date: String(c.retiredAt).slice(0, 10),
+        km: km(c, c.retiredAt),
+        saleCents: s ? Math.abs(s.amountCents) : null,
+      });
+    } else if (!last || (last.to && toMs(last.to) <= asOf)) {
+      onShelf.push({
+        id: c.id,
+        name: c.name,
+        category: c.category,
+        fromGearName: gearName(last?.bikeId),
+        km: km(c, d.asOf),
+        since: last?.to ? String(last.to).slice(0, 10) : (extra?.purchasedOn ?? null),
+        priceCents: extra?.priceCents ?? null,
+      });
+    }
+  }
+  gone.sort((a, b) => b.date.localeCompare(a.date));
+  return { onShelf, gone, choices: activeGear(d).filter((g) => g.kind === 'bike').map(choice) };
+}
+
+export function buildProfile(d: GearData): ProfileVM {
+  return {
+    strava: {
+      connected: d.stravaConnected,
+      lastSyncAt: d.lastSyncAt,
+      gearFound: d.mappings.filter((m) => !m.retired).length,
+      activitiesImported: d.rides.filter((r) => r.source === 'strava').length,
+    },
+    settings: d.profile,
+    partsBinCount: d.partsBinCount,
+  };
+}
+
+export function buildAddBike(d: GearData): AddBikeVM {
+  const starterSets = Object.fromEntries(
+    BIKE_TYPES.map((t) => [
+      t,
+      starterSet(t, { fullSuspension: t === 'mountain' }).map((p) => ({ templateId: p.templateId, category: p.category, name: p.name, rule: ruleVM(p.rule) })),
+    ]),
+  ) as Record<BikeType, StarterPartVM[]>;
+  return { types: BIKE_TYPES, starterSets, stravaGear: unaddedGear(d, 'bike') };
+}
+
+export function buildAddPart(d: GearData, gearId: string): AddPartVM {
+  const g = d.gear.find((x) => x.id === gearId && x.kind === 'bike');
+  if (!g) throw new Error(`gear ${gearId} not found`);
+  const clocks: ClockVM[] = ['distance', 'moving_time', 'calendar', 'either'];
+  return {
+    gearId: g.id,
+    gearName: g.name,
+    odometerKm: bikeOdometerKm(g.id, g.startingOdometerKm, d.rides, d.asOf, g.trackingSince),
+    templates: Object.values(TEMPLATES).map((t) => ({
+      id: t.id,
+      category: t.category,
+      name: t.name,
+      defaultClock: t.defaultClock,
+      rules: Object.fromEntries(clocks.map((c) => [c, ruleVM(ruleFor(c, t))])) as Record<ClockVM, RuleVM>,
+    })),
+  };
+}
+
+export function buildLog(d: GearData, componentId: string): LogVM {
+  const e = evaluate(d).find((x) => x.component.id === componentId);
+  if (!e) throw new Error(`component ${componentId} not active`);
+  const c = e.component;
+  const odometerKm = bikeOdometerKm(e.gear.id, e.gear.startingOdometerKm, d.rides, d.asOf, e.gear.trackingSince);
+  // After a replace or reset today the limiting clock starts from zero again.
+  let nextDue: LogVM['nextDue'] = null;
+  if (e.state.limiting === 'distance' && c.rule.distanceKm != null) nextDue = { value: odometerKm + c.rule.distanceKm, unit: 'km' };
+  else if (e.state.limiting === 'moving_time' && c.rule.movingHours != null)
+    nextDue = { value: bikeMovingHours(e.gear.id, d.rides, d.asOf) + c.rule.movingHours, unit: 'h' };
+  else if (c.rule.calendarDays != null) nextDue = { date: addDays(d.asOf, c.rule.calendarDays), unit: 'date' };
+  const price = d.entries
+    .filter((x) => x.componentId === componentId && (x.kind === 'wear_part' || x.kind === 'upgrade'))
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  const spec = WEAR_CHECKS[c.category];
+  return {
+    componentId: c.id,
+    name: e.item.name,
+    category: c.category,
+    gearId: e.gear.id,
+    gearName: e.gear.name,
+    odometerKm,
+    defaultMode: RESET_CATEGORIES.has(c.category) ? 'service' : 'replace',
+    nextDue,
+    lastPriceCents: price?.amountCents ?? null,
+    check: spec ? { unit: spec.unit, replaceAt: spec.replaceAt, higherIsWorse: spec.higherIsWorse } : null,
+  };
 }

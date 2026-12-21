@@ -42,6 +42,8 @@ public enum Palette {
     /// Bike drawing: wheels and frame.
     public static let wheel = Color.dynamic(light: 0xDADAD6, dark: 0x3A3A3C)
     public static let frame = Color.dynamic(light: 0x0B0B0C, dark: 0xD4FF3A)
+    /// Switch track when on. Neutral like everything else; in dark a mid grey so the white knob stays visible.
+    public static let switchOn = Color.dynamic(light: 0x0B0B0C, dark: 0x8E8E93)
     /// Status — the only colours in the UI.
     public static let due = Color.dynamic(light: 0xA85A00, dark: 0xF0A43A)
     public static let over = Color.dynamic(light: 0xC42B20, dark: 0xFF6B60)

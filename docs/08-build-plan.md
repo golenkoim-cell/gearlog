@@ -9,6 +9,9 @@ Strava sign-in/connect returning to `gearlog://` · SwiftUI project: GearlogKit,
 screens, Bike/Service/Shoes/Welcome/Replace built, widget, push + auth services. **Not compiled.**
 
 **M1 — Compiles, every screen on demo data** (no backend needed)
+Status 21 Dec 2026: steps 1, 3 and 4 done — compiles with no warnings, GearlogKit tests green, every screen built
+on demo data with view models + tests (`activity`, `partsBin`, `profile`, `addBike`, `addPart`, `log`). Left: step 2
+on a real iPhone, and a side-by-side pass against each mockup (demo launch arg `-screen <name>` opens any screen).
 1. `xcodegen generate`, fix compile errors (keep the structure), `swift test` in GearlogKit green.
 2. Run on simulator + your iPhone in demo mode; compare each screen to its `ios-*` mockup in light and dark.
 3. Build the TODO screens from the web mockups restyled: Add bike (with starter set + Strava odometer), Add part &

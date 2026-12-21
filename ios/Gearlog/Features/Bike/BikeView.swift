@@ -47,6 +47,18 @@ struct BikeContent: View {
                 .padding(.vertical, 14)
                 .background(Palette.card, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
 
+                if bike.parts.isEmpty {
+                    ContentUnavailableView {
+                        Label("No parts tracked", systemImage: "gearshape.2")
+                    } description: {
+                        Text("Add the chain, tyres and pads, and rides start ageing them.")
+                    } actions: {
+                        Button("Add part") { model.sheet = .addPart(gearId: bike.id) }
+                            .buttonStyle(.borderedProminent)
+                            .tint(Palette.primary)
+                    }
+                }
+
                 ForEach(bike.groups) { group in
                     VStack(spacing: 6) {
                         GroupLabel(text: group.name)
@@ -81,10 +93,22 @@ struct BikeContent: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                // Opens the sheet for the most worn part; a part picker is TODO(M1).
-                if let worst = bike.parts.max(by: { $0.progress < $1.progress }) {
-                    Button("Log service") {
-                        model.replacing = ReplaceTarget(id: worst.id, name: worst.name, gearId: bike.id, gearName: bike.name)
+                Button {
+                    model.sheet = .addPart(gearId: bike.id)
+                } label: {
+                    Image(systemName: "plus")
+                }
+                .accessibilityLabel("Add part")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                // Pick the part; most worn first (the order the server sends).
+                if !bike.parts.isEmpty {
+                    Menu("Log service") {
+                        ForEach(bike.parts.sorted { $0.progress > $1.progress }) { part in
+                            Button("\(part.name) · \(Fmt.percent(part.progress))") {
+                                model.replacing = ReplaceTarget(id: part.id, name: part.name, gearId: bike.id, gearName: bike.name)
+                            }
+                        }
                     }
                     .buttonStyle(.borderedProminent)
                     .tint(Palette.primary)

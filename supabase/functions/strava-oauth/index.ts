@@ -1,5 +1,6 @@
 // Strava OAuth.
-//   POST /strava-oauth/start     (signed-in user)  → { url } to open; stores a one-time state
+//   POST /strava-oauth/start     (signed-in user)  → { url } to open; stores a one-time state.
+//                                                    { client: 'ios' } → callback returns to gearlog://connect
 //   GET  /strava-oauth/callback  (Strava redirect) → exchanges code, stores tokens, queues gear import
 //                                                    + backfill, redirects back to the web app.
 // Deploy with --no-verify-jwt (the callback comes from Strava, not from our app); /start checks the JWT itself.
@@ -18,7 +19,9 @@ Deno.serve(async (req) => {
     const auth = await userFromRequest(req);
     if (!auth) return json({ error: 'unauthorized' }, 401);
     const state = crypto.randomUUID();
-    const ios = url.searchParams.get('client') === 'ios';
+    // The iOS app sends { client: 'ios' } in the body (supabase-swift invoke can't add a query string).
+    const body = await req.json().catch(() => ({}));
+    const ios = url.searchParams.get('client') === 'ios' || body?.client === 'ios';
     await serviceClient().from('oauth_states').insert({
       state, user_id: auth.user.id, provider: 'strava', purpose: 'connect', redirect_to: ios ? 'gearlog://connect' : null,
     });

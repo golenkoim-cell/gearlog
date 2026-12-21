@@ -25,7 +25,7 @@ public struct BikeArt: View {
 }
 
 public struct BikeShape: Shape {
-    public enum Part { case wheels, frame, cockpit }
+    public enum Part: Sendable { case wheels, frame, cockpit }
     public let part: Part
 
     public init(part: Part) {

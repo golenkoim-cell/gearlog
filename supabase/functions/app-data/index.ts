@@ -1,9 +1,25 @@
 // POST /app-data { view, id? } → the JSON one iOS screen needs (shapes: _shared/viewmodels.ts,
 // mirrored by GearlogKit/Models.swift). Runs as the calling user (RLS), computes with the domain engine.
 //   view: garage | bike (id = bike) | part (id = component) | cost (id = bike or shoe) | shoes | service | widget
+//         activity | partsBin | profile | addBike | addPart (id = bike) | log (id = component)
 import { cors, json, userFromRequest } from '../_shared/db.ts';
 import { loadGearData } from '../_shared/load.ts';
-import { buildBike, buildCost, buildGarage, buildPart, buildService, buildShoes, buildWidget, tidy } from '../_shared/viewmodels.ts';
+import {
+  buildActivity,
+  buildAddBike,
+  buildAddPart,
+  buildBike,
+  buildCost,
+  buildGarage,
+  buildLog,
+  buildPart,
+  buildPartsBin,
+  buildProfile,
+  buildService,
+  buildShoes,
+  buildWidget,
+  tidy,
+} from '../_shared/viewmodels.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
@@ -21,6 +37,12 @@ Deno.serve(async (req) => {
       shoes: () => buildShoes(d),
       service: () => buildService(d),
       widget: () => buildWidget(d),
+      activity: () => buildActivity(d),
+      partsBin: () => buildPartsBin(d),
+      profile: () => buildProfile(d),
+      addBike: () => buildAddBike(d),
+      addPart: () => buildAddPart(d, id),
+      log: () => buildLog(d, id),
     };
     if (!build[view]) return json({ error: `unknown view ${view}` }, 400);
     return json(tidy(build[view]()));

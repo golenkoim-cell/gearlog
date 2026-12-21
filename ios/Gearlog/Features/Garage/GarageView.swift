@@ -15,9 +15,16 @@ struct GarageView: View {
         .background(Palette.background)
         .navigationTitle("Garage")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { model.sheet = .profile } label: {
+                    Image(systemName: "person.crop.circle")
+                }
+                .accessibilityLabel("Profile and connections")
+            }
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    // TODO(M1): Add bike / add shoes sheet (mockups/web/AddBike.dc.html for fields)
+                Menu {
+                    Button("Add bike", systemImage: "bicycle") { model.sheet = .addBike }
+                    Button("Add running shoes", systemImage: "shoe") { model.sheet = .addShoe }
                 } label: {
                     Image(systemName: "plus")
                 }
@@ -29,6 +36,7 @@ struct GarageView: View {
 }
 
 struct GarageContent: View {
+    @Environment(AppModel.self) private var model
     let data: GarageData
 
     var body: some View {
@@ -49,11 +57,30 @@ struct GarageContent: View {
                 }
                 .tabViewStyle(.page(indexDisplayMode: data.bikes.count > 1 ? .always : .never))
                 .indexViewStyle(.page(backgroundDisplayMode: .never))
-                .frame(height: 350)
+                .frame(height: data.bikes.isEmpty ? 0 : 350)
+
+                if data.bikes.isEmpty {
+                    ContentUnavailableView {
+                        Label("No bikes yet", systemImage: "bicycle")
+                    } description: {
+                        Text("Add a bike and its parts start ageing with every ride.")
+                    } actions: {
+                        Button("Add bike") { model.sheet = .addBike }
+                            .buttonStyle(.borderedProminent)
+                            .tint(Palette.primary)
+                    }
+                }
 
                 if !data.upNext.isEmpty {
-                    Text("Up next")
-                        .font(.title2.bold())
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("Up next")
+                            .font(.title2.bold())
+                        Spacer()
+                        Button("See all") { model.tab = .service }
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Palette.secondary)
+                            .frame(minHeight: 44)
+                    }
                     GroupCard {
                         DividedRows(items: data.upNext) { item in
                             NavigationLink(value: item.route) {
@@ -67,9 +94,28 @@ struct GarageContent: View {
                             .buttonStyle(.plain)
                         }
                     }
-                } else {
+                } else if !data.bikes.isEmpty {
                     Text("Nothing due. Ride on.")
                         .foregroundStyle(Palette.secondary)
+                }
+
+                if data.partsBinCount > 0 {
+                    GroupCard {
+                        NavigationLink(value: Route.partsBin) {
+                            HStack {
+                                Text("Parts bin")
+                                Spacer()
+                                Text("\(data.partsBinCount)").foregroundStyle(Palette.secondary).monospacedDigit()
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(Palette.wheel)
+                            }
+                            .frame(minHeight: 50)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Parts bin, \(data.partsBinCount) parts")
+                    }
                 }
             }
             .padding(.horizontal, 20)
@@ -129,6 +175,7 @@ struct RouteView: View {
         case .bike(let id): BikeView(bikeId: id)
         case .part(let id): PartView(componentId: id)
         case .cost(let id): CostView(gearId: id)
+        case .partsBin: PartsBinView()
         }
     }
 }

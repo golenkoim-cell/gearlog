@@ -10,6 +10,24 @@ enum Route: Hashable {
     case bike(String)
     case part(String)
     case cost(String)
+    case partsBin
+}
+
+/// Sheets presented from the tab root. One at a time, `.sheet(item:)` on MainTabs.
+enum SheetRoute: Identifiable, Hashable {
+    case addBike
+    case addShoe
+    case addPart(gearId: String)
+    case profile
+
+    var id: String {
+        switch self {
+        case .addBike: return "addBike"
+        case .addShoe: return "addShoe"
+        case .addPart(let g): return "addPart-\(g)"
+        case .profile: return "profile"
+        }
+    }
 }
 
 /// What the Replace sheet is about.
@@ -32,7 +50,17 @@ final class AppModel {
     var tab: AppTab = .garage
     var garagePath: [Route] = []
     var replacing: ReplaceTarget?
+    var sheet: SheetRoute?
     var lastError: String?
+    /// Bumped after every successful write; `Loaded` reloads on change.
+    var dataVersion = 0
+
+    /// Run a write, then refresh every visible screen and the widget.
+    func write(_ action: () async throws -> Void) async throws {
+        try await action()
+        dataVersion += 1
+        await refreshWidget()
+    }
 
     let repo: Repository
     let auth: AuthService?
@@ -54,8 +82,37 @@ final class AppModel {
             auth = nil
             push = nil
             phase = .signedIn
+            openDemoScreen()
         }
         AppModel.shared = self
+    }
+
+    /// Demo only: `-screen service|activity|shoes|bike|part|cost|replace` as a launch argument opens that screen,
+    /// so every screen can be screenshotted from `simctl launch` without tapping.
+    private func openDemoScreen() {
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-screen"), i + 1 < args.count else { return }
+        let fray = PreviewData.bike
+        switch args[i + 1] {
+        case "serviceTab": tab = .service
+        case "activity": tab = .activity
+        case "shoes": tab = .shoes
+        case "bike": garagePath = [.bike(fray.id)]
+        case "part": garagePath = [.part(PreviewData.part.id)]
+        case "cost": garagePath = [.cost(fray.id)]
+        case "replace":
+            replacing = ReplaceTarget(id: PreviewData.part.id, name: PreviewData.part.name, gearId: fray.id, gearName: fray.name)
+        case "service":
+            let s = PreviewData.logService
+            tab = .garage
+            replacing = ReplaceTarget(id: s.componentId, name: s.name, gearId: s.gearId, gearName: s.gearName)
+        case "bin": garagePath = [.partsBin]
+        case "addBike": sheet = .addBike
+        case "addShoe": tab = .shoes; sheet = .addShoe
+        case "addPart": garagePath = [.bike(fray.id)]; sheet = .addPart(gearId: fray.id)
+        case "profile": sheet = .profile
+        default: break
+        }
     }
 
     func start() async {

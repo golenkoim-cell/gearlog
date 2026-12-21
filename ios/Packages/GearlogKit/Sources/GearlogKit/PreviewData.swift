@@ -22,4 +22,11 @@ public enum PreviewData {
     public static var shoes: ShoesData { bundle.shoes }
     public static var service: ServiceData { bundle.service }
     public static var widget: WidgetData { bundle.widget }
+    public static var activity: ActivityData { bundle.activity }
+    public static var partsBin: PartsBinData { bundle.partsBin }
+    public static var profile: ProfileData { bundle.profile }
+    public static var addBike: AddBikeData { bundle.addBike }
+    public static var addPart: AddPartData { bundle.addPart }
+    public static var log: LogData { bundle.log }
+    public static var logService: LogData { bundle.logService }
 }

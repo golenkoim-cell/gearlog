@@ -14,7 +14,7 @@ struct ShoesView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    // TODO(M1): Add a pair (name, surface, since, price, target; or import from Strava) → create_shoe RPC
+                    model.sheet = .addShoe
                 } label: {
                     Image(systemName: "plus")
                 }

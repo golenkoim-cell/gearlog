@@ -146,6 +146,10 @@ export async function recomputeBike(db: SupabaseClient, bikeId: string, now = ne
 
   if (wearRows.length) await db.from('component_wear').upsert(wearRows);
 
+  // A part back below its reminder line (service reset, new life) may remind again: one reminder per status per life.
+  const fresh = states.filter((s) => s.state.status === 'ok' || s.state.status === 'watch').map((s) => s.component.id);
+  if (fresh.length) await db.from('reminders_sent').delete().in('component_id', fresh);
+
   // "Snooze until next ride" ends once a ride on this bike started after the snooze was set.
   const lastRide = rides.filter((r) => r.bikeId === bikeId).map((r) => r.startedAt).sort().at(-1);
   if (lastRide && onBikeNow.size) {

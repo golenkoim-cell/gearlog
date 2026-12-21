@@ -169,6 +169,16 @@ public struct ShoesData: Codable, Hashable, Sendable {
     public let active: [Shoe]
     public let retiredCount: Int
     public let retiredKm: Double
+    /// Strava shoes not added yet, with Strava's km.
+    public let importable: [StravaGear]
+}
+
+/// A piece of Strava gear the app can add (bike or shoes), with Strava's running total.
+public struct StravaGear: Codable, Identifiable, Hashable, Sendable {
+    public var id: String { gearId }
+    public let gearId: String
+    public let name: String
+    public let distanceKm: Double
 }
 
 public struct ServiceData: Codable, Hashable, Sendable {
@@ -190,6 +200,200 @@ public struct WidgetData: Codable, Hashable, Sendable {
     public static let empty = WidgetData(updatedAt: "", item: nil)
 }
 
+public enum GearKind: String, Codable, Sendable, Hashable { case bike, shoe }
+public enum ActivityKind: String, Codable, Sendable, Hashable { case ride, run, walk }
+
+public struct GearChoice: Codable, Identifiable, Hashable, Sendable {
+    public let id: String
+    public let name: String
+    public let kind: GearKind
+}
+
+// MARK: Activity
+
+public struct InboxItem: Codable, Identifiable, Hashable, Sendable {
+    public let id: String
+    public let name: String
+    public let source: String
+    public let startedAt: String
+    public let distanceKm: Double
+    public let movingSeconds: Int
+    public let kind: ActivityKind
+    public let suggestedGearId: String?
+}
+
+public struct GearMappingRow: Codable, Identifiable, Hashable, Sendable {
+    public let id: String
+    public let name: String
+    public let kind: GearKind
+    public let gearId: String?
+    public let gearName: String?
+    public let indoor: Bool
+}
+
+public struct ActivityRow: Codable, Identifiable, Hashable, Sendable {
+    public let id: String
+    public let name: String
+    public let startedAt: String
+    public let distanceKm: Double
+    public let movingSeconds: Int
+    public let kind: ActivityKind
+    public let gearId: String
+    public let gearName: String
+    public let agedParts: Int
+}
+
+public struct ActivityData: Codable, Hashable, Sendable {
+    public let lastSyncAt: String?
+    public let inbox: [InboxItem]
+    public let choices: [GearChoice]
+    public let mappings: [GearMappingRow]
+    public let recent: [ActivityRow]
+}
+
+// MARK: Parts bin
+
+public struct BinPart: Codable, Identifiable, Hashable, Sendable {
+    public let id: String
+    public let name: String
+    public let category: String
+    public let fromGearName: String?
+    public let km: Double
+    public let since: String?
+    public let priceCents: Double?
+}
+
+public struct GonePart: Codable, Identifiable, Hashable, Sendable {
+    public enum Fate: String, Codable, Sendable { case sold, scrapped }
+    public let id: String
+    public let name: String
+    public let gearName: String?
+    public let fate: Fate
+    public let date: String
+    public let km: Double
+    public let saleCents: Double?
+}
+
+public struct PartsBinData: Codable, Hashable, Sendable {
+    public let onShelf: [BinPart]
+    public let gone: [GonePart]
+    public let choices: [GearChoice]
+}
+
+// MARK: Profile
+
+public struct ProfileSettings: Codable, Hashable, Sendable {
+    public var indoorDrivetrainOnly: Bool
+    public var backfillPastRides: Bool
+    public var walksWearShoes: Bool
+
+    public init(indoorDrivetrainOnly: Bool, backfillPastRides: Bool, walksWearShoes: Bool) {
+        self.indoorDrivetrainOnly = indoorDrivetrainOnly
+        self.backfillPastRides = backfillPastRides
+        self.walksWearShoes = walksWearShoes
+    }
+}
+
+public struct StravaStatus: Codable, Hashable, Sendable {
+    public let connected: Bool
+    public let lastSyncAt: String?
+    public let gearFound: Int
+    public let activitiesImported: Int
+}
+
+public struct ProfileData: Codable, Hashable, Sendable {
+    public let strava: StravaStatus
+    public let settings: ProfileSettings
+    public let partsBinCount: Int
+}
+
+// MARK: Add bike / Add part
+
+/// A wear rule as the server produced it. The app only edits the numbers, never which clocks are on.
+public struct Rule: Codable, Hashable, Sendable {
+    public var distanceKm: Double?
+    public var movingHours: Double?
+    public var calendarDays: Int?
+    public var notifyAt: Double
+}
+
+public struct StarterPart: Codable, Identifiable, Hashable, Sendable {
+    public var id: String { name }
+    public let templateId: String
+    public let category: String
+    public let name: String
+    public let rule: Rule
+}
+
+public enum BikeType: String, Codable, CaseIterable, Identifiable, Sendable, Hashable {
+    case road, gravel, mountain, commute, other
+    public var id: String { rawValue }
+}
+
+public struct AddBikeData: Codable, Hashable, Sendable {
+    public let types: [BikeType]
+    public let starterSets: [String: [StarterPart]]
+    public let stravaGear: [StravaGear]
+
+    public func starter(for type: BikeType) -> [StarterPart] { starterSets[type.rawValue] ?? [] }
+}
+
+public enum Clock: String, Codable, CaseIterable, Identifiable, Sendable, Hashable {
+    case distance, movingTime = "moving_time", calendar, either
+    public var id: String { rawValue }
+}
+
+public struct PartTemplate: Codable, Identifiable, Hashable, Sendable {
+    public let id: String
+    public let category: String
+    public let name: String
+    public let defaultClock: Clock
+    public let rules: [String: Rule]
+
+    public func rule(for clock: Clock) -> Rule? { rules[clock.rawValue] }
+}
+
+public struct AddPartData: Codable, Hashable, Sendable {
+    public let gearId: String
+    public let gearName: String
+    public let odometerKm: Double
+    public let templates: [PartTemplate]
+}
+
+// MARK: Log sheet
+
+public enum LogMode: String, Codable, CaseIterable, Identifiable, Sendable, Hashable {
+    case replace, upgrade, service, check
+    public var id: String { rawValue }
+}
+
+/// Where the clock lands after a replace or reset today: a km / hour figure, or a date.
+public struct NextDue: Codable, Hashable, Sendable {
+    public let value: Double?
+    public let date: String?
+    /// km | h | days | date
+    public let unit: String
+}
+
+public struct WearCheckSpec: Codable, Hashable, Sendable {
+    public let unit: String
+    public let replaceAt: Double
+    public let higherIsWorse: Bool
+}
+
+public struct LogData: Codable, Hashable, Sendable {
+    public let componentId: String
+    public let name: String
+    public let category: String
+    public let gearId: String
+    public let gearName: String
+    public let odometerKm: Double
+    public let defaultMode: LogMode
+    public let nextDue: NextDue?
+    public let lastPriceCents: Double?
+    public let check: WearCheckSpec?
+}
+
 /// The whole preview file (Resources/preview-data.json).
 public struct PreviewBundle: Codable, Sendable {
     public let garage: GarageData
@@ -199,4 +403,11 @@ public struct PreviewBundle: Codable, Sendable {
     public let shoes: ShoesData
     public let service: ServiceData
     public let widget: WidgetData
+    public let activity: ActivityData
+    public let partsBin: PartsBinData
+    public let profile: ProfileData
+    public let addBike: AddBikeData
+    public let addPart: AddPartData
+    public let log: LogData
+    public let logService: LogData
 }

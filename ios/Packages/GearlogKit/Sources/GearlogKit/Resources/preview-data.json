@@ -64,7 +64,7 @@
         "dueDate": "2026-12-07"
       }
     ],
-    "partsBinCount": 3,
+    "partsBinCount": 1,
     "shoesToRetire": 1
   },
   "bike": {
@@ -405,7 +405,8 @@
       }
     ],
     "retiredCount": 16,
-    "retiredKm": 15338.7
+    "retiredKm": 15338.7,
+    "importable": []
   },
   "service": {
     "overdue": [
@@ -513,5 +514,1146 @@
       "unit": "km",
       "dueDate": "2026-12-07"
     }
+  },
+  "activity": {
+    "lastSyncAt": "2026-12-07T07:38:00Z",
+    "inbox": [
+      {
+        "id": "demo-inbox-ride",
+        "name": "Morning gravel loop",
+        "source": "garmin",
+        "startedAt": "2026-12-07T07:12:00Z",
+        "distanceKm": 64,
+        "movingSeconds": 9660,
+        "kind": "ride",
+        "suggestedGearId": "bike-fray"
+      }
+    ],
+    "choices": [
+      {
+        "id": "bike-fray",
+        "name": "ENVE Fray",
+        "kind": "bike"
+      },
+      {
+        "id": "shoe-evo",
+        "name": "Evo SL",
+        "kind": "shoe"
+      },
+      {
+        "id": "shoe-speed-yellow",
+        "name": "Speed yellow",
+        "kind": "shoe"
+      },
+      {
+        "id": "shoe-speed-ultra",
+        "name": "Speed Ultra",
+        "kind": "shoe"
+      },
+      {
+        "id": "shoe-slow",
+        "name": "Slow",
+        "kind": "shoe"
+      },
+      {
+        "id": "shoe-boston-12",
+        "name": "Boston 12",
+        "kind": "shoe"
+      }
+    ],
+    "mappings": [
+      {
+        "id": "m-fray",
+        "name": "ENVE Fray",
+        "kind": "bike",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "indoor": false
+      },
+      {
+        "id": "m-shoe-evo",
+        "name": "Evo SL",
+        "kind": "shoe",
+        "gearId": "shoe-evo",
+        "gearName": "Evo SL",
+        "indoor": false
+      },
+      {
+        "id": "m-shoe-speed-yellow",
+        "name": "Speed yellow",
+        "kind": "shoe",
+        "gearId": "shoe-speed-yellow",
+        "gearName": "Speed yellow",
+        "indoor": false
+      },
+      {
+        "id": "m-shoe-speed-ultra",
+        "name": "Speed Ultra",
+        "kind": "shoe",
+        "gearId": "shoe-speed-ultra",
+        "gearName": "Speed Ultra",
+        "indoor": false
+      },
+      {
+        "id": "m-shoe-slow",
+        "name": "Slow",
+        "kind": "shoe",
+        "gearId": "shoe-slow",
+        "gearName": "Slow",
+        "indoor": false
+      },
+      {
+        "id": "m-shoe-boston-12",
+        "name": "Boston 12",
+        "kind": "shoe",
+        "gearId": "shoe-boston-12",
+        "gearName": "Boston 12",
+        "indoor": false
+      }
+    ],
+    "recent": [
+      {
+        "id": "r-2026-12-06",
+        "name": "Long Sunday ride",
+        "startedAt": "2026-12-06T07:30:00Z",
+        "distanceKm": 118,
+        "movingSeconds": 19796,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-12-05",
+        "name": "Ride",
+        "startedAt": "2026-12-05T07:30:00Z",
+        "distanceKm": 72.6,
+        "movingSeconds": 12179,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-12-04",
+        "name": "Ride",
+        "startedAt": "2026-12-04T07:30:00Z",
+        "distanceKm": 47.1,
+        "movingSeconds": 7902,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-12-03",
+        "name": "Ride",
+        "startedAt": "2026-12-03T07:30:00Z",
+        "distanceKm": 35.4,
+        "movingSeconds": 5939,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-29",
+        "name": "Ride",
+        "startedAt": "2026-11-29T07:30:00Z",
+        "distanceKm": 90.8,
+        "movingSeconds": 15233,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-28",
+        "name": "Ride",
+        "startedAt": "2026-11-28T07:30:00Z",
+        "distanceKm": 79.9,
+        "movingSeconds": 13404,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-26",
+        "name": "Ride",
+        "startedAt": "2026-11-26T07:30:00Z",
+        "distanceKm": 67.1,
+        "movingSeconds": 11257,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-24",
+        "name": "Ride",
+        "startedAt": "2026-11-24T07:30:00Z",
+        "distanceKm": 46.7,
+        "movingSeconds": 7834,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-21",
+        "name": "Ride",
+        "startedAt": "2026-11-21T07:30:00Z",
+        "distanceKm": 58.6,
+        "movingSeconds": 9831,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-15",
+        "name": "Ride",
+        "startedAt": "2026-11-15T07:30:00Z",
+        "distanceKm": 32,
+        "movingSeconds": 5368,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-14",
+        "name": "Ride",
+        "startedAt": "2026-11-14T07:30:00Z",
+        "distanceKm": 62.3,
+        "movingSeconds": 10451,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-12",
+        "name": "Ride",
+        "startedAt": "2026-11-12T07:30:00Z",
+        "distanceKm": 88.1,
+        "movingSeconds": 14780,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-10",
+        "name": "Ride",
+        "startedAt": "2026-11-10T07:30:00Z",
+        "distanceKm": 38,
+        "movingSeconds": 6375,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-09",
+        "name": "Ride",
+        "startedAt": "2026-11-09T07:30:00Z",
+        "distanceKm": 63.4,
+        "movingSeconds": 10636,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-08",
+        "name": "Ride",
+        "startedAt": "2026-11-08T07:30:00Z",
+        "distanceKm": 21,
+        "movingSeconds": 3523,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      },
+      {
+        "id": "r-2026-11-07",
+        "name": "Ride",
+        "startedAt": "2026-11-07T07:30:00Z",
+        "distanceKm": 12.6,
+        "movingSeconds": 2114,
+        "kind": "ride",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "agedParts": 5
+      }
+    ]
+  },
+  "partsBin": {
+    "onShelf": [
+      {
+        "id": "c-chain-spare",
+        "name": "12-speed chain",
+        "category": "chain",
+        "fromGearName": null,
+        "km": 0,
+        "since": "2026-11-20",
+        "priceCents": 4200
+      }
+    ],
+    "gone": [
+      {
+        "id": "c-chain-2",
+        "name": "Chain",
+        "gearName": "ENVE Fray",
+        "fate": "scrapped",
+        "date": "2026-02-09",
+        "km": 2962,
+        "saleCents": null
+      },
+      {
+        "id": "c-chain-1",
+        "name": "Chain",
+        "gearName": "ENVE Fray",
+        "fate": "scrapped",
+        "date": "2025-04-14",
+        "km": 2510,
+        "saleCents": null
+      }
+    ],
+    "choices": [
+      {
+        "id": "bike-fray",
+        "name": "ENVE Fray",
+        "kind": "bike"
+      }
+    ]
+  },
+  "profile": {
+    "strava": {
+      "connected": true,
+      "lastSyncAt": "2026-12-07T07:38:00Z",
+      "gearFound": 6,
+      "activitiesImported": 464
+    },
+    "settings": {
+      "indoorDrivetrainOnly": true,
+      "backfillPastRides": false,
+      "walksWearShoes": false
+    },
+    "partsBinCount": 1
+  },
+  "addBike": {
+    "types": [
+      "road",
+      "gravel",
+      "mountain",
+      "commute",
+      "other"
+    ],
+    "starterSets": {
+      "road": [
+        {
+          "templateId": "chain",
+          "category": "chain",
+          "name": "Chain",
+          "rule": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cassette",
+          "category": "cassette",
+          "name": "Cassette",
+          "rule": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · front",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · rear",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · front",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · rear",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "bar_tape",
+          "category": "bar_tape",
+          "name": "Bar tape",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cables",
+          "category": "cables",
+          "name": "Shift cable",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      ],
+      "gravel": [
+        {
+          "templateId": "chain",
+          "category": "chain",
+          "name": "Chain",
+          "rule": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cassette",
+          "category": "cassette",
+          "name": "Cassette",
+          "rule": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · front",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · rear",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "sealant",
+          "category": "sealant",
+          "name": "Tubeless sealant · front",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 91,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "sealant",
+          "category": "sealant",
+          "name": "Tubeless sealant · rear",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 91,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · front",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · rear",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "bar_tape",
+          "category": "bar_tape",
+          "name": "Bar tape",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cables",
+          "category": "cables",
+          "name": "Shift cable",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      ],
+      "mountain": [
+        {
+          "templateId": "chain",
+          "category": "chain",
+          "name": "Chain",
+          "rule": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cassette",
+          "category": "cassette",
+          "name": "Cassette",
+          "rule": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · front",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · rear",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "sealant",
+          "category": "sealant",
+          "name": "Tubeless sealant · front",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 91,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "sealant",
+          "category": "sealant",
+          "name": "Tubeless sealant · rear",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 91,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · front",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · rear",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "fork",
+          "category": "fork",
+          "name": "Fork lower service",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": 50,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "shock",
+          "category": "shock",
+          "name": "Shock air-can service",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": 50,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "dropper",
+          "category": "dropper",
+          "name": "Dropper post service",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": 200,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        }
+      ],
+      "commute": [
+        {
+          "templateId": "chain",
+          "category": "chain",
+          "name": "Chain",
+          "rule": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cassette",
+          "category": "cassette",
+          "name": "Cassette",
+          "rule": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · front",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "tyre",
+          "category": "tyre",
+          "name": "Tyre · rear",
+          "rule": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · front",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads · rear",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cables",
+          "category": "cables",
+          "name": "Shift cable",
+          "rule": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      ],
+      "other": [
+        {
+          "templateId": "chain",
+          "category": "chain",
+          "name": "Chain",
+          "rule": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "cassette",
+          "category": "cassette",
+          "name": "Cassette",
+          "rule": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        },
+        {
+          "templateId": "brake_pads",
+          "category": "brake_pads",
+          "name": "Brake pads",
+          "rule": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          }
+        }
+      ]
+    },
+    "stravaGear": []
+  },
+  "addPart": {
+    "gearId": "bike-fray",
+    "gearName": "ENVE Fray",
+    "odometerKm": 8412,
+    "templates": [
+      {
+        "id": "chain",
+        "category": "chain",
+        "name": "Chain",
+        "defaultClock": "distance",
+        "rules": {
+          "distance": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 120,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "cassette",
+        "category": "cassette",
+        "name": "Cassette",
+        "defaultClock": "distance",
+        "rules": {
+          "distance": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 360,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 730,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 9000,
+            "movingHours": null,
+            "calendarDays": 730,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "tyre",
+        "category": "tyre",
+        "name": "Tyre",
+        "defaultClock": "distance",
+        "rules": {
+          "distance": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 160,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 730,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 4000,
+            "movingHours": null,
+            "calendarDays": 730,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "sealant",
+        "category": "sealant",
+        "name": "Tubeless sealant",
+        "defaultClock": "calendar",
+        "rules": {
+          "distance": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 100,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 91,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 3000,
+            "movingHours": null,
+            "calendarDays": 91,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "brake_pads",
+        "category": "brake_pads",
+        "name": "Brake pads",
+        "defaultClock": "distance",
+        "rules": {
+          "distance": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 80,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 2000,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "fork",
+        "category": "fork",
+        "name": "Fork lower service",
+        "defaultClock": "moving_time",
+        "rules": {
+          "distance": {
+            "distanceKm": 2500,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 50,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 2500,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "shock",
+        "category": "shock",
+        "name": "Shock air-can service",
+        "defaultClock": "moving_time",
+        "rules": {
+          "distance": {
+            "distanceKm": 2500,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 50,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 2500,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "dropper",
+        "category": "dropper",
+        "name": "Dropper post service",
+        "defaultClock": "moving_time",
+        "rules": {
+          "distance": {
+            "distanceKm": 5000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 200,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 5000,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "bar_tape",
+        "category": "bar_tape",
+        "name": "Bar tape",
+        "defaultClock": "calendar",
+        "rules": {
+          "distance": {
+            "distanceKm": 10000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 400,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 10000,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      },
+      {
+        "id": "cables",
+        "category": "cables",
+        "name": "Shift cable",
+        "defaultClock": "calendar",
+        "rules": {
+          "distance": {
+            "distanceKm": 8000,
+            "movingHours": null,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "moving_time": {
+            "distanceKm": null,
+            "movingHours": 320,
+            "calendarDays": null,
+            "notifyAt": 0.9
+          },
+          "calendar": {
+            "distanceKm": null,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          },
+          "either": {
+            "distanceKm": 8000,
+            "movingHours": null,
+            "calendarDays": 365,
+            "notifyAt": 0.9
+          }
+        }
+      }
+    ]
+  },
+  "log": {
+    "componentId": "c-chain-3",
+    "name": "Chain",
+    "category": "chain",
+    "gearId": "bike-fray",
+    "gearName": "ENVE Fray",
+    "odometerKm": 8412,
+    "defaultMode": "replace",
+    "nextDue": {
+      "value": 11412,
+      "unit": "km"
+    },
+    "lastPriceCents": 4200,
+    "check": {
+      "unit": "%",
+      "replaceAt": 0.75,
+      "higherIsWorse": true
+    }
+  },
+  "logService": {
+    "componentId": "c-sealant",
+    "name": "Tubeless sealant",
+    "category": "sealant",
+    "gearId": "bike-fray",
+    "gearName": "ENVE Fray",
+    "odometerKm": 8412,
+    "defaultMode": "service",
+    "nextDue": {
+      "date": "2027-03-07",
+      "unit": "date"
+    },
+    "lastPriceCents": 900,
+    "check": null
   }
 }

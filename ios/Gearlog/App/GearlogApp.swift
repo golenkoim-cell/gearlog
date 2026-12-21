@@ -47,7 +47,7 @@ struct MainTabs: View {
                 NavigationStack { ServiceView() }
             }
             Tab("Activity", systemImage: "waveform.path", value: AppTab.activity) {
-                NavigationStack { ActivityPlaceholder() }
+                NavigationStack { ActivityView() }
             }
             Tab("Shoes", systemImage: "figure.run", value: AppTab.shoes) {
                 NavigationStack { ShoesView() }
@@ -57,17 +57,13 @@ struct MainTabs: View {
         .sheet(item: $model.replacing) { target in
             ReplaceSheet(target: target)
         }
-    }
-}
-
-/// Not designed yet — see mockups/web/Rides.dc.html for the flow (activity inbox, gear mapping).
-struct ActivityPlaceholder: View {
-    var body: some View {
-        ContentUnavailableView(
-            "Activity",
-            systemImage: "waveform.path",
-            description: Text("Rides and runs from Strava, and the inbox for activities without a bike or shoe.")
-        )
-        .navigationTitle("Activity")
+        .sheet(item: $model.sheet) { sheet in
+            switch sheet {
+            case .addBike: AddBikeSheet()
+            case .addShoe: AddShoeSheet()
+            case .addPart(let gearId): AddPartSheet(gearId: gearId)
+            case .profile: ProfileSheet()
+            }
+        }
     }
 }

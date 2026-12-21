@@ -41,10 +41,13 @@ supabase functions serve --env-file supabase/.env.local
 - **Engine first.** Rule changes go into `_shared/domain/` with a test BEFORE any screen uses them. If a fixture
   assertion changes, update the mockup numbers too and say so.
 - **Screens talk to `Repository` only** (`Services/Repository.swift`). New call → protocol + `LiveRepository` +
-  `PreviewRepository`. Writes go through RPCs (`log_part_swap`, `install_from_bin`, `snooze_part`, `create_shoe`),
-  then `recompute`. Never multi-step client writes.
+  `PreviewRepository`. Writes go through RPCs (`log_part_swap`, `log_service`, `install_from_bin`, `create_bike`,
+  `add_component`, `create_shoe`, `snooze_part`) or a single-row update (ride → gear, gear mapping, profile settings),
+  then `recompute`, all inside `model.write {}` so every `Loaded` screen reloads. Never multi-step client writes.
 - **Demo mode**: with no `Secrets.xcconfig` the app runs on `PreviewData` with no sign-in. Build every screen there
   first. Previews use `AppModel(demo: true)`.
+  Launch argument `-screen <name>` opens a screen directly for screenshots (`xcrun simctl launch <sim> app.gearlog.Gearlog
+  -screen addBike`): serviceTab activity shoes bike part cost replace service bin addBike addShoe addPart profile.
 - **Formatting lives in `Fmt`** (GearlogKit). Money is cents everywhere; dates arrive as `YYYY-MM-DD` strings.
 - **Tokens only**: `Palette.*`, `Typeface.numeral`, system text styles. No hex in views. Check light AND dark.
 - **Minimal by rule** (docs/07): one headline number per card, one status cue per row, colour always with words,

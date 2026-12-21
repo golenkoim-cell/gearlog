@@ -102,8 +102,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         guard let componentId = info["componentId"] as? String else { return }
         let gearId = info["gearId"] as? String ?? ""
         let action = response.actionIdentifier
-        await MainActor.run {
-            Task { await AppModel.shared?.handleNotificationAction(action, componentId: componentId, gearId: gearId) }
-        }
+        await AppModel.shared?.handleNotificationAction(action, componentId: componentId, gearId: gearId)
     }
 }

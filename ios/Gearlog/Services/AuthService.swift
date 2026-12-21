@@ -92,6 +92,27 @@ final class AuthService {
         try? await client.auth.signOut()
     }
 
+    // MARK: Connect Strava (already signed in with Apple or email)
+
+    private struct ConnectStart: Encodable { let client = "ios" }
+    private struct ConnectURL: Decodable { let url: URL }
+
+    /// The Strava authorize URL for this user; open it in ASWebAuthenticationSession, which catches gearlog://connect.
+    func stravaConnectURL() async throws -> URL {
+        let r: ConnectURL = try await client.functions.invoke(
+            "strava-oauth/start",
+            options: FunctionInvokeOptions(body: ConnectStart())
+        )
+        return r.url
+    }
+
+    /// gearlog://connect?strava=connected | denied | missing_scope | expired | linked_elsewhere | error
+    static func connectResult(_ callback: URL) throws {
+        let status = URLComponents(url: callback, resolvingAgainstBaseURL: false)?
+            .queryItems?.first { $0.name == "strava" }?.value ?? "error"
+        if status != "connected" { throw AuthError.strava(status) }
+    }
+
     // MARK: Nonce helpers (Apple requires the SHA-256 of the nonce in the request, the raw nonce for Supabase)
 
     private static func randomNonce(length: Int = 32) -> String {

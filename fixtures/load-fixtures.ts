@@ -35,6 +35,23 @@ export function loadFixtures(): GearData {
     }
   }
 
+  // Parts bin (mockups/web/PartsBin): a spare chain bought before it is fitted — no installation yet.
+  components.push({
+    id: 'c-chain-spare', category: 'chain', name: '12-speed chain', rule: { distanceKm: 3000, notifyAt: 0.9 },
+    counterResetAt: '2026-11-20',
+  });
+  const partExtras: GearData['partExtras'] = {
+    'c-chain-1': { retiredReason: 'scrapped', priceCents: null, purchasedOn: null },
+    'c-chain-2': { retiredReason: 'scrapped', priceCents: null, purchasedOn: null },
+    'c-chain-spare': { retiredReason: null, priceCents: 4200, purchasedOn: '2026-11-20' },
+  };
+  const mappings: GearData['mappings'] = [
+    { id: 'm-fray', providerGearId: 'b-fray', name: 'ENVE Fray', kind: 'bike', gearId: 'bike-fray', indoor: false, distanceKm: 8412, retired: false },
+    ...shoes.active.map((s: { id: string; name: string; km: number }) => ({
+      id: `m-${s.id}`, providerGearId: `g-${s.id}`, name: s.name, kind: 'shoe' as const, gearId: s.id, indoor: false, distanceKm: s.km, retired: false,
+    })),
+  ];
+
   return {
     asOf: fray.asOf,
     settings: fray.settings,
@@ -45,7 +62,11 @@ export function loadFixtures(): GearData {
     entries,
     measurements: fray.wearMeasurements ?? [],
     retiredShoeKm: shoes.retiredKm,
-    partsBinCount: 3,
+    partsBinCount: 1,
     lastSyncAt: '2026-12-07T07:38:00Z',
+    partExtras,
+    mappings,
+    profile: { indoorDrivetrainOnly: fray.settings.indoorDrivetrainOnly, backfillPastRides: false, walksWearShoes: false },
+    stravaConnected: true,
   };
 }

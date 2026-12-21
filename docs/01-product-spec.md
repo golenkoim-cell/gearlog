@@ -19,21 +19,21 @@ Floating tab bar (iOS 18 `TabView` with `Tab`): **Garage · Service · Activity 
 Deep links: `gearlog://part/<componentId>` (widget, notifications), `gearlog://auth/callback` (sign-in).
 
 ## Screens
-| Screen | Where | Mockup | State in starter pack |
+| Screen | Where | Mockup | State (21 Dec 2026) |
 |---|---|---|---|
 | Welcome & sign in | root when signed out | ios-Welcome | built |
 | Garage | tab 1 | ios-Garage / ios-GarageDark | **reference** |
 | Bike detail | push `.bike` | ios-Bike | built |
 | Part detail (bike part or shoe) | push `.part` | ios-Part | **reference** |
-| Replace / Upgrade / Service / Check | sheet | ios-Log | Replace + Upgrade wired |
+| Replace / Upgrade / Service / Check | sheet | ios-Log | built (all four modes) |
 | Service | tab 2 | ios-Service | built |
-| Activity & gear mapping | tab 3 | web/Rides | placeholder |
+| Activity & gear mapping | tab 3 | web/Rides | built |
 | Shoes | tab 4 | ios-Shoes | built |
 | Cost per day & km | push `.cost` | ios-Cost | **reference** |
-| Add bike (+ starter parts, odometer from Strava) | sheet from Garage + | web/AddBike | TODO |
-| Add part & rule | sheet from Bike | web/AddComponent | TODO |
-| Parts bin | push from Garage / profile | web/PartsBin | TODO |
-| Profile & connections | sheet from Garage toolbar | web/Connect | TODO |
+| Add bike (+ starter parts, odometer from Strava) | sheet from Garage + | web/AddBike | built |
+| Add part & rule | sheet from Bike + | web/AddComponent | built |
+| Parts bin | push from Garage / profile | web/PartsBin | built |
+| Profile & connections | sheet from Garage toolbar | web/Connect | built (account deletion: M5) |
 | Widget + notifications | Lock Screen | ios-Lock | built (widget), push wired |
 
 Numbers on ENVE Fray and shoe screens come from `fixtures/` through the engine and view models. Others are illustrative.
@@ -51,7 +51,7 @@ sync banners; last sync lives in Profile.
 
 **Bike** — Drawing, name, "Type · since Mon YYYY". Stats row: km · hours · € per day (taps through to Cost). Parts
 grouped (Drivetrain, Wheels & tyres, Brakes, Suspension, Cockpit…): name, "used of limit unit", % in status colour.
-Toolbar: Log service. TODO: History and Specs sections, + part.
+Toolbar: + part, Log service (menu of parts, most worn first). TODO: History and Specs sections.
 
 **Part** — "Name · Bike" eyebrow, remaining as a huge numeral ("60 km left" / "22 days over"), due line ("Due around
 Wednesday, 9 December"), pace line, progress bar with used/limit. Details: installed, replace every, last wear check,
@@ -60,8 +60,9 @@ Shoes use the same screen (target km instead of rule).
 
 **Replace sheet** — Segmented Replace · Upgrade · Service · Check. Date, bike, new part name, cost, old part goes to
 (Parts bin / Sold + price / Scrap). Replace and Upgrade call `log_part_swap` (one transaction) then `recompute`.
-Upgrade books an upgrade cost, Replace a wear-part cost. TODO: Service (counter reset), Check (wear measurement),
-receipt scan with VisionKit.
+Upgrade books an upgrade cost, Replace a wear-part cost. Service (`log_service` 'serviced', optional counter reset)
+opens by default for sealant and suspension; Check records a reading (chain %, pad/tyre mm) and never resets.
+Footer: "Next reminder at 11,412 km." TODO: receipt scan with VisionKit.
 
 **Service** — Inset grouped List: Overdue (coral header), This week, Later (≤ 90 days). Rows like Up next, with
 "around Thu 10 Dec" for forecasts. Swipe: Done (opens Replace sheet) · Snooze (a week). Empty: "All caught up".

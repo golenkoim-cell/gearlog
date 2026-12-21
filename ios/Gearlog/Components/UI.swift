@@ -2,7 +2,9 @@ import SwiftUI
 import GearlogKit
 
 /// Loads data for a screen with loading / error / content states and pull to refresh.
+/// Reloads whenever `AppModel.dataVersion` bumps (after any write), so screens behind a sheet stay current.
 struct Loaded<Value, Content: View>: View {
+    @Environment(AppModel.self) private var model
     let load: () async throws -> Value
     @ViewBuilder let content: (Value) -> Content
 
@@ -26,7 +28,7 @@ struct Loaded<Value, Content: View>: View {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .task { await reload() }
+        .task(id: model.dataVersion) { await reload() }
         .refreshable { await reload() }
     }
 

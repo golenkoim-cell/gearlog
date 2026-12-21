@@ -11,6 +11,22 @@ final class PreviewDataTests: XCTestCase {
         XCTAssertEqual(PreviewData.part.previous.count, 2)
         XCTAssertEqual(PreviewData.shoes.suggestedRetireKm, 800)
         XCTAssertEqual(PreviewData.bike.groups.first?.name, "Drivetrain")
+        XCTAssertEqual(PreviewData.addBike.starter(for: .gravel).count, 10)
+        XCTAssertEqual(PreviewData.log.defaultMode, .replace)
+        XCTAssertEqual(PreviewData.logService.defaultMode, .service)
+        XCTAssertEqual(PreviewData.partsBin.onShelf.first?.priceCents, 4200)
+        XCTAssertEqual(PreviewData.activity.inbox.first?.suggestedGearId, "bike-fray")
+    }
+
+    func testSetupPhrases() {
+        XCTAssertEqual(Fmt.nextDue(PreviewData.log.nextDue), "Next reminder at 11,412 km.")
+        XCTAssertEqual(Fmt.nextDue(PreviewData.logService.nextDue), "Next reminder on 7 Mar 2027.")
+        XCTAssertEqual(Fmt.duration(seconds: 9660), "2 h 41 min")
+        XCTAssertEqual(Fmt.binDetail(PreviewData.partsBin.onShelf[0]), "New, unused · bought Nov 2026 · €42")
+        XCTAssertEqual(Fmt.goneDetail(PreviewData.partsBin.gone[0]), "ENVE Fray · scrapped Feb 2026 · lasted 2,962 km")
+        let chain = PreviewData.addPart.templates.first { $0.id == "chain" }!
+        XCTAssertEqual(Fmt.interval(chain.rule(for: .either)!), "3,000 km or 12 months")
+        XCTAssertEqual(Fmt.monthsToDays(3), 91)
     }
 }
 

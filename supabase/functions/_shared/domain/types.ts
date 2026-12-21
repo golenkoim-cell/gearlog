@@ -94,6 +94,8 @@ export interface Ride {
   indoor: boolean;
   source: RideSource;
   name?: string;
+  /** Display only (Activity screen): what Strava called it. Wear rules never read this. */
+  kind?: 'ride' | 'run' | 'walk';
 }
 
 export interface Settings {
