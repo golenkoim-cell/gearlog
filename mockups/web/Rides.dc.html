@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activity and gear mapping</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:62px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#868C96;font-weight:500">Last sync 4 min ago</span>
+        <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-0.5px">Activity</h1>
+      </div>
+      <button aria-label="Sync now" style="width:44px;height:44px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg>
+      </button>
+    </div>
+
+    <div style="background:#16181C;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(255,178,62,0.35)">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <span style="font-size:12px;font-weight:700;color:#FFB23E;letter-spacing:0.6px;text-transform:uppercase">Which bike was this?</span>
+        <span style="font-size:15px;font-weight:600">Morning gravel loop</span>
+        <span style="font-size:12px;color:#9BA1AB">Garmin · today 07:12 · 64 km · 2 h 41 min · no gear set</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px">
+        <button style="height:44px;border-radius:12px;border:none;background:#D4FF3A;color:#0B0C0E;font:700 13px Inter,sans-serif">Fray</button>
+        <button style="height:44px;border-radius:12px;border:none;background:#1F2228;color:#F4F5F7;font:600 13px Inter,sans-serif">Secan</button>
+        <button style="height:44px;border-radius:12px;border:none;background:#1F2228;color:#F4F5F7;font:600 13px Inter,sans-serif">Spark</button>
+        <button style="height:44px;border-radius:12px;border:none;background:#1F2228;color:#F4F5F7;font:600 13px Inter,sans-serif">Octane</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Gear mapping</span>
+        <button style="border:none;background:none;color:#D4FF3A;font:600 13px Inter,sans-serif;padding:0">Edit</button>
+      </div>
+      <div style="background:#16181C;border-radius:18px;padding:0 14px">
+        <div style="display:flex;align-items:center;gap:10px;height:46px;border-bottom:1px solid #23262C;font-size:14px"><span style="width:7px;height:7px;border-radius:4px;background:#FC4C02"></span><span style="color:#C9CDD3;flex:1">Fray</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span style="font-weight:600;flex:1;text-align:right">ENVE Fray</span></div>
+        <div style="display:flex;align-items:center;gap:10px;height:46px;border-bottom:1px solid #23262C;font-size:14px"><span style="width:7px;height:7px;border-radius:4px;background:#FC4C02"></span><span style="color:#C9CDD3;flex:1">Secan</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span style="font-weight:600;flex:1;text-align:right">Fairlight Secan</span></div>
+        <div style="display:flex;align-items:center;gap:10px;height:46px;border-bottom:1px solid #23262C;font-size:14px"><span style="width:7px;height:7px;border-radius:4px;background:#FC4C02"></span><span style="color:#C9CDD3;flex:1">Spark 29</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span style="font-weight:600;flex:1;text-align:right">Scott Spark</span></div>
+        <div style="display:flex;align-items:center;gap:10px;height:46px;font-size:14px"><span style="width:7px;height:7px;border-radius:4px;background:#F4F5F7"></span><span style="color:#C9CDD3;flex:1">Indoor trainer</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span style="font-weight:600;flex:1;text-align:right">Fray · chain only</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">This week</span>
+      <div style="background:#16181C;border-radius:18px;padding:0 14px">
+        <div style="display:flex;align-items:center;gap:12px;height:60px;border-bottom:1px solid #23262C">
+          <div style="width:40px;display:flex;flex-direction:column;align-items:center"><span style="font-size:11px;color:#9BA1AB;font-weight:600">SUN</span><span style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700">6</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Long Sunday ride</span><span style="font-size:12px;color:#9BA1AB">ENVE Fray · aged 7 parts</span></div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700">118 km</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;height:60px;border-bottom:1px solid #23262C">
+          <div style="width:40px;display:flex;flex-direction:column;align-items:center"><span style="font-size:11px;color:#9BA1AB;font-weight:600">SAT</span><span style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700">5</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Trail laps</span><span style="font-size:12px;color:#9BA1AB">Scott Spark · 2 h 10 min on suspension</span></div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700">32 km</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;height:60px">
+          <div style="width:40px;display:flex;flex-direction:column;align-items:center"><span style="font-size:11px;color:#9BA1AB;font-weight:600">THU</span><span style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700">3</span></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">Easy run</span><span style="font-size:12px;color:#9BA1AB">Run · Boston 12</span></div>
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700">10 km</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav style="position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(18,19,22,0.96);border-top:1px solid #1F2228;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));padding-top:10px;box-sizing:border-box">
+    <a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#868C96;font-size:11px;font-weight:600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Garage</a>
+    <a href="Reminders.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#868C96;font-size:11px;font-weight:600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/></svg>Service</a>
+    <a href="Rides.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#D4FF3A;font-size:11px;font-weight:600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</a>
+    <a href="Insights.dc.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#868C96;font-size:11px;font-weight:600">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Insights</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

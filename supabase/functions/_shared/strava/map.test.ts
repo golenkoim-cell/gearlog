@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { isCycling, jobFromEvent, toRideRow } from './map.ts';
+import { isCycling, isImported, jobFromEvent, toRideRow } from './map.ts';
 import type { StravaActivity } from './map.ts';
 
 const activity: StravaActivity = {
@@ -53,4 +53,16 @@ test('webhook events become jobs', () => {
     'athlete_deauth',
   );
   assert.equal(jobFromEvent({ ...base, object_type: 'athlete', aspect_type: 'update', updates: {} }), null);
+});
+
+test('runs map onto shoes; treadmill runs are indoor; walks only when opted in', () => {
+  const shoes = [{ provider_gear_id: 'g21639834', bike_id: 'shoe-slow', is_indoor: false }];
+  const r = toRideRow({ ...activity, id: 2, sport_type: 'Run', gear_id: 'g21639834', distance: 10000 }, shoes);
+  assert.equal(r.activity_kind, 'run');
+  assert.equal(r.bike_id, 'shoe-slow');
+  assert.equal(toRideRow({ ...activity, sport_type: 'VirtualRun' }, shoes).indoor, true);
+  assert.ok(isImported({ sport_type: 'TrailRun' }));
+  assert.ok(!isImported({ sport_type: 'Hike' }));
+  assert.ok(isImported({ sport_type: 'Hike' }, true));
+  assert.ok(!isImported({ sport_type: 'Swim' }, true));
 });

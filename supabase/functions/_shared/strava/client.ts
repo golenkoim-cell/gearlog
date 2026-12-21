@@ -75,5 +75,9 @@ export const strava = {
     get<StravaActivity[]>(token, `/athlete/activities?after=${after}&per_page=100&page=${page}`),
   /** Needs profile:read_all to include bikes. */
   athlete: (token: string) =>
-    get<{ id: number; bikes?: { id: string; name: string; distance: number; retired?: boolean }[] }>(token, '/athlete'),
+    get<{
+      id: number;
+      bikes?: { id: string; name: string; distance: number; retired?: boolean }[];
+      shoes?: { id: string; name: string; distance: number; retired?: boolean }[];
+    }>(token, '/athlete'),
 };

@@ -21,6 +21,7 @@ export type ComponentCategory =
   | 'bar_tape'
   | 'cables'
   | 'headset'
+  | 'shoe'
   | 'other';
 
 /** Categories that indoor (trainer) rides wear when Settings.indoorDrivetrainOnly is on. */
@@ -31,6 +32,15 @@ export const DRIVETRAIN_CATEGORIES: ReadonlySet<ComponentCategory> = new Set<Com
   'derailleur',
   'bottom_bracket',
 ]);
+
+/** Indoor activities always wear these: the drivetrain on a trainer, and shoes on a treadmill. */
+export const INDOOR_WEAR_CATEGORIES: ReadonlySet<ComponentCategory> = new Set<ComponentCategory>([
+  ...DRIVETRAIN_CATEGORIES,
+  'shoe',
+]);
+
+/** A piece of gear: a bike (with components) or a pair of running shoes (one implicit 'shoe' component). */
+export type GearKind = 'bike' | 'shoe';
 
 export type Trigger = 'distance' | 'moving_time' | 'calendar';
 

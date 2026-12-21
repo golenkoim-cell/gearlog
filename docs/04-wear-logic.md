@@ -10,6 +10,8 @@ A ride counts for a component when it
 4. is not indoor while the part is outside the drivetrain and the user keeps "Indoor rides wear drivetrain only" on
    (default). Drivetrain = chain, cassette, chainring, derailleur, bottom bracket.
 
+Treadmill runs always count for shoes (category `shoe` is in INDOOR_WEAR_CATEGORIES with the drivetrain).
+
 Usage = Σ km and Σ moving hours of those rides + the part's initial usage. **Calendar days** run from
 `counter_reset_at` to now whether or not the part is on a bike — sealant dries in a stored wheel too.
 
@@ -71,18 +73,9 @@ Sealant reset 27 Oct → 41 / 90 days = 46 %. Bar tape 14 Feb → 296 / 365 = 81
 - Used part → `initial_*` usage.
 - Wear check reading (chain checker) does not change progress in v1; it is shown with a "replace at" line. A reading over
   the line marks the part overdue in the UI copy. Candidate for v1.1: learn the user's real chain life from readings.
-- Reminders: one push per status per component life; snooze suppresses until its date.
+- Reminders: one push per status per component life; a snooze suppresses until its date or until the part reaches its km (whichever was set).
 
-## 8. Display rules (engine, `service.ts` + `attribution.ts`)
-- **Open parts** (Service timeline, Garage "Up next"): progress ≥ 75 % (watch and up). Up next shows the top 3 by
-  progress, snoozed parts left out.
-- **Service groups** (`serviceBucket`): Overdue = past a limit · This week = due soon, or forecast ≤ 7 days ·
-  Later = the rest. A snoozed part drops to Later (overdue stays Overdue).
-- **"Aged N parts"** on a ride (`partsAgedByRide`): parts on a km or ride-hour clock that the ride counted for.
-  Calendar-only parts age by date, so a ride doesn't count for them (Fray Sunday ride → 5 parts). If any of them is
-  suspension, the row shows the ride's moving time "on suspension" instead.
-- **Reset-type parts** (`RESET_CATEGORIES`: sealant, fork, shock, dropper): Log service opens on *Service*, which
-  resets the same part's counter. Everything else opens on *Replace*.
-- **Wear checks** (`WEAR_CHECKS`): chain stretch in % (replace at 0.75, higher is worse); pad, rotor and tyre thickness
-  in mm (lower is worse). `pastReplaceLine` drives the "replace now" copy; readings never change progress (§7).
-- **Snooze**: 1 week, 2 weeks, or until the next ride on that bike (cleared by `recompute` once a newer ride exists).
+## 8. Running shoes
+One clock: distance. Target = per pair (default: `suggestedRetireKm` = median of the runner's retired pairs with
+≥ 100 km, rounded to 50 km; needs ≥ 3 pairs, else 700 km). Same statuses as parts (watch at 75 %, due soon at 90 %,
+overdue at 100 %). Code: `shoes.ts`, tests: `shoes.test.ts` (uses the owner's real retired pairs → 800 km).

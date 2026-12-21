@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iOS Service</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F4F4F2;color:#0B0B0C;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:62px 20px 0;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <h1 style="margin:0;font-family:-apple-system,'SF Pro Display',Inter,system-ui,sans-serif;font-size:34px;font-weight:700;letter-spacing:-0.6px">Service</h1>
+      <span style="font-size:15px;color:#6B6B70;padding-bottom:6px">6 open</span>
+    </div>
+
+    <div role="tablist" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));background:#E3E3DF;border-radius:10px;padding:2px">
+      <button role="tab" aria-selected="true" style="height:32px;border:none;border-radius:8px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.12);font:600 13px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C">Upcoming</button>
+      <button role="tab" aria-selected="false" style="height:32px;border:none;border-radius:8px;background:transparent;font:500 13px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C">History</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;font-weight:600;color:#C42B20;padding-left:18px">Overdue</span>
+      <div style="background:#FFFFFF;border-radius:22px;overflow:hidden">
+        <div style="position:relative;height:64px;border-bottom:1px solid #EFEFEC">
+          <div style="position:absolute;right:0;top:0;bottom:0;display:flex">
+            <button style="width:78px;border:none;background:#6B6B70;color:#FFFFFF;font:600 14px -apple-system,'SF Pro Text',Inter,sans-serif">Snooze</button>
+            <button style="width:78px;border:none;background:#0B0B0C;color:#FFFFFF;font:600 14px -apple-system,'SF Pro Text',Inter,sans-serif">Done</button>
+          </div>
+          <div style="position:absolute;top:0;bottom:0;left:-156px;width:100%;background:#FFFFFF;display:flex;align-items:center;padding:0 18px;box-sizing:border-box">
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Tubeless sealant</span><span style="font-size:13px;color:#6B6B70">Scott Spark · every 90 days</span></div>
+            <span style="font-size:15px;font-weight:600;color:#C42B20">22 days over</span>
+          </div>
+        </div>
+        <a href="ios-Shoes.dc.html" style="display:flex;align-items:center;height:64px;padding:0 18px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Retire Evo SL</span><span style="font-size:13px;color:#6B6B70">Running shoes · 1,117 of 800 km</span></div>
+          <span style="font-size:15px;font-weight:600;color:#C42B20">317 km over</span>
+        </a>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;color:#6B6B70;padding-left:18px">This week</span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:0 18px">
+        <a href="ios-Part.dc.html" style="display:flex;align-items:center;height:64px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Chain</span><span style="font-size:13px;color:#6B6B70">ENVE Fray · around Wed 9 Dec</span></div>
+          <span style="font-size:15px;font-weight:600;color:#A85A00;font-variant-numeric:tabular-nums">60 km</span>
+        </a>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;color:#6B6B70;padding-left:18px">Later</span>
+      <div style="background:#FFFFFF;border-radius:22px;padding:0 18px">
+        <div style="display:flex;align-items:center;height:64px;border-bottom:1px solid #EFEFEC">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Brake pads · rear</span><span style="font-size:13px;color:#6B6B70">Fairlight Secan · around 21 Dec</span></div>
+          <span style="font-size:15px;font-weight:600;color:#6B6B70;font-variant-numeric:tabular-nums">350 km</span>
+        </div>
+        <div style="display:flex;align-items:center;height:64px;border-bottom:1px solid #EFEFEC">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Fork lower service</span><span style="font-size:13px;color:#6B6B70">Scott Spark · ride hours</span></div>
+          <span style="font-size:15px;font-weight:600;color:#6B6B70;font-variant-numeric:tabular-nums">12 h</span>
+        </div>
+        <div style="display:flex;align-items:center;height:64px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:600">Bar tape</span><span style="font-size:13px;color:#6B6B70">ENVE Fray · yearly</span></div>
+          <span style="font-size:15px;font-weight:600;color:#6B6B70">14 Feb</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position:absolute;left:20px;right:20px;bottom:24px;height:64px;border-radius:32px;background:rgba(255,255,255,0.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(0,0,0,0.10);border:0.5px solid rgba(0,0,0,0.06);display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));padding:6px;box-sizing:border-box">
+    <a href="ios-Garage.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#6B6B70;font-size:10px;font-weight:600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Garage</a>
+    <a href="ios-Service.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:26px;background:rgba(0,0,0,0.06);color:#0B0B0C;font-size:10px;font-weight:600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/></svg>Service</a>
+    <a href="ios-Garage.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#6B6B70;font-size:10px;font-weight:600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Activity</a>
+    <a href="ios-Shoes.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#6B6B70;font-size:10px;font-weight:600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"/><path d="M3 18c0-4 .8-8 1.8-10l4 1.8L12 7c1 2.8 3 4.6 6 5.6 2 .7 3.5 1.9 3.8 5.4"/></svg>Shoes</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

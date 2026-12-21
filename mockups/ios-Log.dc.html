@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iOS Replace chain sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+input{font:400 16px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#050505;color:#0B0B0C;font-family:-apple-system,'SF Pro Text',Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div aria-hidden="true" style="position:absolute;left:14px;right:14px;top:50px;height:60px;border-radius:14px 14px 0 0;background:#3B3B3A"></div>
+
+  <div role="dialog" aria-label="Replace chain" style="position:absolute;left:0;right:0;top:62px;bottom:0;background:#F4F4F2;border-radius:34px 34px 0 0;padding:8px 18px 34px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <span aria-hidden="true" style="width:36px;height:5px;border-radius:3px;background:#C9C9C5;align-self:center"></span>
+    <div style="display:flex;justify-content:space-between;align-items:center;height:36px">
+      <a href="ios-Part.dc.html" style="font-size:17px;color:#0B0B0C;width:64px">Cancel</a>
+      <h1 style="margin:0;font-size:17px;font-weight:600">Replace chain</h1>
+      <a href="ios-Part.dc.html" style="font-size:17px;font-weight:600;width:64px;text-align:right">Save</a>
+    </div>
+
+    <div role="radiogroup" aria-label="What did you do" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));background:#E3E3DF;border-radius:10px;padding:2px">
+      <button role="radio" aria-checked="true" style="height:32px;border:none;border-radius:8px;background:#FFFFFF;box-shadow:0 1px 3px rgba(0,0,0,0.12);font:600 13px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C">Replace</button>
+      <button role="radio" aria-checked="false" style="height:32px;border:none;border-radius:8px;background:transparent;font:500 13px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C">Upgrade</button>
+      <button role="radio" aria-checked="false" style="height:32px;border:none;border-radius:8px;background:transparent;font:500 13px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C">Service</button>
+      <button role="radio" aria-checked="false" style="height:32px;border:none;border-radius:8px;background:transparent;font:500 13px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C">Check</button>
+    </div>
+
+    <div style="background:#FFFFFF;border-radius:20px;padding:0 16px">
+      <div style="display:flex;align-items:center;height:50px;border-bottom:1px solid #EFEFEC"><span style="flex:1;font-size:16px">Date</span><span style="font-size:16px;color:#6B6B70">Today</span></div>
+      <div style="display:flex;align-items:center;height:50px"><span style="flex:1;font-size:16px">Odometer</span><span style="font-size:16px;color:#6B6B70;font-variant-numeric:tabular-nums">8,412 km · Strava</span></div>
+    </div>
+
+    <div style="background:#FFFFFF;border-radius:20px;padding:0 16px">
+      <label style="display:flex;align-items:center;gap:12px;height:50px;border-bottom:1px solid #EFEFEC"><span style="font-size:16px;width:90px">New chain</span><input value="SRAM Rival 12-speed" style="flex:1;border:none;background:transparent;text-align:right;outline:none;min-width:0"></label>
+      <label style="display:flex;align-items:center;gap:12px;height:50px"><span style="font-size:16px;width:90px">Cost</span><input value="€42.00" style="flex:1;border:none;background:transparent;text-align:right;outline:none;min-width:0"></label>
+    </div>
+
+    <div style="background:#FFFFFF;border-radius:20px;padding:0 16px">
+      <div style="display:flex;align-items:center;height:50px;border-bottom:1px solid #EFEFEC">
+        <span style="flex:1;font-size:16px">Old chain</span>
+        <button style="border:none;background:transparent;display:flex;align-items:center;gap:4px;font:400 16px -apple-system,'SF Pro Text',Inter,sans-serif;color:#6B6B70;padding:0;height:44px">Scrap
+          <svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="#6B6B70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l3-3 3 3M2 9l3 3 3-3"/></svg></button>
+      </div>
+      <div style="display:flex;align-items:center;height:54px">
+        <span style="flex:1;font-size:16px">Reset wear counter</span>
+        <button role="switch" aria-checked="true" aria-label="Reset wear counter" style="width:51px;height:31px;border-radius:16px;border:none;background:#0B0B0C;position:relative;cursor:pointer"><span style="position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:14px;background:#FFFFFF;box-shadow:0 2px 4px rgba(0,0,0,0.2)"></span></button>
+      </div>
+    </div>
+
+    <button style="height:50px;border-radius:20px;border:none;background:#FFFFFF;display:flex;align-items:center;gap:10px;padding:0 16px;font:400 16px -apple-system,'SF Pro Text',Inter,sans-serif;color:#0B0B0C;cursor:pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg>
+      <span style="flex:1;text-align:left">Scan receipt</span><span style="font-size:14px;color:#6B6B70">fills model &amp; price</span></button>
+
+    <p style="margin:0 16px;font-size:13px;line-height:1.45;color:#6B6B70">Next reminder at 11,412 km. €42 is added to the Fray’s running cost.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

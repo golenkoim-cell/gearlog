@@ -51,12 +51,19 @@ happen to stored activity data and implement it in `athlete_deauth`. Account del
   starts), `bikes.odometer_at_purchase_km` (used bikes).
 - **Sign-in state**: `oauth_states.purpose` = `signin` (no user yet) or `connect` (user required).
 
-## M1 screens (migration 3)
-- `bikes.specs` (free text on Bike detail → Specs), `profiles.match_by_gear`.
-- `snoozes.until` is nullable; `until_next_ride` + `created_at` end a snooze when a later ride lands on the bike.
-- `service_tasks`: "Also check cassette" follow-ups (RLS `own_rows`). Done → `complete_task` (closes it + `inspected` event).
-- RPCs, all security invoker: `log_service` (Service: reset counter + cost; Check: wear reading), `add_component`
-  (part + installation), `create_bike` (bike, purchase or 0 € + build parts as upgrades, gear link + odometer seed,
-  starter parts).
-- `component_wear` now also holds parts that are off the bike (parts bin, sold, scrapped) with `bike_id = null`:
-  their frozen usage is the "lasted 2,962 km" and the parts-bin km. `recompute` writes them for the bike they last sat on.
+## Running shoes (migration 3)
+- A shoe is a row in `bikes` with `kind = 'shoe'` (+ `brand`, `model`, `surface`); view `shoes`. The table name stays
+  `bikes` — read it as "gear".
+- Each shoe has ONE component, category `shoe`, whose `rule_distance_km` is the retirement target. Wear, reminders,
+  forecasts and cost per km/day therefore need no shoe-specific code.
+- `create_shoe(...)` RPC creates shoe + component + installation + purchase entry + Strava link in one transaction.
+  Strava's existing km go into `starting_odometer_km` and the component's `initial_distance_km`.
+- `rides.activity_kind` = ride | run | walk; `gear_mappings.gear_kind` + `provider_retired` (retired Strava shoes feed
+  the retirement suggestion); `profiles.walks_wear_shoes`.
+
+## iOS push and snooze (migration 4)
+- `apns_devices`: one row per device token (`token` unique, `environment` sandbox | production, `bundle_id`), RLS
+  own rows. Replaces the web-only `push_subscriptions` (dropped). Tokens Apple reports as gone are deleted when sending.
+- `snoozes.until` is now optional and `snoozes.until_km` added (at least one is set). `snooze_part(p_component, p_km,
+  p_days)` checks ownership, stores `until_km` = the part's current km + p_km and clears `reminders_sent` for that part
+  so the reminder fires again when the snooze ends.

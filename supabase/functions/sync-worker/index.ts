@@ -2,7 +2,7 @@
 // Only the service role may call it.
 import { json, serviceClient } from '../_shared/db.ts';
 import { accessTokenFor, RateLimitedError, strava } from '../_shared/strava/client.ts';
-import { isCycling, toRideRow } from '../_shared/strava/map.ts';
+import { isImported, toRideRow } from '../_shared/strava/map.ts';
 import { recomputeBike } from '../_shared/recompute.ts';
 import { sendReminders } from '../_shared/push.ts';
 
@@ -62,7 +62,8 @@ async function mappingsFor(db: Db, userId: string) {
 
 /** Upserts one Strava activity. Returns the bike ids whose numbers changed. */
 async function upsertActivity(db: Db, userId: string, a: Parameters<typeof toRideRow>[0], mappings: Awaited<ReturnType<typeof mappingsFor>>) {
-  if (!isCycling(a)) return [];
+  const { data: profile } = await db.from('profiles').select('walks_wear_shoes').eq('user_id', userId).single();
+  if (!isImported(a, profile?.walks_wear_shoes ?? false)) return [];
   const row = toRideRow(a, mappings);
   const { data: existing } = await db
     .from('rides')
@@ -111,14 +112,20 @@ async function run(db: Db, job: Job): Promise<string[]> {
       const athlete = await strava.athlete(token);
       // Strava keeps a running total per bike (metres) — used to seed the odometer on "Add bike".
       // bike_id is not sent, so an existing mapping keeps its bike.
-      const rows = (athlete.bikes ?? []).map((b) => ({
+      // Shoes come along: active pairs become shoe gear on confirmation; retired pairs feed
+      // suggestedRetireKm ("you retire shoes at about 800 km").
+      const now = new Date().toISOString();
+      const row = (g: { id: string; name: string; distance: number; retired?: boolean }, kind: 'bike' | 'shoe') => ({
         user_id: job.user_id,
         provider: 'strava',
-        provider_gear_id: b.id,
-        provider_gear_name: b.name,
-        provider_distance_km: Math.round(b.distance / 100) / 10,
-        provider_distance_at: new Date().toISOString(),
-      }));
+        provider_gear_id: g.id,
+        provider_gear_name: g.name,
+        gear_kind: kind,
+        provider_retired: g.retired ?? false,
+        provider_distance_km: Math.round(g.distance / 100) / 10,
+        provider_distance_at: now,
+      });
+      const rows = [...(athlete.bikes ?? []).map((b) => row(b, 'bike')), ...(athlete.shoes ?? []).map((s) => row(s, 'shoe'))];
       if (rows.length) await db.from('gear_mappings').upsert(rows, { onConflict: 'user_id,provider,provider_gear_id' });
       return [];
     }

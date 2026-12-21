@@ -12,13 +12,16 @@ const SCOPES = 'read,activity:read_all,profile:read_all'; // profile:read_all = 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   const url = new URL(req.url);
-  const appOrigin = Deno.env.get('APP_ORIGIN')!;
+  const appOrigin = Deno.env.get('APP_ORIGIN') ?? 'https://gearlog.app'; // web only; the iOS app uses gearlog://
 
   if (url.pathname.endsWith('/start')) {
     const auth = await userFromRequest(req);
     if (!auth) return json({ error: 'unauthorized' }, 401);
     const state = crypto.randomUUID();
-    await serviceClient().from('oauth_states').insert({ state, user_id: auth.user.id, provider: 'strava', purpose: 'connect' });
+    const ios = url.searchParams.get('client') === 'ios';
+    await serviceClient().from('oauth_states').insert({
+      state, user_id: auth.user.id, provider: 'strava', purpose: 'connect', redirect_to: ios ? 'gearlog://connect' : null,
+    });
     const authorize = new URL('https://www.strava.com/oauth/authorize');
     authorize.searchParams.set('client_id', Deno.env.get('STRAVA_CLIENT_ID')!);
     // Must match the "Authorization Callback Domain" in the Strava app settings (<project-ref>.supabase.co).
@@ -31,15 +34,18 @@ Deno.serve(async (req) => {
   }
 
   if (url.pathname.endsWith('/callback')) {
-    const back = (status: string) => Response.redirect(`${appOrigin}/connect?strava=${status}`, 302);
+    let back = (status: string) => Response.redirect(`${appOrigin}/connect?strava=${status}`, 302);
     const code = url.searchParams.get('code');
     const state = url.searchParams.get('state');
     const granted = url.searchParams.get('scope') ?? '';
-    if (!code || !state) return back('denied');
-    if (!granted.includes('activity:read_all')) return back('missing_scope');
+    if (!state) return back('denied');
 
+    // Look the state up first: it says whether to return to the iOS app or the web app, also on errors.
     const db = serviceClient();
     const { data: st } = await db.from('oauth_states').delete().eq('state', state).eq('purpose', 'connect').select().single();
+    if (st?.redirect_to === 'gearlog://connect') back = (status: string) => Response.redirect(`gearlog://connect?strava=${status}`, 302);
+    if (!code) return back('denied');
+    if (!granted.includes('activity:read_all')) return back('missing_scope');
     if (!st || Date.now() - new Date(st.created_at).getTime() > 10 * 60_000) return back('expired');
 
     try {

@@ -1,27 +1,31 @@
 # Mockups
 
-Reference markup for each screen, exported from the design canvas:
-https://claude.ai/artifact/7f69m7txTGsdW3G24gVb22 (open it to see them rendered; Play mode clicks through).
+Reference markup exported from the design canvas: https://claude.ai/artifact/7f69m7txTGsdW3G24gVb22
+(page "iOS app" is the target; page "Web app (PWA)" holds the retired web screens).
 
-The `.dc.html` files need the canvas runtime (`support.js`) to render, so read them as specs: inline styles hold exact
-sizes, colours, radii, spacing and copy. Ignore `<x-dc>`, `<helmet>`, `<sc-for>`, `<sc-if>` and the `DCLogic` script —
-they are canvas plumbing. Each artboard is 390 × 844.
+The `.dc.html` files need the canvas runtime to render, so read them as specs: inline styles hold exact sizes,
+colours, radii, spacing and copy. Ignore `<x-dc>`, `<helmet>`, `<sc-for>`, `<sc-if>` and the `DCLogic` script.
+Each artboard is 390 × 844 (iPhone 15/16/17).
 
-| File | Screen | Route |
+Translate, don't copy: pixel values map to SwiftUI system styles (docs/07). SF Pro in the mockups = the system font.
+
+## iOS (build these)
+| File | Screen | SwiftUI |
 |---|---|---|
-| Welcome.dc.html | 00 Welcome & sign in | `/welcome` |
-| Main.dc.html | 01 Garage | `/` |
-| MainLight.dc.html | 01 Garage — light mode (token reference for every screen) | `/` |
-| Bike.dc.html | 02 Bike detail | `/bike/:id` |
-| Component.dc.html | 03 Component (chain) | `/component/:id` |
-| LogService.dc.html | 04 Log service | `/component/:id/log` |
-| Reminders.dc.html | 05 Service timeline | `/service` |
-| Connect.dc.html | 06 Connect Strava & Garmin | `/connect` |
-| Rides.dc.html | 07 Rides & gear mapping | `/rides` |
-| AddComponent.dc.html | 08 Add component & rule (interactive: templates × clocks) | `/bike/:id/component/new` |
-| Insights.dc.html | 09 Insights (illustrative numbers) | `/insights` |
-| AddBike.dc.html | 10 Add bike | `/bike/new` |
-| BikeCost.dc.html | 11 Cost per day & per km (interactive: mode toggle) | `/bike/:id/cost` |
-| PartsBin.dc.html | 12 Parts bin | `/parts-bin` |
+| ios-Welcome.dc.html | Sign in — Apple, Strava, email | `Features/Welcome/WelcomeView` |
+| ios-Garage.dc.html | Garage (home) — **reference** | `Features/Garage/GarageView` |
+| ios-GarageDark.dc.html | Garage, dark mode (token reference for every screen) | same |
+| ios-Bike.dc.html | Bike detail | `Features/Bike/BikeView` |
+| ios-Part.dc.html | Part detail (chain) — **reference** | `Features/Part/PartView` |
+| ios-Log.dc.html | Replace / Upgrade / Service / Check sheet | `Features/Log/ReplaceSheet` |
+| ios-Service.dc.html | Service list with swipe actions | `Features/Service/ServiceView` |
+| ios-Shoes.dc.html | Running shoes | `Features/Shoes/ShoesView` |
+| ios-Cost.dc.html | Cost per day & per km — **reference** | `Features/Cost/CostView` |
+| ios-Lock.dc.html | Lock Screen widget + notification with actions | `GearlogWidgets/`, `PushService` |
 
-ENVE Fray numbers match `fixtures/` and the engine tests. Scott Spark, Fairlight Secan and Insights numbers are illustrative.
+## Web (`mockups/web/`) — retired app; still useful as specs for screens the iOS set doesn't draw
+Add bike (`AddBike`), Add component & rule (`AddComponent`), Parts bin (`PartsBin`), Activity & gear mapping (`Rides`),
+Connect (`Connect`), Insights (`Insights`), Shoe detail (`Shoe`). Fields, rules and copy carry over; restyle them with
+the iOS tokens and native controls (Form, Picker, Stepper, DatePicker).
+
+ENVE Fray and shoe numbers match `fixtures/` and the tests. Scott Spark, Fairlight Secan and Insights numbers are illustrative.

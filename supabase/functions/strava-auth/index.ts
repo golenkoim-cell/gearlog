@@ -1,11 +1,12 @@
 // Sign in with Strava — creates the account on first use. Supabase Auth has no Strava provider
 // (Strava is OAuth2 without OpenID Connect), so this function bridges it:
 //
-//   GET /strava-auth/start?next=/        → 302 to Strava (one-time state, no user yet)
+//   GET /strava-auth/start?client=ios     → 302 to Strava (one-time state, no user yet)
 //   GET /strava-auth/callback            → exchange code → find or create the user for this athlete
 //                                          → store connection + tokens → mint a one-time magic-link token
-//                                          → 302 to APP_ORIGIN/auth/callback?token_hash=…&type=magiclink
-//   The web app calls supabase.auth.verifyOtp({ token_hash, type: 'magiclink' }) and has a session.
+//                                          → 302 to gearlog://auth/callback?token_hash=…&type=magiclink (iOS,
+//                                            caught by ASWebAuthenticationSession) or APP_ORIGIN/auth/callback (web)
+//   The app calls auth.verifyOTP(tokenHash:type: .magiclink) and has a session.
 //
 // Strava never shares the athlete's email. New accounts get a placeholder address on SIGNIN_EMAIL_DOMAIN
 // (must be a domain you control or a reserved one Supabase accepts). The app nudges the user to add a real
@@ -19,17 +20,19 @@ const SCOPES = 'read,activity:read_all,profile:read_all';
 
 Deno.serve(async (req) => {
   const url = new URL(req.url);
-  const appOrigin = Deno.env.get('APP_ORIGIN')!;
+  const appOrigin = Deno.env.get('APP_ORIGIN') ?? 'https://gearlog.app'; // web only; the iOS app uses gearlog://
   const db = serviceClient();
 
   if (url.pathname.endsWith('/start')) {
+    const ios = url.searchParams.get('client') === 'ios';
     const next = url.searchParams.get('next') ?? '/';
     const state = crypto.randomUUID();
     await db.from('oauth_states').insert({
       state,
       provider: 'strava',
       purpose: 'signin',
-      redirect_to: next.startsWith('/') ? next : '/', // only same-origin paths
+      // Only two kinds of destination: the app's own scheme, or a same-origin path on the web app.
+      redirect_to: ios ? 'gearlog://auth/callback' : next.startsWith('/') ? next : '/',
     });
     const authorize = new URL('https://www.strava.com/oauth/authorize');
     authorize.searchParams.set('client_id', Deno.env.get('STRAVA_CLIENT_ID')!);
@@ -43,14 +46,20 @@ Deno.serve(async (req) => {
 
   if (url.pathname.endsWith('/callback')) {
     const fail = (reason: string) => Response.redirect(`${appOrigin}/welcome?error=${reason}`, 302);
+    const failIos = (reason: string) => Response.redirect(`gearlog://auth/callback?error=${reason}`, 302);
     const code = url.searchParams.get('code');
     const state = url.searchParams.get('state');
     const granted = url.searchParams.get('scope') ?? '';
-    if (!code || !state) return fail('denied');
-    if (!granted.includes('activity:read_all')) return fail('missing_scope');
+    if (!state) return fail('denied');
 
+    // Look up the state first: it says whether to answer the iOS app (gearlog://) or the web app,
+    // so a denial or missing scope also lands back in the sheet that started sign-in.
     const { data: st } = await db.from('oauth_states').delete().eq('state', state).eq('purpose', 'signin').select().single();
-    if (!st || Date.now() - new Date(st.created_at).getTime() > 10 * 60_000) return fail('expired');
+    const isIos = (st?.redirect_to ?? '').startsWith('gearlog://');
+    const back = (reason: string) => (isIos ? failIos(reason) : fail(reason));
+    if (!st || Date.now() - new Date(st.created_at).getTime() > 10 * 60_000) return back('expired');
+    if (!code) return back('denied');
+    if (!granted.includes('activity:read_all')) return back('missing_scope');
 
     try {
       const tok = await exchangeCode(code);
@@ -78,14 +87,14 @@ Deno.serve(async (req) => {
       const { data: link, error: linkError } = await db.auth.admin.generateLink({ type: 'magiclink', email });
       if (linkError) throw linkError;
 
-      const back = new URL(`${appOrigin}/auth/callback`);
+      const back = new URL(isIos ? 'gearlog://auth/callback' : `${appOrigin}/auth/callback`);
       back.searchParams.set('token_hash', link.properties.hashed_token);
       back.searchParams.set('type', 'magiclink');
-      back.searchParams.set('next', st.redirect_to ?? '/');
+      if (!isIos) back.searchParams.set('next', st.redirect_to ?? '/');
       return Response.redirect(back.toString(), 302);
     } catch (e) {
       console.error('strava sign-in failed', e);
-      return fail('error');
+      return isIos ? failIos('error') : fail('error');
     }
   }
 

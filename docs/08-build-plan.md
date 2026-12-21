@@ -1,38 +1,42 @@
-# 08 · Build plan
+# 08 · Build plan (iOS)
 
-Each milestone ends with `npm test` + `npm run build` green and a short demo on the phone.
+Each milestone ends with `npm test` green, the app building in Xcode with no warnings you added, and a short demo on
+the phone.
 
 **M0 — Done in the starter pack**
-Engine + 26 tests (incl. starter sets, seeded odometer) · schema + RLS + migration 2 (parts bin, upgrade, sign-in,
-seeding, swap RPCs, all run on Postgres) · Strava functions incl. sign-in (type-checked) · web scaffold with dark +
-light tokens, Garage + Cost screens on demo data, auth callback.
+Engine + view models + tests · `app-data` endpoint · migrations incl. `apns_devices` and km snooze · APNs sender ·
+Strava sign-in/connect returning to `gearlog://` · SwiftUI project: GearlogKit, app shell, Garage/Part/Cost reference
+screens, Bike/Service/Shoes/Welcome/Replace built, widget, push + auth services. **Not compiled.**
 
-**M1 — All screens on demo data** (no backend needed) — *built 13 Dec 2026; visual check on a phone still to do*
-Build 00 Welcome, 02 Bike, 03 Component, 04 Log service (sheet), 05 Service, 07 Rides, 08 Add component, 10 Add bike
-(with starter set), 12 Parts bin, 06 Connect from the mockups, in both themes, using `demoRepo` (extend the Repo interface and fixture as needed). Add a "today" override for demo
-mode. Done when every mockup screen is reachable by tapping, at 390 × 844, and matches its artboard.
+**M1 — Compiles, every screen on demo data** (no backend needed)
+1. `xcodegen generate`, fix compile errors (keep the structure), `swift test` in GearlogKit green.
+2. Run on simulator + your iPhone in demo mode; compare each screen to its `ios-*` mockup in light and dark.
+3. Build the TODO screens from the web mockups restyled: Add bike (with starter set + Strava odometer), Add part &
+   rule, Parts bin, Profile & connections, Activity (inbox + gear mapping). Add view models + tests for each first.
+4. Service and Check modes in the Replace sheet.
+Done when every mockup screen is reachable by tapping and matches its artboard.
 
 **M2 — Backend live, single user**
-Supabase project (EU) · run migrations · **auth: Sign in with Strava (`strava-auth`), Apple, email magic link** +
-"add a second sign-in" prompt · implement `supabaseRepo` methods · writes for bikes (odometer from Strava or history
-import), starter parts, `log_part_swap`, `install_from_bin`, cost entries, then `recompute`. **Spike first: Strava
-sign-in from the installed PWA on iPhone** (docs/02 risks). Done when you can sign in with Strava and add your bikes
-and parts in the live app.
+Supabase project (EU) · migrations · deploy functions · Auth: Apple (bundle id as client id), email redirect
+`gearlog://auth/callback` · Strava sign-in and connect from the device · `LiveRepository` for every view and RPC.
+Done when you sign in with Apple, connect Strava and see your real bikes.
 
 **M3 — Strava sync**
-Strava app (Single Player Mode) · deploy functions · push subscription · gear import + mapping UI · backfill · inbox
-assignment · pg_cron jobs. Done when a real ride shows up and ages the right parts within a minute.
+Strava app (Single Player Mode) · push subscription · gear import + mapping · backfill · inbox · pg_cron jobs.
+Done when a real ride shows up and ages the right parts within a minute.
 
-**M4 — Reminders**
-VAPID keys · push opt-in screen (only offered when installed) · `sendReminders` · snooze · notification tap opens the
-component. Done when a part crossing 90 % buzzes the phone once.
+**M4 — Notifications & widget**
+APNs key in secrets · permission prompt after the first part is set up · `sendReminders` → device · actions
+(Log replacement, Remind in 50 km, Retire) · tap opens the part · silent push after sync refreshes the widget.
+Done when a part crossing 90 % buzzes the phone once and the Lock Screen widget updates without opening the app.
 
-**M5 — Polish & hardening**
-Offline: queue Log service writes and replay; skeleton loading; empty states (no bikes, no rides); error reporting;
-lazy-load demo data; Lighthouse PWA check; accessibility pass (VoiceOver).
+**M5 — TestFlight**
+App icon variants (dark/tinted), privacy manifest + App Privacy answers (Strava data, email), Sign in with Apple
+review note, account deletion in Profile (App Review requirement), Strava attribution, crash reporting, VoiceOver and
+Dynamic Type pass. Upload to TestFlight; ride with it for two weeks.
 
 **M6 — Insights + share** (v1.1)
-Insights screen from `bike_stats` across bikes; share card for cost per day.
+Insights across bikes, share card for cost per day, Live Activity during a ride (maybe).
 
-**v2**: default components by bike model (spec data source decision first), Garmin direct.
-**Later**: native SwiftUI client (docs/02), Strava capacity review for other riders.
+**v2**: default components by bike model (spec data source decision first), Garmin direct, App Store release
+(needs Strava capacity review for other riders).

@@ -1,36 +1,46 @@
-# Gearlog — starter pack
+# Gearlog — iOS starter pack
 
-Everything Claude Code needs to build the bike maintenance app: product spec, architecture, rules, a tested domain
-engine, the database schema, edge functions, and a web app scaffold with two screens built to the mockups.
+Everything Claude Code needs to build the native iPhone app: spec, architecture, rules, a tested domain engine and
+view models, the database schema, edge functions (incl. APNs), and a SwiftUI project with every main screen scaffolded.
 
 ```
-CLAUDE.md                     ← start here (Claude Code reads it automatically)
-docs/                         ← spec, architecture, data model, wear + cost rules, integrations, design system, build plan
-mockups/                      ← one .dc.html per screen (reference markup) + index
-fixtures/                     ← ENVE Fray reference data the tests and demo mode use
+CLAUDE.md                         ← start here (Claude Code reads it automatically)
+docs/                             ← spec, architecture, data model, wear + cost rules, integrations, design, build plan
+mockups/                          ← ios-*.dc.html per screen (+ web/ for screens the iOS set doesn't draw)
+fixtures/                         ← ENVE Fray + real Strava shoes; source of every mockup number
+scripts/export-previews.ts        ← fixtures → engine → view models → preview-data.json for SwiftUI
 supabase/
-  migrations/                 ← schema, RLS, queue, storage
-  functions/_shared/domain/   ← domain engine + tests (shared by backend and web)
-  functions/_shared/strava/   ← Strava mapping (tested) + REST client
-  functions/strava-oauth|strava-webhook|sync-worker|recompute/
-web/                          ← React + Vite PWA (all v1 screens on demo data; Insights is v1.1)
+  migrations/                     ← schema, RLS, queue, parts bin, shoes, APNs devices, km snooze
+  functions/_shared/domain/       ← domain engine + tests
+  functions/_shared/viewmodels.ts ← screen JSON (tested) — what the app decodes
+  functions/app-data|recompute|strava-auth|strava-oauth|strava-webhook|sync-worker/
+ios/
+  project.yml                     ← XcodeGen spec (app + widget, Supabase package, entitlements)
+  Packages/GearlogKit/            ← models, formatting, tokens, BikeArt, preview data, widget store + tests
+  Gearlog/                        ← app: App/, Services/ (repo, auth, push), Components/, Features/
+  GearlogWidgets/                 ← Lock Screen + Home Screen widget
 ```
 
 ## What's verified
-- `npm test` — 30 tests: wear, forecast, health, cost (all mockup numbers), seeded odometer, used bikes, starter sets, indoor rides, moving wheels, duplicates, Strava mapping and webhooks, ride attribution, service groups, wear checks, Add component rules.
-- `deno check` passes on all edge functions.
-- Both migrations run on Postgres (checked with PGlite + Supabase stand-ins): constraints, RLS isolation, parts bin view, `log_part_swap` and `install_from_bin` work.
-- `npm run build` passes; Garage (dark + light) and Cost screens render the mockup numbers from the engine.
+- `npm test` — engine, view models (Garage, Bike, Part, Cost, Shoes, Service, Widget) and Strava mapping.
+- `npm run previews` writes the preview JSON the SwiftUI previews and demo mode use.
+- `deno check` passes on every edge function, including `app-data` and the APNs sender.
+- All migrations run on Postgres (PGlite): RLS isolation on `apns_devices`, `snooze_part` by km and by days,
+  plus the earlier parts bin / swap / shoe checks.
+- Every Swift file parses (tree-sitter).
 
-## Not verified yet (needs your accounts)
-- Strava sign-in / connect, webhook subscription and sync against the real API; Apple sign-in setup.
-- Web Push delivery on an iPhone (needs HTTPS deploy + Add to Home Screen).
-- `supabaseRepo` against a live project, and migration 3 (`20261214000000_m1_screens.sql`) on Postgres.
+## Not verified (needs a Mac or your accounts)
+- **The Swift code has not been compiled.** No Swift toolchain could be installed on the build machine. Expect a first
+  pass of small compile fixes in Xcode.
+- Sign in with Apple, Strava sign-in via ASWebAuthenticationSession, APNs delivery, widget on a device, `LiveRepository`
+  against a live Supabase project.
 
-## Quick start
+## Quick start (Mac)
 ```bash
-npm install
-npm test
-npm run dev        # demo data, open on your phone via the LAN URL (add ?today=2026-12-20 to move demo time)
+brew install xcodegen
+npm test && npm run previews
+cd ios && cp Config/Secrets.example.xcconfig Config/Secrets.xcconfig   # optional: without it the app runs on demo data
+xcodegen generate && open Gearlog.xcodeproj
 ```
-Then open Claude Code in this folder and ask it to start milestone M1 from `docs/08-build-plan.md`.
+Then open Claude Code in this folder and ask it to start milestone M1 in `docs/08-build-plan.md`
+("make it compile, then build every screen on demo data").

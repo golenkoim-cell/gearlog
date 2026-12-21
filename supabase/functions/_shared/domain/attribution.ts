@@ -1,6 +1,6 @@
 // Which rides age which component, and the resulting usage.
 import type { Component, Installation, ISODate, Ride, Settings, Usage } from './types.ts';
-import { DEFAULT_SETTINGS, DRIVETRAIN_CATEGORIES } from './types.ts';
+import { DEFAULT_SETTINGS, INDOOR_WEAR_CATEGORIES } from './types.ts';
 import { daysBetween, toMs } from './time.ts';
 
 const ZERO: Usage = { distanceKm: 0, movingHours: 0, days: 0 };
@@ -12,7 +12,8 @@ const ZERO: Usage = { distanceKm: 0, movingHours: 0, days: 0 };
  *  - it is assigned to a bike (bikeId not null)
  *  - it started inside one of the component's installation windows on that bike
  *  - it started at or after counterResetAt and before asOf
- *  - it is not an indoor ride hitting a non-drivetrain part while indoorDrivetrainOnly is on
+ *  - it is not an indoor ride hitting a part outside INDOOR_WEAR_CATEGORIES while indoorDrivetrainOnly is on
+ *    (trainer rides skip tyres and brakes; treadmill runs still wear shoes)
  *
  * Calendar days run from counterResetAt to asOf, on or off the bike (sealant dries in storage too).
  */
@@ -57,7 +58,7 @@ export function rideCounter(
       to: Math.min(i.to ? toMs(i.to) : Number.POSITIVE_INFINITY, asOfMs),
     }))
     .filter((w) => w.to > w.from);
-  const skipIndoor = settings.indoorDrivetrainOnly && !DRIVETRAIN_CATEGORIES.has(component.category);
+  const skipIndoor = settings.indoorDrivetrainOnly && !INDOOR_WEAR_CATEGORIES.has(component.category);
 
   return (ride) => {
     if (ride.bikeId === null) return false;

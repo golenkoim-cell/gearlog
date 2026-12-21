@@ -18,9 +18,15 @@ import type { Bike, Component, CostEntry, Installation, Ride } from './domain/in
 
 export interface Crossing {
   componentId: string;
+  gearId: string;
   name: string;
+  category: string;
   status: 'due_soon' | 'overdue';
   dueDate: string | null;
+  /** Usage on the part's clock now (for "Remind in 50 km" snoozes). */
+  distanceKm: number;
+  /** Remaining km when the limiting clock is distance, else null. */
+  remainingKm: number | null;
 }
 
 export async function recomputeBike(db: SupabaseClient, bikeId: string, now = new Date()): Promise<Crossing[]> {
@@ -120,7 +126,7 @@ export async function recomputeBike(db: SupabaseClient, bikeId: string, now = ne
     const usage = componentUsage(component, installations, rides, until, settings);
     const state = wearState(component.rule, usage);
     const forecast = here ? forecastDue(component.rule, usage, asOf, pace) : { dueDate: null, trigger: null };
-    if (here) states.push({ component, state, forecast });
+    if (here) states.push({ component, state, forecast, usage });
     wearRows.push({
       component_id: c.id,
       user_id: userId,
@@ -171,8 +177,12 @@ export async function recomputeBike(db: SupabaseClient, bikeId: string, now = ne
     .filter((s) => s.state.status === 'due_soon' || s.state.status === 'overdue')
     .map((s) => ({
       componentId: s.component.id,
+      gearId: bikeId,
       name: s.component.name,
+      category: s.component.category,
       status: s.state.status as 'due_soon' | 'overdue',
       dueDate: s.forecast.dueDate,
+      distanceKm: s.usage.distanceKm,
+      remainingKm: s.state.limiting === 'distance' ? s.state.perTrigger.distance!.remaining : null,
     }));
 }

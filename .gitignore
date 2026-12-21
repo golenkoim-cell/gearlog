@@ -1,5 +1,4 @@
 node_modules/
-web/dist/
 .env
 .env.local
 supabase/.env.local
@@ -9,3 +8,11 @@ supabase/.temp/
 # Claude Code local state
 .claude/settings.local.json
 **/.claude/.cc-writes/
+# iOS
+ios/Config/Secrets.xcconfig
+ios/Gearlog.xcodeproj/
+ios/build/
+ios/Packages/*/.build/
+*.p8
+xcuserdata/
+DerivedData/

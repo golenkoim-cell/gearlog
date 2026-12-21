@@ -1,106 +1,92 @@
-# 01 · Product spec
+# 01 · Product spec (iOS)
 
 ## Promise
-"Know what to service before it fails, and what your bike really costs." Rides sync automatically; every part ages on
-the right clock (km, ride hours or calendar); reminders arrive before the part is done.
+"Know what to service before it fails, and what your bike really costs." Rides and runs sync automatically; every part
+ages on the right clock (km, ride hours or calendar); reminders arrive before the part is done.
 
 ## Principles
-- Zero bookkeeping after setup: rides arrive by themselves, the right bike is guessed from gear.
-- Three clocks: **distance** (chains, tyres, pads), **ride hours** (suspension), **calendar** (sealant, bar tape). Any mix; first to run out wins.
+- Zero bookkeeping after setup: rides arrive by themselves, the right bike is guessed from Strava gear.
+- Three clocks: **distance** (chains, tyres, pads, shoes), **ride hours** (suspension), **calendar** (sealant, bar tape). First to run out wins.
 - Every number is explainable: tap a figure, see what it is made of.
-- Dark, calm, one accent colour. Status always has words, not just colour.
+- Calm and native: system font, white cards on warm grey (black in dark mode), one status cue per row, words with colour.
 
 ## Users
-v1 is the owner himself (Strava Single Player Mode). Design for many riders with several bikes each.
+v1 is the owner himself (Strava Single Player Mode, TestFlight). Design for many riders with several bikes each.
 
-## Screens (route → mockup)
-| # | Screen | Route | Mockup | v1 |
-|---|---|---|---|---|
-| 00 | Welcome & sign in | `/welcome` | Welcome.dc.html | ✅ |
-| 01 | Garage (home) | `/` | Main.dc.html · MainLight.dc.html | ✅ built (dark + light) |
-| 02 | Bike detail | `/bike/:id` | Bike.dc.html | ✅ |
-| 03 | Component detail | `/component/:id` | Component.dc.html | ✅ |
-| 04 | Log service (sheet) | `/component/:id/log` | LogService.dc.html | ✅ |
-| 05 | Service timeline | `/service` | Reminders.dc.html | ✅ |
-| 06 | Connect Strava & Garmin | `/connect` | Connect.dc.html | ✅ Strava only |
-| 07 | Rides & gear mapping | `/rides` | Rides.dc.html | ✅ |
-| 08 | Add component & rule | `/bike/:id/component/new` | AddComponent.dc.html | ✅ |
-| 09 | Insights | `/insights` | Insights.dc.html | later (v1.1) |
-| 10 | Add bike | `/bike/new` | AddBike.dc.html | ✅ |
-| 11 | Cost per day & km | `/bike/:id/cost` | BikeCost.dc.html | ✅ built |
-| 12 | Parts bin | `/parts-bin` | PartsBin.dc.html | ✅ |
+## Navigation
+Floating tab bar (iOS 18 `TabView` with `Tab`): **Garage · Service · Activity · Shoes**. Each tab has its own
+`NavigationStack`; detail screens are pushed with `Route` values (`.bike`, `.part`, `.cost`). Logging is a sheet.
+Deep links: `gearlog://part/<componentId>` (widget, notifications), `gearlog://auth/callback` (sign-in).
 
-Numbers on the ENVE Fray screens come from `fixtures/` through the engine. Other bikes and the Insights screen use
-illustrative numbers.
+## Screens
+| Screen | Where | Mockup | State in starter pack |
+|---|---|---|---|
+| Welcome & sign in | root when signed out | ios-Welcome | built |
+| Garage | tab 1 | ios-Garage / ios-GarageDark | **reference** |
+| Bike detail | push `.bike` | ios-Bike | built |
+| Part detail (bike part or shoe) | push `.part` | ios-Part | **reference** |
+| Replace / Upgrade / Service / Check | sheet | ios-Log | Replace + Upgrade wired |
+| Service | tab 2 | ios-Service | built |
+| Activity & gear mapping | tab 3 | web/Rides | placeholder |
+| Shoes | tab 4 | ios-Shoes | built |
+| Cost per day & km | push `.cost` | ios-Cost | **reference** |
+| Add bike (+ starter parts, odometer from Strava) | sheet from Garage + | web/AddBike | TODO |
+| Add part & rule | sheet from Bike | web/AddComponent | TODO |
+| Parts bin | push from Garage / profile | web/PartsBin | TODO |
+| Profile & connections | sheet from Garage toolbar | web/Connect | TODO |
+| Widget + notifications | Lock Screen | ios-Lock | built (widget), push wired |
+
+Numbers on ENVE Fray and shoe screens come from `fixtures/` through the engine and view models. Others are illustrative.
 
 ## Acceptance criteria
+**Welcome** — App mark, name, one sentence. Sign in with Apple (system button, black/white by scheme) · Continue with
+Strava (creates the account on first use; ephemeral web session) · "Use email instead" (magic link). One line: Strava
+access is read-only. Strava-only accounts are asked after a week to add Apple or email as a second way in.
 
-**00 Welcome** — Continue with Strava (creates the account on first use), Continue with Apple, Continue with email.
-One line explains Strava access is read-only. Strava accounts are prompted later (after the first week) to add an email
-or Apple as a second way in.
+**Garage** — Date eyebrow. Bike hero cards in a paged carousel (dots only with 2+ bikes): name, type, odometer as the ONE
+big number, bike drawing (photo later), then "N% life left in parts" and the bike's most urgent part in its status
+colour. "Up next": top 3 parts or shoes needing attention across everything; each row = name, bike (or "Running
+shoes"), one status phrase ("60 km", "22 days over", "Retire"). Pull to refresh. Toolbar + adds bike or shoes. No
+sync banners; last sync lives in Profile.
 
-**01 Garage** — Eyebrow: date · "synced N min ago" (pull to refresh syncs). Bike cards scroll horizontally, snap per
-card; each shows name, type · odometer, ONE headline number (health ring = average life left, docs/04) and, only when
-needed, "N parts need attention" in amber text. Cost per day lives on Bike detail. "Up next" lists due soon, overdue
-and watch parts across all bikes, sorted by progress: icon, part, bike, and one coloured status phrase ("Due in 60 km",
-"22 days over") — no bars here. A quiet "Parts bin · N on the shelf" row. + opens Add bike; the avatar opens Connect.
+**Bike** — Drawing, name, "Type · since Mon YYYY". Stats row: km · hours · € per day (taps through to Cost). Parts
+grouped (Drivetrain, Wheels & tyres, Brakes, Suspension, Cockpit…): name, "used of limit unit", % in status colour.
+Toolbar: Log service. TODO: History and Specs sections, + part.
 
-**02 Bike detail** — Bike drawing or photo, name, type, "in use since", Strava gear chip. Tiles: km ridden, moving
-time, cost per day (links to 11). Tabs: Components (grouped: Drivetrain, Wheels & tyres, Brakes, Suspension, Cockpit)
-· History (service events, newest first) · Specs (free text + parts list). Each component row: icon, name, usage
-"2,940 / 3,000 km", percentage + bar in status colour. Bottom: "+ Part" and "Log service".
+**Part** — "Name · Bike" eyebrow, remaining as a huge numeral ("60 km left" / "22 days over"), due line ("Due around
+Wednesday, 9 December"), pace line, progress bar with used/limit. Details: installed, replace every, last wear check,
+cost. Previous lives of this slot with dates and km. Bottom bar: Snooze menu (50 km / a week) and Replace.
+Shoes use the same screen (target km instead of rule).
 
-**03 Component** — Gauge with the limiting clock; forecast card "Due around Wed, 9 Dec · 60 km left at your recent
-225 km/week on this bike" (docs/04 forecast). Chips: interval, installed date, price. Wear checks: manual readings
-(chain checker %), with the replace line. History: previous lives of this slot (e.g. earlier chains) with km lasted and
-cost. Buttons: Snooze (1 week / 2 weeks / until next ride) and Log replacement.
+**Replace sheet** — Segmented Replace · Upgrade · Service · Check. Date, bike, new part name, cost, old part goes to
+(Parts bin / Sold + price / Scrap). Replace and Upgrade call `log_part_swap` (one transaction) then `recompute`.
+Upgrade books an upgrade cost, Replace a wear-part cost. TODO: Service (counter reset), Check (wear measurement),
+receipt scan with VisionKit.
 
-**04 Log service** — Action: Replace · Upgrade · Service · Check. Date (default now), bike odometer (auto from rides,
-editable), new part name, cost, done by Me/Shop, "Old part goes to: Parts bin / Sold (+ price) / Scrap", photo +
-receipt, "Reset wear counter", "Also check …" follow-up task.
-Replace and Upgrade call the `log_part_swap` RPC (one transaction: old part out → bin/sold/scrap, new part in, service
-event, cost entry as wear part or upgrade, sale entry). Service on a reset-type part (sealant, fork lower) updates
-`counter_reset_at`. Check stores a wear measurement. Then `recompute`.
+**Service** — Inset grouped List: Overdue (coral header), This week, Later (≤ 90 days). Rows like Up next, with
+"around Thu 10 Dec" for forecasts. Swipe: Done (opens Replace sheet) · Snooze (a week). Empty: "All caught up".
 
-**05 Service** — Tabs Upcoming / Calendar / Done. Bike filter chips. Groups: Overdue, This week, Later. Each row
-shows the clock icon (distance / hours / date), bike, remaining and forecast date. Overdue rows have a one-tap Done
-(= Log service with defaults).
+**Shoes** — One sentence: "You retire pairs at about 800 km — the median of 11 retired pairs. New shoes start
+there." (< 3 retired pairs: default 700 km). Rotation list: name, surface (· "own target" when changed, · "time to
+retire" when over), km in coral when over, "of N km". Retired: count + lifetime km. Tap → Part detail.
 
-**06 Connect** — Step 2 of onboarding. Strava card (connect / connected with bikes found + rides imported); Garmin card
-shown as "coming soon" in v1. Toggles: match bikes by Strava gear, indoor rides wear drivetrain only, backfill past
-rides. "No tracker? Log kilometres manually" → manual ride entry.
+**Cost** — € per day as the hero, € per km below, "Day N · comparison". Segmented All costs / Bike + upgrades.
+Cost-per-km line chart (month ends, from 500 km) with "a year ago" figure. Breakdown: purchase, upgrades, parts &
+service, sold parts, total. Rules: docs/05. TODO: "+ Add cost".
 
-**07 Rides** — Inbox card for rides without a bike ("Which bike was this?" with one-tap bike buttons; choosing sets
-`bike_locked`). Gear mapping list (Strava gear → bike, or "Indoor · drivetrain only"). This week's rides with the bike
-and how many parts they aged.
+**Widget** — accessoryCircular (gauge of the most urgent item), accessoryRectangular (bike, "Chain in 60 km", "around
+Wednesday"), systemSmall. Data comes from the App Group snapshot the app writes (`WidgetStore`). Tap opens the part.
 
-**08 Add component** — Pick bike, template (prefills category, rule, clock), track by Km / Hours / Date / Either,
-interval stepper, notify at 80 % / 90 % / due, installed on, already used (count from rides or enter km). Templates:
-docs/04.
+## Notifications (APNs)
+Sent by the server when a part crosses into due soon (notify_at, default 90 %) and again when overdue; once per status
+per part life; snoozes respected (by days or by km). Copy: "Chain due soon — 60 km left on the ENVE Fray — about
+Wednesday at your pace." Categories with actions: PART_DUE → Log replacement · Remind in 50 km; SHOE_DUE → Retire ·
+Remind in 50 km. Thread per bike. Tapping opens the part. Permission is asked after the first part is set up, not at launch.
 
-**10 Add bike** — Photo, name, type, purchase price + date (creates the `purchase` cost entry), built-from-parts toggle
-(adds frame/wheels/groupset as upgrade entries instead of one price), Strava gear. Odometer: **fill from Strava**
-(default when gear is mapped: starting odometer = Strava's gear total, tracking starts now, no history import) or
-**import ride history** (backfill from purchase date; enables year-ago and history charts). **Starter parts**: the
-bike type's set (docs/04 §5) is pre-ticked; the user unticks what doesn't apply and sets "already used" per part
-(default: new today). v2: the model's real spec replaces the generic set where data exists.
-
-**12 Parts bin** — Parts not on any bike and not retired, with km, origin bike and since when. Install → bike picker →
-`install_from_bin` (usage continues where it stopped; an unbooked spare's price is booked on that bike). Section "Sold &
-scrapped" shows the history; a sale shows the money back. + adds a spare bought ahead (name, category, price).
-
-**11 Cost** — Per day and per km for "All costs" or "Bike + upgrades only"; day count, km, a playful comparison; a year
-ago; total with purchase / upgrades / service split; cost per km over time (month ends, from 500 km); biggest costs;
-"+ Add cost". Rules: docs/05.
-
-## Notifications
-Web Push when a component crosses into due soon (notify_at, default 90 %) and again when overdue; once per status per
-component life; snoozes respected. Tapping opens the component.
-
-## Look
-Dark and light (follows the system; override in settings). Minimal rules: one headline number per card, one status cue
-per row, colour always paired with words, no decorative chrome, generous spacing. See docs/07.
+## Runs and shoes
+Runs arrive like rides: Strava gear id → shoe; runs with no shoe land in the Activity inbox. Treadmill runs count.
+Walks and hikes only count when "Walks wear shoes" is on.
 
 ## Out of scope for v1
-Garmin direct sync, Insights, multi-user sharing (family garage), shop booking, parts shopping links, native iOS,
-default components by bike model (v2).
+Garmin direct sync, Insights, family garage sharing, shop booking, parts shopping links, Apple Watch, iPad layout,
+default components by bike model (v2), Live Activities.

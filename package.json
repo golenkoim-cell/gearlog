@@ -2,14 +2,12 @@
   "name": "gearlog",
   "private": true,
   "type": "module",
-  "description": "Bike maintenance PWA — workspace root. Domain engine + Supabase backend + web app.",
+  "description": "Gearlog — iOS app (ios/) on a Supabase backend (supabase/). Node is only for engine tests and preview export.",
   "engines": { "node": ">=22.18" },
-  "workspaces": ["web"],
   "scripts": {
     "test": "node --test \"supabase/functions/**/*.test.ts\"",
     "fixtures": "node fixtures/generate-rides.mjs",
-    "dev": "npm --workspace web run dev",
-    "build": "npm --workspace web run build",
-    "typecheck": "npm --workspace web run typecheck"
+    "previews": "node scripts/export-previews.ts",
+    "check:functions": "cd supabase/functions && deno check */index.ts"
   }
 }

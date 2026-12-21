@@ -1,0 +1,99 @@
+# XcodeGen spec — generate the Xcode project with:  cd ios && xcodegen generate
+# (brew install xcodegen). The .xcodeproj is generated: don't commit it, edit this file instead.
+name: Gearlog
+options:
+  bundleIdPrefix: app.gearlog
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: $(GEARLOG_TEAM_ID)
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_PREVIEWS: YES
+
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.0.0
+  GearlogKit:
+    path: Packages/GearlogKit
+
+targets:
+  Gearlog:
+    type: application
+    platform: iOS
+    sources:
+      - path: Gearlog
+    dependencies:
+      - package: Supabase
+        product: Supabase
+      - package: GearlogKit
+      - target: GearlogWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.gearlog.Gearlog
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    entitlements:
+      path: Gearlog/Gearlog.entitlements
+      properties:
+        com.apple.developer.applesignin: [Default]
+        aps-environment: development
+        com.apple.security.application-groups: [group.app.gearlog]
+    info:
+      path: Gearlog/Info.plist
+      properties:
+        CFBundleDisplayName: Gearlog
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes:
+          - CFBundleURLName: app.gearlog
+            CFBundleURLSchemes: [gearlog]
+        UIBackgroundModes: [remote-notification, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [app.gearlog.refresh]
+        NSCameraUsageDescription: Scan receipts to fill in the part and price.
+        SUPABASE_HOST: $(SUPABASE_HOST)
+        SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
+
+  GearlogWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: GearlogWidgets
+    dependencies:
+      - package: GearlogKit
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.gearlog.Gearlog.Widgets
+    entitlements:
+      path: GearlogWidgets/GearlogWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.app.gearlog]
+    info:
+      path: GearlogWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Gearlog
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+schemes:
+  Gearlog:
+    build:
+      targets:
+        Gearlog: all
+    run:
+      config: Debug
+    test:
+      config: Debug

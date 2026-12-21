@@ -6,4 +6,5 @@ export * from './forecast.ts';
 export * from './health.ts';
 export * from './cost.ts';
 export * from './starter-sets.ts';
+export * from './shoes.ts';
 export * from './service.ts';

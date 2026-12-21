@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bike detail — ENVE Fray</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a href="Main.dc.html" aria-label="Back to garage" style="width:44px;height:44px;border-radius:22px;background:#1F2228;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <button aria-label="More options" style="width:44px;height:44px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+    </div>
+
+    <svg width="270" height="122" viewBox="0 0 340 170" fill="none" aria-hidden="true" style="align-self:center;margin-top:-6px">
+      <circle cx="80" cy="112" r="52" stroke="#343840" stroke-width="5"/>
+      <circle cx="262" cy="112" r="52" stroke="#343840" stroke-width="5"/>
+      <circle cx="80" cy="112" r="4" fill="#9BA1AB"/><circle cx="262" cy="112" r="4" fill="#9BA1AB"/>
+      <path d="M80 112 L162 116 L146 48 Z M146 48 L234 42 L162 116 M234 42 L262 112" stroke="#D4FF3A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M146 48 L141 34 M128 32h28 M234 42l6-14 16-2 M256 26c9 1 9 15 0 16" stroke="#F4F5F7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="162" cy="116" r="11" stroke="#F4F5F7" stroke-width="3"/>
+    </svg>
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;letter-spacing:-0.5px">ENVE Fray</h1>
+        <span style="font-size:13px;color:#9BA1AB">Gravel · in use since Mar 2024</span>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:#9BA1AB;background:#1F2228;padding:6px 10px;border-radius:10px;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:4px;background:#FC4C02"></span>Strava · Fray</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+      <div style="background:#16181C;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700">8,412</span><span style="font-size:12px;color:#9BA1AB">km ridden</span>
+      </div>
+      <div style="background:#16181C;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700">392 h</span><span style="font-size:12px;color:#9BA1AB">moving time</span>
+      </div>
+      <a href="BikeCost.dc.html" style="background:#16181C;border-radius:16px;padding:11px;display:flex;flex-direction:column;gap:2px;border:1px solid rgba(212,255,58,0.4)">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#D4FF3A">€7.47</span><span style="font-size:12px;color:#9BA1AB">per day ›</span>
+      </a>
+    </div>
+
+    <div role="tablist" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));background:#16181C;border-radius:14px;padding:4px">
+      <button role="tab" aria-selected="true" style="height:36px;border:none;border-radius:10px;background:#2A2E35;color:#F4F5F7;font:600 13px Inter,sans-serif">Components</button>
+      <button role="tab" aria-selected="false" style="height:36px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">History</button>
+      <button role="tab" aria-selected="false" style="height:36px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif">Specs</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Drivetrain</span>
+      <div style="background:#16181C;border-radius:18px;padding:0 14px">
+        <a href="Component.dc.html" style="display:flex;align-items:center;gap:12px;height:58px;border-bottom:1px solid #23262C">
+          <span style="width:36px;height:36px;border-radius:10px;background:rgba(255,178,62,0.12);color:#FFB23E;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Chain</span><span style="font-size:12px;color:#9BA1AB">2,940 / 3,000 km</span></div>
+          <span style="font-size:13px;font-weight:700;color:#FFB23E">98%</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+        <div style="display:flex;align-items:center;gap:12px;height:58px">
+          <span style="width:36px;height:36px;border-radius:10px;background:#1F2228;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Cassette</span><span style="font-size:12px;color:#9BA1AB">2,940 / 9,000 km</span></div>
+          <span style="font-size:13px;font-weight:700;color:#D4FF3A">33%</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Wheels &amp; tyres</span>
+      <div style="background:#16181C;border-radius:18px;padding:0 14px">
+        <div style="display:flex;align-items:center;gap:12px;height:58px;border-bottom:1px solid #23262C">
+          <span style="width:36px;height:36px;border-radius:10px;background:#1F2228;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Tubeless sealant</span><span style="font-size:12px;color:#9BA1AB">41 / 90 days</span></div>
+          <span style="font-size:13px;font-weight:700;color:#D4FF3A">46%</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;height:58px">
+          <span style="width:36px;height:36px;border-radius:10px;background:#1F2228;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg></span>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Rear tyre</span><span style="font-size:12px;color:#9BA1AB">1,820 / 4,000 km</span></div>
+          <span style="font-size:13px;font-weight:700;color:#D4FF3A">46%</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5C626C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:#0B0C0E;border-top:1px solid #1F2228;display:flex;gap:10px">
+    <a href="AddComponent.dc.html" style="flex:0 0 auto;height:52px;padding:0 18px;border-radius:16px;background:#1F2228;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Part</a>
+    <a href="LogService.dc.html" style="flex:1;height:52px;border-radius:16px;background:#D4FF3A;color:#0B0C0E;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.9 1.9 0 0 0 2.7 2.7l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/></svg>Log service</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

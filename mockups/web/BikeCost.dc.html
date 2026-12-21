@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cost of ownership — ENVE Fray</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:13px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a href="Bike.dc.html" aria-label="Back to ENVE Fray" style="width:44px;height:44px;border-radius:22px;background:#1F2228;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <h1 style="margin:0;font-size:17px;font-weight:700">Cost of ownership</h1>
+        <span style="font-size:12px;color:#9BA1AB">ENVE Fray</span>
+      </div>
+      <button aria-label="Share" style="width:44px;height:44px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;display:flex;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+    </div>
+
+    <div style="background:#D4FF3A;color:#0B0C0E;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1">{{perDay}}</span>
+          <span style="font-size:13px;font-weight:600">per day</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(11,12,14,0.2);padding-left:14px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1">{{perKm}}</span>
+          <span style="font-size:13px;font-weight:600">per km</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35">
+        <span style="font-weight:700">Day 998 · 8,412 km · {{fun}}</span>
+        <span>A year ago: {{ago}}</span>
+      </div>
+    </div>
+
+    <div role="radiogroup" aria-label="Which costs to include" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));background:#16181C;border-radius:14px;padding:4px">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+        <sc-if value="{{m.selected}}" hint-placeholder-val="{{ false }}">
+          <button role="radio" aria-checked="true" onClick="{{m.pick}}" style="height:38px;border:none;border-radius:10px;background:#2A2E35;color:#F4F5F7;font:700 13px Inter,sans-serif;cursor:pointer">{{m.label}}</button>
+        </sc-if>
+        <sc-if value="{{m.idle}}" hint-placeholder-val="{{ true }}">
+          <button role="radio" aria-checked="false" onClick="{{m.pick}}" style="height:38px;border:none;border-radius:10px;background:transparent;color:#9BA1AB;font:600 13px Inter,sans-serif;cursor:pointer">{{m.label}}</button>
+        </sc-if>
+      </sc-for>
+    </div>
+
+    <div style="background:#16181C;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:15px;font-weight:700">Total invested</span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700">{{total}}</span>
+      </div>
+      <div role="img" aria-label="{{barLabel}}" style="display:flex;gap:3px;height:12px">
+        <div style="flex:5400;border-radius:4px;background:#F4F5F7"></div>
+        <div style="flex:1420;border-radius:4px;background:#D4FF3A"></div>
+        <sc-if value="{{withWear}}" hint-placeholder-val="{{ true }}"><div style="flex:636;border-radius:4px;background:#FFB23E"></div></sc-if>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px;font-size:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;color:#9BA1AB"><span style="width:8px;height:8px;border-radius:2px;background:#F4F5F7"></span>Purchase</span><span style="font-weight:700;font-size:14px">€5,400</span></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;color:#9BA1AB"><span style="width:8px;height:8px;border-radius:2px;background:#D4FF3A"></span>Upgrades</span><span style="font-weight:700;font-size:14px">€1,420</span></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;color:#9BA1AB"><span style="width:8px;height:8px;border-radius:2px;background:#FFB23E"></span>Service</span><span style="font-weight:700;font-size:14px">{{wear}}</span></div>
+      </div>
+    </div>
+
+    <div style="background:#16181C;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:15px;font-weight:700">Cost per km over time</span>
+        <span style="font-size:12px;color:#9BA1AB">falls every ride</span>
+      </div>
+      <svg role="img" aria-label="Cost per km fell from €9.30 in May 2024 to €0.89 now, with a bump after the wheel upgrade in early 2025" width="318" height="92" viewBox="0 0 330 96" fill="none">
+        <path d="M0 88h330" stroke="#23262C" stroke-width="1"/>
+        <path d="M94.6 40v48" stroke="#3A3F48" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="99.6" y="46" fill="#9BA1AB" font-size="11" font-family="Inter, sans-serif">New wheels</text>
+        <polyline points="0.0,8.0 10.5,26.2 21.0,37.9 31.5,48.9 42.1,54.2 52.6,57.1 63.1,60.4 73.6,63.5 84.1,65.7 94.6,62.7 105.2,64.3 115.7,66.6 126.2,68.3 136.7,70.0 147.2,71.1 157.7,72.7 168.3,73.6 178.8,74.8 189.3,75.6 199.8,76.2 210.3,77.0 220.8,77.2 231.4,77.5 241.9,78.1 252.4,78.3 262.9,78.5 273.4,78.7 283.9,79.0 294.5,79.2 305.0,79.4 315.5,80.1 326.0,80.3" stroke="#D4FF3A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="326.0" cy="80.3" r="4" fill="#D4FF3A"/>
+      </svg>
+      <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:11px;color:#868C96;margin-top:-4px"><span>May 2024 · €9.30</span><span>Dec 2025 · €1.37</span><span style="color:#F4F5F7;font-weight:600">Now · €0.89</span></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">Biggest costs</span>
+        <button style="border:none;background:none;color:#D4FF3A;font:600 13px Inter,sans-serif;padding:0;cursor:pointer">+ Add cost</button>
+      </div>
+      <div style="background:#16181C;border-radius:18px;padding:0 14px">
+        <div style="display:flex;align-items:center;gap:12px;height:54px;border-bottom:1px solid #23262C">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">Bought new</span><span style="font-size:12px;color:#9BA1AB">14 Mar 2024</span></div>
+          <span style="font-size:15px;font-weight:700">€5,400</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;height:54px">
+          <div style="flex:1;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600">DT Swiss GRC 1400 wheels</span><span style="font-size:12px;color:#9BA1AB">Upgrade · Feb 2025</span></div>
+          <span style="font-size:15px;font-weight:700">€1,150</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { mode: 'all' };
+}
+renderVals() {
+const all = this.state.mode === 'all';
+const modes = [['all', 'All costs'], ['bike', 'Bike + upgrades only']].map(([id, label]) => ({
+label,
+selected: id === this.state.mode,
+idle: id !== this.state.mode,
+pick: () => this.setState({ mode: id })
+}));
+return {
+modes,
+withWear: all,
+perDay: all ? '€7.47' : '€6.83',
+perKm: all ? '€0.89' : '€0.81',
+total: all ? '€7,456' : '€6,820',
+wear: all ? '€636' : 'not counted',
+fun: all ? 'about two cappuccinos a day' : 'about one lunch a day',
+ago: all ? '€10.82 per day · €1.43 per km' : '€10.35 per day · €1.36 per km',
+barLabel: all ? 'Purchase €5,400, upgrades €1,420, service €636' : 'Purchase €5,400 and upgrades €1,420'
+};
+}
+}
+</script>
+</body>
+</html>

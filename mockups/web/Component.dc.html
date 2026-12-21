@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Component — Chain</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#0B0C0E;color:#F4F5F7;font-family:Inter,system-ui,sans-serif;box-sizing:border-box">
+  <div style="padding:54px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a href="Bike.dc.html" aria-label="Back to ENVE Fray" style="width:44px;height:44px;border-radius:22px;background:#1F2228;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <h1 style="margin:0;font-size:17px;font-weight:700">Chain</h1>
+        <span style="font-size:12px;color:#9BA1AB">ENVE Fray · 12-speed</span>
+      </div>
+      <button style="height:44px;padding:0 14px;border-radius:22px;border:none;background:#1F2228;color:#F4F5F7;font:600 14px Inter,sans-serif;cursor:pointer">Edit</button>
+    </div>
+
+    <div style="position:relative;width:184px;height:184px;align-self:center">
+      <svg width="184" height="184" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#1F2228" stroke-width="14"/><circle cx="100" cy="100" r="86" fill="none" stroke="#FFB23E" stroke-width="14" stroke-linecap="round" stroke-dasharray="529.6 540.4" transform="rotate(-90 100 100)"/></svg>
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+        <span style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-1px">2,940</span>
+        <span style="font-size:13px;color:#9BA1AB">of 3,000 km</span>
+      </div>
+    </div>
+
+    <div style="background:rgba(255,178,62,0.10);border:1px solid rgba(255,178,62,0.25);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB23E" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:14px;font-weight:700;color:#FFB23E">Due around Wed, 9 Dec</span>
+        <span style="font-size:12px;color:#C9CDD3">60 km left at your recent 225 km/week on this bike</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span style="font-size:12px;font-weight:600;background:#16181C;color:#C9CDD3;padding:7px 10px;border-radius:10px">Every 3,000 km</span>
+      <span style="font-size:12px;font-weight:600;background:#16181C;color:#C9CDD3;padding:7px 10px;border-radius:10px">Installed 9 Feb 2026</span>
+      <span style="font-size:12px;font-weight:600;background:#16181C;color:#C9CDD3;padding:7px 10px;border-radius:10px">€42</span>
+    </div>
+
+    <div style="background:#16181C;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:15px;font-weight:700">Wear checks</span>
+        <button style="border:none;background:none;color:#D4FF3A;font:600 13px Inter,sans-serif;padding:0;cursor:pointer">+ Add reading</button>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:12px;height:52px;border-top:1px dashed #FF6B5E;position:relative">
+        <span style="position:absolute;right:0;top:-18px;font-size:11px;color:#FF6B5E;font-weight:600">replace at 0.75%</span>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:7px;border-radius:4px;background:#3A3F48"></div><span style="font-size:11px;color:#9BA1AB">Sep · 0.1</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:17px;border-radius:4px;background:#3A3F48"></div><span style="font-size:11px;color:#9BA1AB">Oct · 0.25</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:27px;border-radius:4px;background:#3A3F48"></div><span style="font-size:11px;color:#9BA1AB">Nov · 0.4</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:100%;height:33px;border-radius:4px;background:#FFB23E"></div><span style="font-size:11px;color:#F4F5F7;font-weight:600">Dec · 0.5</span></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;font-weight:700;color:#868C96;letter-spacing:0.8px;text-transform:uppercase">History</span>
+      <div style="display:flex;gap:12px">
+        <div style="display:flex;flex-direction:column;align-items:center;padding-top:5px"><span style="width:10px;height:10px;border-radius:5px;background:#D4FF3A"></span><span style="width:2px;flex:1;background:#23262C"></span></div>
+        <div style="flex:1;display:flex;justify-content:space-between;padding-bottom:12px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Replaced · 9 Feb 2026</span><span style="font-size:12px;color:#9BA1AB">at 5,472 km · previous lasted 2,962 km</span></div><span style="font-size:13px;color:#C9CDD3">€42</span></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:-10px">
+        <div style="display:flex;flex-direction:column;align-items:center;padding-top:5px"><span style="width:10px;height:10px;border-radius:5px;background:#5C626C"></span><span style="width:2px;flex:1;background:#23262C"></span></div>
+        <div style="flex:1;display:flex;justify-content:space-between;padding-bottom:12px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:600">Replaced · 14 Apr 2025</span><span style="font-size:12px;color:#9BA1AB">at 2,510 km · original lasted 2,510 km</span></div><span style="font-size:13px;color:#C9CDD3">€38</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:14px 20px 32px;background:#0B0C0E;border-top:1px solid #1F2228;display:flex;gap:10px">
+    <button style="flex:0 0 auto;height:52px;padding:0 18px;border-radius:16px;border:none;background:#1F2228;color:#F4F5F7;font:600 15px Inter,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Snooze</button>
+    <a href="LogService.dc.html" style="flex:1;height:52px;border-radius:16px;background:#D4FF3A;color:#0B0C0E;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700">Log replacement</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

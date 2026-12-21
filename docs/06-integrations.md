@@ -32,8 +32,10 @@ Player Mode only the app owner can sign in with Strava, so email/Apple must work
 **Gear totals**: `GET /athlete` returns each bike with its running `distance` (metres). Stored on `gear_mappings` and
 used to seed the odometer without importing history.
 
-**Mapping** (`_shared/strava/map.ts`, tested): only cycling sport types (Ride, GravelRide, MountainBikeRide, EBikeRide,
-EMountainBikeRide, VirtualRide, Velomobile, Handcycle). Indoor = `trainer` or VirtualRide or a gear mapping flagged
+**Mapping** (`_shared/strava/map.ts`, tested): cycling sport types (Ride, GravelRide, MountainBikeRide, EBikeRide,
+EMountainBikeRide, VirtualRide, Velomobile, Handcycle) → rides; Run, TrailRun, VirtualRun → runs (onto shoes);
+Walk, Hike only when the user opts in. `GET /athlete` returns `shoes` alongside `bikes`, each with its running
+distance and retired flag. Strava's own default shoe setting means most runs already carry a gear id. Indoor = `trainer` or VirtualRide or a gear mapping flagged
 indoor. Distance metres → km (2 decimals). Bike from `gear_mappings`; unknown gear → inbox.
 
 **Brand + terms**: follow Strava's brand guidelines (attribution such as "Powered by Strava" and links back to
@@ -52,7 +54,23 @@ screen shows Garmin as "coming soon".
 Garmin activities have no Strava gear id, so they land in the inbox unless a rule matches (e.g. device → bike).
 Run `isDuplicateRide` (start ± 120 s, distance ± 3 %) against Strava rides and set `duplicate_of` on the Garmin copy.
 
-## Web Push (iOS)
-Works for Home Screen web apps on iOS 16.4+. Permission must be requested from a user gesture
-(`lib/push.ts → enablePush`). VAPID keys via `npx web-push generate-vapid-keys`. Expired subscriptions (404/410) are
-deleted when sending.
+## Sign in with Apple
+Native: `SignInWithAppleButton` → identity token + raw nonce → `supabase.auth.signInWithIdToken(.apple)`. Setup:
+App ID with the Sign in with Apple capability (XcodeGen sets the entitlement); Supabase › Auth › Apple: enable and add
+the bundle id as a client id (no Services ID or secret needed for the native flow). Apple shares the email only on
+first sign-in — store it then. App Review requires Sign in with Apple whenever another social login (Strava) is offered.
+
+## Strava inside the app
+`ASWebAuthenticationSession` (via SwiftUI `@Environment(\.webAuthenticationSession)`) with callback scheme
+`gearlog` and `.ephemeral` browser session, so Safari cookies don't pick a different Strava account. The functions
+decide where to send the user from the `client=ios` parameter saved with the OAuth state; every outcome, including
+denial, returns to `gearlog://…` so the sheet always closes.
+
+## APNs
+`_shared/apns.ts` signs an ES256 provider token (cached 50 min) with the `.p8` key and posts to
+`api.sandbox.push.apple.com` or `api.push.apple.com` per device (`apns_devices.environment`). Debug builds register
+as sandbox, TestFlight/App Store as production. HTTP/2 is required — Deno's `fetch` negotiates it. 410 or
+`BadDeviceToken` → the device row is deleted. Payload: `alert` {title, body}, `category` (PART_DUE / SHOE_DUE),
+`thread-id` = gear id, custom `componentId` + `gearId` for actions and deep link.
+Key setup: developer.apple.com › Certificates, IDs & Profiles › Keys › + › Apple Push Notifications service. One key
+works for all your apps; keep the `.p8` only in Supabase secrets.

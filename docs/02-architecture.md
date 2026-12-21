@@ -1,70 +1,94 @@
-# 02 · Architecture
+# 02 · Architecture (iOS)
 
 ```mermaid
 flowchart LR
-  subgraph Phone["iPhone — PWA (Home Screen)"]
-    UI[React screens] --> Repo[repo: demo | supabase]
-    SW[sw.js — push + shell cache]
+  subgraph Phone["iPhone"]
+    V[SwiftUI screens] --> R[Repository: Live | Preview]
+    W[Widget] --> WS[(App Group snapshot)]
+    V --> WS
+    N[Notifications + actions]
   end
   subgraph Supabase
+    AD[fn app-data]
+    VM[[_shared/viewmodels]]
+    ENG[[_shared/domain engine]]
     DB[(Postgres + RLS)]
-    Auth[Auth]
-    ST[Storage: photos]
-    OA[fn strava-oauth]
+    Auth[Auth: Apple · email · Strava]
+    RPC[RPCs: log_part_swap · install_from_bin · snooze_part · create_shoe]
+    RC[fn recompute]
+    SA[fn strava-auth / strava-oauth]
     WH[fn strava-webhook]
     WK[fn sync-worker]
-    RC[fn recompute]
-    ENG[[_shared/domain engine]]
     CRON[pg_cron]
   end
   Strava[(Strava API)]
-  Push[(Apple Web Push)]
+  APNs[(Apple Push)]
 
-  Repo -- reads caches / writes edits --> DB
-  Repo -- after edits --> RC
-  UI -- connect --> OA -- tokens --> DB
+  R -- POST view --> AD --> VM --> ENG
+  AD -- reads under user RLS --> DB
+  R -- writes --> RPC --> DB
+  R -- after writes --> RC --> ENG
+  V -- ASWebAuthenticationSession --> SA -- tokens --> DB
   Strava -- events --> WH -- enqueue --> DB
-  WH -. kick .-> WK
-  CRON -- every minute / nightly --> WK
-  WK -- fetch activity --> Strava
-  WK --> ENG
-  RC --> ENG
-  ENG -- component_wear, bike_stats --> DB
-  WK -- reminders --> Push --> SW
+  CRON --> WK -- fetch --> Strava
+  WK --> ENG -- component_wear, bike_stats --> DB
+  WK -- crossings --> APNs --> N
 ```
 
 ## Why this shape
-- **Server computes, client displays.** Reminders must fire when the app is closed, so the server needs the engine
-  anyway. Computing once on the server keeps push, Garage, and Service screens in agreement.
-- **One engine, two runtimes.** `_shared/domain` is plain TypeScript without I/O: Deno runs it in functions, Vite bundles
-  it for demo mode, Node runs the tests. A future SwiftUI app reads the same caches — nothing to port.
+- **Server computes, Swift displays.** Reminders must fire when the app is closed, so the server runs the engine
+  anyway. The same engine also builds the screens: `app-data` returns ready-made JSON per screen (`viewmodels.ts`),
+  so Swift never re-implements wear, forecast or cost rules, and the web app (if revived) can use the same endpoint.
+- **One fixture, three consumers.** `fixtures/` → engine → view models feeds the TS tests, `preview-data.json`
+  (SwiftUI previews + demo mode), and the mockup numbers. Change one, regenerate, everything agrees.
+- **Writes are RPCs.** Multi-row changes (swap a part, install from bin, snooze) are single Postgres functions, so a
+  dropped connection never leaves a bike half-updated. After a write the app calls `recompute` for that bike.
 - **Webhook → queue → worker.** Strava gives webhooks 2 seconds and sends IDs only, so the webhook just enqueues.
-- **Caches over views.** `component_wear` and `bike_stats` are rewritten per bike after each change. Reads stay simple
-  and fast, and Realtime pushes changes to open screens.
+
+## The app (ios/)
+```
+Gearlog/App/          GearlogApp (TabView, sheet, deep links), AppModel (@Observable: phase, tab, path, repo)
+Gearlog/Services/     Backend (Info.plist config), Repository (Live + Preview), AuthService, PushService (+AppDelegate)
+Gearlog/Components/   Loaded<T> loader, GroupCard, StatusRow, ValueRow, DividedRows
+Gearlog/Features/     one folder per screen
+GearlogWidgets/       WidgetKit bundle reading WidgetStore
+Packages/GearlogKit/  Models (Codable mirror of viewmodels.ts), Fmt, Palette, BikeArt, PreviewData, WidgetStore
+```
+State: one `AppModel` in the environment. Screens load their own data with `Loaded { try await model.repo.x() }`
+(loading / error / pull to refresh built in) and navigate by appending `Route` values. No global caches in v1 —
+`app-data` is fast; add caching only if measurements say so.
 
 ## Flows
-**Ride arrives**: Strava event → `strava-webhook` inserts `sync_jobs(activity_upsert)` and kicks `sync-worker` →
-worker refreshes token if needed, fetches the activity, maps it (`toRideRow`: gear → bike, indoor flag), upserts `rides`
-→ `recomputeBike` → crossings → `sendReminders` (Web Push, deduped by `reminders_sent`).
+**Screen load**: `repo.garage()` → `functions.invoke("app-data", {view:"garage"})` → `loadGearData` reads the user's
+rows under RLS → engine + `buildGarage` → JSON → `GarageData`. Views: garage, bike, part, cost, shoes, service, widget.
 
-**User edits** (log service, add part, assign ride, add cost): web writes rows under RLS → calls `recompute` with
-the bike id → caches update → Realtime refreshes screens.
+**Ride arrives**: Strava event → `strava-webhook` enqueues `activity_upsert` → `sync-worker` fetches + maps → upserts
+`rides` → `recomputeBike` → crossings → `sendReminders` (APNs, deduped by `reminders_sent`, snoozes respected).
 
-**Gear changed on Strava**: Strava does not send an event for gear-only edits. Nightly `gear_reconcile` job re-reads
-the last 14 days and fixes bike assignments (unless the user locked the bike by hand).
+**Log a replacement**: Replace sheet → `log_part_swap` RPC → `recompute {bikeId}` → app refreshes the widget snapshot.
+Notification action "Log replacement" opens the same sheet; "Remind in 50 km" calls `snooze_part(p_km: 50)`.
 
-**Sign in with Strava** (no account yet): Welcome → `strava-auth/start` → Strava → `strava-auth/callback` exchanges the
-code, finds the user by athlete id or creates one (placeholder email on `SIGNIN_EMAIL_DOMAIN`, Strava shares no email),
-stores connection + tokens, queues `gear_import`, mints a one-time magic-link token (`auth.admin.generateLink`) and
-redirects to `/auth/callback?token_hash=…`, where the app calls `verifyOtp` and has a session. One Strava athlete maps to
-one account. Later the user can add a real email (`updateUser`) or link Apple (`linkIdentity`) as a second way in.
+**Sign in with Apple**: `SignInWithAppleButton` with a hashed nonce → `auth.signInWithIdToken(provider: .apple)`.
+Native flow, no web view. Link Strava afterwards (below).
 
-**Sign in with Apple / email**, then **Connect Strava** (`strava-oauth/start` → Strava → `/callback`): same connection
-storage; refuses an athlete already linked to another account.
+**Sign in with Strava** (no account yet): `ASWebAuthenticationSession` (ephemeral) opens
+`strava-auth/start?client=ios` → Strava → `strava-auth/callback` exchanges the code, finds/creates the user
+(placeholder email on `SIGNIN_EMAIL_DOMAIN`), stores tokens, queues `gear_import`, mints a magic-link token hash and
+redirects to `gearlog://auth/callback?token_hash=…&type=magiclink` → the session sheet closes with that URL →
+`auth.verifyOTP`. Errors come back as `gearlog://auth/callback?error=…`.
+
+**Connect Strava** (already signed in): same sheet with `strava-oauth/start?client=ios` → `gearlog://connect?strava=ok`.
+
+**Email**: magic link to `gearlog://auth/callback` (set as the email template redirect) → `onOpenURL` → session.
+
+**Push registration**: after sign-in and permission, `registerForRemoteNotifications` → device token upserted into
+`apns_devices` with environment (sandbox for debug builds) and bundle id. Tokens Apple reports as gone are deleted on send.
+
+**Widget**: after each Garage load and each write, the app fetches `view: "widget"` and saves it in the App Group;
+`WidgetCenter.reloadAllTimelines()`. TODO (M4): silent push after sync so the widget updates without opening the app.
 
 **Odometer**: `gear_import` stores Strava's running total per bike. Add bike → "fill from Strava" sets
-`starting_odometer_km` = that total and `tracking_since` = now (no backfill, no rate-limit cost). "Import ride history"
-asks `recompute` with `importHistory: true`, which queues a `backfill` from the earliest `tracking_since`/purchase date.
+`starting_odometer_km` and `tracking_since` = now; "Import ride history" queues a `backfill`.
 
 ## Scheduling (run once per project, values from Vault)
 ```sql
@@ -88,51 +112,23 @@ select cron.schedule('daily-recompute', '7 4 * * *', $$
 ## Secrets
 | Where | Name | Notes |
 |---|---|---|
-| Supabase secrets | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | from strava.com/settings/api |
+| Supabase secrets | `STRAVA_CLIENT_ID`, `STRAVA_CLIENT_SECRET` | strava.com/settings/api |
 | | `STRAVA_VERIFY_TOKEN`, `STRAVA_SUBSCRIPTION_ID` | your random token; id returned when creating the push subscription |
-| | `APP_ORIGIN` | e.g. `https://gearlog.app` — OAuth redirect back + CORS |
 | | `SIGNIN_EMAIL_DOMAIN` | domain for placeholder emails of Strava-only accounts (one you control) |
-| Supabase Auth | Apple provider | Services ID + key from Apple; email template links to `/auth/callback?token_hash={{ .TokenHash }}&type=email` |
-| | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | `npx web-push generate-vapid-keys` |
-| web `.env` | `VITE_DATA`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY` | public values only |
+| | `APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_BUNDLE_ID` | APNs auth key (.p8 contents), from developer.apple.com › Keys |
+| | `APP_ORIGIN` | optional, only for a web client |
+| Supabase Auth | Apple provider | add the app's bundle id (`app.gearlog.Gearlog`) as a client id for native sign-in |
+| | Redirect URLs | `gearlog://auth/callback` |
+| `ios/Config/Secrets.xcconfig` | `SUPABASE_HOST`, `SUPABASE_ANON_KEY`, `GEARLOG_TEAM_ID` | public values; git-ignored anyway |
 
-Deploy `strava-auth`, `strava-oauth` and `strava-webhook` with `--no-verify-jwt`; `sync-worker` checks the service-role
-bearer itself.
-
-## Hosting
-Web: **Cloudflare Pages** (any static host with HTTPS and SPA fallback works). Backend: Supabase project in an EU region.
-
-### Deploy to Cloudflare (Workers static assets)
-Cloudflare now creates Git projects as Workers. `wrangler.jsonc` (repo root) serves `web/dist` with SPA fallback;
-Workers Builds runs `npm run build` then `npx wrangler deploy`. Build-time variables (`VITE_*`, `NODE_VERSION`) go
-under **Settings → Build → Variables and secrets**, not the runtime variables. Address: `gearlog.<account>.workers.dev`.
-The table below applies unchanged if you use a classic Pages project instead (no `wrangler.jsonc` needed there).
-
-#### Classic Pages settings
-| Setting | Value |
-|---|---|
-| Root directory | repo root (the npm workspace and the `@domain` alias need `../supabase`) |
-| Build command | `npm run build` |
-| Output directory | `web/dist` |
-| Env vars | `NODE_VERSION=22`, `VITE_DATA=supabase`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_VAPID_PUBLIC_KEY` |
-
-- `VITE_DATA` defaults to `demo` — forget it and production ships fixtures.
-- SPA fallback is automatic (no `404.html` in the output), so `/bike/:id` and `/auth/callback` deep-link fine.
-- `web/public/_headers` keeps `sw.js` and the manifest `no-cache` and caches hashed `/assets/*` forever.
-- Supabase: `APP_ORIGIN` = the Pages domain; add it to Auth → Site URL and Redirect URLs (plus
-  `https://*.<project>.pages.dev/**` to test sign-in on preview deploys).
-- Strava "Authorization Callback Domain" = the **Supabase** functions host, not Pages — the function redirects on to
-  `APP_ORIGIN`.
-
-## Moving to native iOS later
-Keep: schema, RLS, edge functions, engine, caches, Strava integration. Build: SwiftUI client over supabase-swift
-reading `bike_stats` / `component_wear`, APNs sender next to Web Push in `_shared/push.ts`, Sign in with Apple.
-Port the tokens from `docs/07-design-system.md`. The engine stays server-side.
+Deploy `strava-auth`, `strava-oauth` and `strava-webhook` with `--no-verify-jwt`; `sync-worker` checks the
+service-role bearer itself; `app-data` and `recompute` need the user's JWT (default).
 
 ## Known risks
-- **OAuth inside a standalone PWA on iOS**: leaving the app's scope for strava.com and coming back can land in Safari
-  rather than the Home Screen app. Test this in M2 first; fallback is connecting Strava once from Safari (session
-  is shared after sign-in) or a popup flow.
-- **Strava capacity**: new apps serve 1 athlete (Single Player Mode); 10 after upgrading in the API dashboard; more needs
-  Strava's review. See docs/06.
-- **Bundle size**: demo fixtures add ~40 kB gz; lazy-load `demoRepo` before release.
+- **Strava capacity**: Single Player Mode = 1 athlete; 10 after upgrading in the dashboard; more needs Strava review.
+  Apple and email sign-in must work from day one. See docs/06.
+- **App Review and Strava sign-in**: offering a third-party login requires Sign in with Apple as an equal option —
+  it is the first button. Strava's brand rules require their official button artwork in production.
+- **`app-data` latency**: each screen is one function call computing from rows. Fine for one rider with a few bikes;
+  if it gets slow, read `component_wear`/`bike_stats` caches inside `loadGearData` instead of recomputing.
+- **Widget freshness**: without the silent push (M4) the widget is only as fresh as the last app open.

@@ -24,9 +24,9 @@
     { "date": "2026-12-06", "km": 118, "name": "Long Sunday ride" }
   ],
   "components": [
-    { "id": "c-chain-1", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2024-03-14", "retiredAt": "2025-04-14" },
-    { "id": "c-chain-2", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2025-04-14", "retiredAt": "2026-02-09" },
-    { "id": "c-chain-3", "category": "chain", "name": "12-speed chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-02-09" },
+    { "id": "c-chain-1", "category": "chain", "name": "Chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2024-03-14", "retiredAt": "2025-04-14" },
+    { "id": "c-chain-2", "category": "chain", "name": "Chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2025-04-14", "retiredAt": "2026-02-09" },
+    { "id": "c-chain-3", "category": "chain", "name": "Chain", "rule": { "distanceKm": 3000, "notifyAt": 0.9 }, "counterResetAt": "2026-02-09" },
     { "id": "c-cassette-2", "category": "cassette", "name": "Cassette", "rule": { "distanceKm": 9000, "notifyAt": 0.9 }, "counterResetAt": "2026-02-09" },
     { "id": "c-sealant", "category": "sealant", "name": "Tubeless sealant", "rule": { "calendarDays": 90, "notifyAt": 0.9 }, "counterResetAt": "2026-10-27" },
     { "id": "c-tyre-rear", "category": "tyre", "name": "Rear tyre", "rule": { "distanceKm": 4000, "notifyAt": 0.9 }, "counterResetAt": "2026-06-20" },
@@ -70,6 +70,12 @@
     { "id": "e26", "bikeId": "bike-fray", "date": "2026-09-15", "kind": "wear_part", "amountCents": 4000, "label": "Rotor · rear", "componentId": "c-rotor-rear" },
     { "id": "e27", "bikeId": "bike-fray", "date": "2026-10-05", "kind": "wear_part", "amountCents": 5200, "label": "Brake pads · front", "componentId": "c-pads-front" },
     { "id": "e28", "bikeId": "bike-fray", "date": "2026-10-27", "kind": "wear_part", "amountCents": 900, "label": "Sealant top-up", "componentId": "c-sealant" }
+  ],
+  "wearMeasurements": [
+    { "componentId": "c-chain-3", "date": "2026-09-01", "value": 0.1 },
+    { "componentId": "c-chain-3", "date": "2026-10-01", "value": 0.25 },
+    { "componentId": "c-chain-3", "date": "2026-11-01", "value": 0.4 },
+    { "componentId": "c-chain-3", "date": "2026-12-01", "value": 0.5 }
   ],
   "extraRides": [
     { "id": "r-garmin-unassigned", "bikeId": null, "startedAt": "2026-12-07T07:12:00Z", "distanceKm": 64, "movingSeconds": 9660, "indoor": false, "source": "garmin", "name": "Morning gravel loop" }

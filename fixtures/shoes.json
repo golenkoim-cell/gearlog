@@ -1,0 +1,12 @@
+{
+  "_about": "Owner's running shoes from Strava (Dec 2026). km = Strava's running total for each pair. Active pairs are seeded at asOf with that total; retired totals feed suggestedRetireKm. Surfaces and the Speed yellow target are the owner's choices in the mockup.",
+  "asOf": "2026-12-07",
+  "active": [
+    { "id": "shoe-evo", "name": "Evo SL", "brand": "adidas", "surface": "road", "km": 1117.4, "targetKm": 800, "since": "2026-04-01", "priceCents": 15000 },
+    { "id": "shoe-speed-yellow", "name": "Speed yellow", "brand": "adidas", "surface": "trail", "km": 3055.2, "targetKm": 3500, "since": "2023-05-01", "priceCents": null },
+    { "id": "shoe-speed-ultra", "name": "Speed Ultra", "brand": "adidas", "surface": "trail", "km": 207.0, "targetKm": 800, "since": "2026-09-01", "priceCents": null },
+    { "id": "shoe-slow", "name": "Slow", "brand": "adidas", "surface": "road", "km": 22.3, "targetKm": 800, "since": "2026-11-20", "priceCents": null },
+    { "id": "shoe-boston-12", "name": "Boston 12", "brand": "adidas", "surface": "road", "km": 19.8, "targetKm": 800, "since": "2026-11-25", "priceCents": null }
+  ],
+  "retiredKm": [301.0, 7.6, 296.1, 5137.4, 1077.6, 69.6, 1760.4, 61.4, 795.4, 77.9, 148.3, 838.3, 514.3, 236.5, 4006.6, 10.3]
+}

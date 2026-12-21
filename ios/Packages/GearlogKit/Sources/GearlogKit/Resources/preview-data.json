@@ -1,0 +1,517 @@
+{
+  "_generated": "by scripts/export-previews.ts from fixtures/ — do not edit by hand",
+  "garage": {
+    "asOf": "2026-12-07",
+    "lastSyncAt": "2026-12-07T07:38:00Z",
+    "bikes": [
+      {
+        "id": "bike-fray",
+        "name": "ENVE Fray",
+        "type": "gravel",
+        "odometerKm": 8412,
+        "health": 48,
+        "attentionCount": 1,
+        "perDayCents": 747.0942,
+        "headline": {
+          "id": "c-chain-3",
+          "kind": "part",
+          "name": "Chain",
+          "gearId": "bike-fray",
+          "gearName": "ENVE Fray",
+          "status": "due_soon",
+          "progress": 0.98,
+          "remaining": 60,
+          "unit": "km",
+          "dueDate": "2026-12-09"
+        }
+      }
+    ],
+    "upNext": [
+      {
+        "id": "c-chain-3",
+        "kind": "part",
+        "name": "Chain",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "status": "due_soon",
+        "progress": 0.98,
+        "remaining": 60,
+        "unit": "km",
+        "dueDate": "2026-12-09"
+      },
+      {
+        "id": "demo-spark-sealant",
+        "kind": "part",
+        "name": "Tubeless sealant",
+        "gearId": "bike-spark",
+        "gearName": "Scott Spark",
+        "status": "overdue",
+        "progress": 1.2444,
+        "remaining": -22,
+        "unit": "days",
+        "dueDate": "2026-11-15"
+      },
+      {
+        "id": "shoe-evo-wear",
+        "kind": "shoe",
+        "name": "Evo SL",
+        "gearId": "shoe-evo",
+        "gearName": "Evo SL",
+        "status": "overdue",
+        "progress": 1.3968,
+        "remaining": -317.4,
+        "unit": "km",
+        "dueDate": "2026-12-07"
+      }
+    ],
+    "partsBinCount": 3,
+    "shoesToRetire": 1
+  },
+  "bike": {
+    "id": "bike-fray",
+    "name": "ENVE Fray",
+    "type": "gravel",
+    "since": "2024-03-14",
+    "odometerKm": 8412,
+    "movingHours": 392,
+    "perDayCents": 747.0942,
+    "parts": [
+      {
+        "id": "c-chain-3",
+        "name": "Chain",
+        "group": "Drivetrain",
+        "status": "due_soon",
+        "progress": 0.98,
+        "used": 2940,
+        "limit": 3000,
+        "unit": "km"
+      },
+      {
+        "id": "c-bar-tape",
+        "name": "Bar tape",
+        "group": "Cockpit",
+        "status": "watch",
+        "progress": 0.811,
+        "used": 296,
+        "limit": 365,
+        "unit": "days"
+      },
+      {
+        "id": "c-pads-front",
+        "name": "Brake pads · front",
+        "group": "Brakes",
+        "status": "ok",
+        "progress": 0.5675,
+        "used": 1134.9,
+        "limit": 2000,
+        "unit": "km"
+      },
+      {
+        "id": "c-cables",
+        "name": "Shift cable",
+        "group": "Cockpit",
+        "status": "ok",
+        "progress": 0.5096,
+        "used": 372,
+        "limit": 730,
+        "unit": "days"
+      },
+      {
+        "id": "c-sealant",
+        "name": "Tubeless sealant",
+        "group": "Wheels",
+        "status": "ok",
+        "progress": 0.4556,
+        "used": 41,
+        "limit": 90,
+        "unit": "days"
+      },
+      {
+        "id": "c-tyre-rear",
+        "name": "Rear tyre",
+        "group": "Wheels",
+        "status": "ok",
+        "progress": 0.455,
+        "used": 1820,
+        "limit": 4000,
+        "unit": "km"
+      },
+      {
+        "id": "c-cassette-2",
+        "name": "Cassette",
+        "group": "Drivetrain",
+        "status": "ok",
+        "progress": 0.3267,
+        "used": 2940,
+        "limit": 9000,
+        "unit": "km"
+      },
+      {
+        "id": "c-rotor-rear",
+        "name": "Rotor · rear",
+        "group": "Brakes",
+        "status": "ok",
+        "progress": 0.0857,
+        "used": 1286,
+        "limit": 15000,
+        "unit": "km"
+      }
+    ]
+  },
+  "part": {
+    "id": "c-chain-3",
+    "name": "Chain",
+    "gearId": "bike-fray",
+    "gearName": "ENVE Fray",
+    "status": "due_soon",
+    "progress": 0.98,
+    "used": 2940,
+    "limit": 3000,
+    "unit": "km",
+    "remaining": 60,
+    "dueDate": "2026-12-09",
+    "paceKmPerWeek": 225,
+    "installedAt": "2026-02-09",
+    "lastCheck": {
+      "value": 0.5,
+      "date": "2026-12-01"
+    },
+    "costCents": 4200,
+    "previous": [
+      {
+        "from": "2025-04-14",
+        "to": "2026-02-09",
+        "km": 2962
+      },
+      {
+        "from": "2024-03-14",
+        "to": "2025-04-14",
+        "km": 2510
+      }
+    ]
+  },
+  "cost": {
+    "gearId": "bike-fray",
+    "gearName": "ENVE Fray",
+    "all": {
+      "totalCents": 745600,
+      "purchaseCents": 540000,
+      "upgradesCents": 142000,
+      "wearAndServiceCents": 63600,
+      "salesCents": 0,
+      "daysOwned": 998,
+      "kmRidden": 8412,
+      "perDayCents": 747.0942,
+      "perKmCents": 88.6353,
+      "yearAgo": {
+        "perDayCents": 1082.1485,
+        "perKmCents": 142.7083
+      }
+    },
+    "bikeAndUpgrades": {
+      "totalCents": 682000,
+      "purchaseCents": 540000,
+      "upgradesCents": 142000,
+      "wearAndServiceCents": 0,
+      "salesCents": 0,
+      "daysOwned": 998,
+      "kmRidden": 8412,
+      "perDayCents": 683.3667,
+      "perKmCents": 81.0747,
+      "yearAgo": {
+        "perDayCents": 1034.7551,
+        "perKmCents": 136.4583
+      }
+    },
+    "series": [
+      {
+        "date": "2024-05-31",
+        "perKmCents": 929.592
+      },
+      {
+        "date": "2024-06-30",
+        "perKmCents": 717.5126
+      },
+      {
+        "date": "2024-07-31",
+        "perKmCents": 582.3358
+      },
+      {
+        "date": "2024-08-31",
+        "perKmCents": 454.4307
+      },
+      {
+        "date": "2024-09-30",
+        "perKmCents": 392.8416
+      },
+      {
+        "date": "2024-10-31",
+        "perKmCents": 358.7086
+      },
+      {
+        "date": "2024-11-30",
+        "perKmCents": 320.951
+      },
+      {
+        "date": "2024-12-31",
+        "perKmCents": 285.2012
+      },
+      {
+        "date": "2025-01-31",
+        "perKmCents": 258.9928
+      },
+      {
+        "date": "2025-02-28",
+        "perKmCents": 293.8406
+      },
+      {
+        "date": "2025-03-31",
+        "perKmCents": 275.8359
+      },
+      {
+        "date": "2025-04-30",
+        "perKmCents": 248.6433
+      },
+      {
+        "date": "2025-05-31",
+        "perKmCents": 228.6954
+      },
+      {
+        "date": "2025-06-30",
+        "perKmCents": 208.9478
+      },
+      {
+        "date": "2025-07-31",
+        "perKmCents": 195.5406
+      },
+      {
+        "date": "2025-08-31",
+        "perKmCents": 178.0948
+      },
+      {
+        "date": "2025-09-30",
+        "perKmCents": 166.7893
+      },
+      {
+        "date": "2025-10-31",
+        "perKmCents": 153.4903
+      },
+      {
+        "date": "2025-11-30",
+        "perKmCents": 143.8381
+      },
+      {
+        "date": "2025-12-31",
+        "perKmCents": 136.5412
+      },
+      {
+        "date": "2026-01-31",
+        "perKmCents": 128.1548
+      },
+      {
+        "date": "2026-02-28",
+        "perKmCents": 125.0334
+      },
+      {
+        "date": "2026-03-31",
+        "perKmCents": 122.0998
+      },
+      {
+        "date": "2026-04-30",
+        "perKmCents": 115.4587
+      },
+      {
+        "date": "2026-05-31",
+        "perKmCents": 113.2375
+      },
+      {
+        "date": "2026-06-30",
+        "perKmCents": 111.1111
+      },
+      {
+        "date": "2026-07-31",
+        "perKmCents": 107.93
+      },
+      {
+        "date": "2026-08-31",
+        "perKmCents": 104.8901
+      },
+      {
+        "date": "2026-09-30",
+        "perKmCents": 102.1621
+      },
+      {
+        "date": "2026-10-31",
+        "perKmCents": 100.1168
+      },
+      {
+        "date": "2026-11-30",
+        "perKmCents": 91.6094
+      },
+      {
+        "date": "2026-12-07",
+        "perKmCents": 88.6353
+      }
+    ]
+  },
+  "shoes": {
+    "suggestedRetireKm": 800,
+    "basedOn": 11,
+    "active": [
+      {
+        "id": "shoe-evo",
+        "componentId": "shoe-evo-wear",
+        "name": "Evo SL",
+        "surface": "road",
+        "km": 1117.4,
+        "targetKm": 800,
+        "status": "overdue"
+      },
+      {
+        "id": "shoe-speed-yellow",
+        "componentId": "shoe-speed-yellow-wear",
+        "name": "Speed yellow",
+        "surface": "trail",
+        "km": 3055.2,
+        "targetKm": 3500,
+        "status": "watch"
+      },
+      {
+        "id": "shoe-speed-ultra",
+        "componentId": "shoe-speed-ultra-wear",
+        "name": "Speed Ultra",
+        "surface": "trail",
+        "km": 207,
+        "targetKm": 800,
+        "status": "ok"
+      },
+      {
+        "id": "shoe-slow",
+        "componentId": "shoe-slow-wear",
+        "name": "Slow",
+        "surface": "road",
+        "km": 22.3,
+        "targetKm": 800,
+        "status": "ok"
+      },
+      {
+        "id": "shoe-boston-12",
+        "componentId": "shoe-boston-12-wear",
+        "name": "Boston 12",
+        "surface": "road",
+        "km": 19.8,
+        "targetKm": 800,
+        "status": "ok"
+      }
+    ],
+    "retiredCount": 16,
+    "retiredKm": 15338.7
+  },
+  "service": {
+    "overdue": [
+      {
+        "id": "shoe-evo-wear",
+        "kind": "shoe",
+        "name": "Evo SL",
+        "gearId": "shoe-evo",
+        "gearName": "Evo SL",
+        "status": "overdue",
+        "progress": 1.3968,
+        "remaining": -317.4,
+        "unit": "km",
+        "dueDate": "2026-12-07"
+      }
+    ],
+    "thisWeek": [
+      {
+        "id": "c-chain-3",
+        "kind": "part",
+        "name": "Chain",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "status": "due_soon",
+        "progress": 0.98,
+        "remaining": 60,
+        "unit": "km",
+        "dueDate": "2026-12-09"
+      }
+    ],
+    "later": [
+      {
+        "id": "c-pads-front",
+        "kind": "part",
+        "name": "Brake pads · front",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "status": "ok",
+        "progress": 0.5675,
+        "remaining": 865.1,
+        "unit": "km",
+        "dueDate": "2027-01-03"
+      },
+      {
+        "id": "c-sealant",
+        "kind": "part",
+        "name": "Tubeless sealant",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "status": "ok",
+        "progress": 0.4556,
+        "remaining": 49,
+        "unit": "days",
+        "dueDate": "2027-01-25"
+      },
+      {
+        "id": "c-tyre-rear",
+        "kind": "part",
+        "name": "Rear tyre",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "status": "ok",
+        "progress": 0.455,
+        "remaining": 2180,
+        "unit": "km",
+        "dueDate": "2027-02-13"
+      },
+      {
+        "id": "c-bar-tape",
+        "kind": "part",
+        "name": "Bar tape",
+        "gearId": "bike-fray",
+        "gearName": "ENVE Fray",
+        "status": "watch",
+        "progress": 0.811,
+        "remaining": 69,
+        "unit": "days",
+        "dueDate": "2027-02-14"
+      },
+      {
+        "id": "shoe-speed-yellow-wear",
+        "kind": "shoe",
+        "name": "Speed yellow",
+        "gearId": "shoe-speed-yellow",
+        "gearName": "Speed yellow",
+        "status": "watch",
+        "progress": 0.8729,
+        "remaining": 444.8,
+        "unit": "km",
+        "dueDate": null
+      }
+    ]
+  },
+  "widget": {
+    "updatedAt": "2026-12-07",
+    "item": {
+      "id": "shoe-evo-wear",
+      "kind": "shoe",
+      "name": "Evo SL",
+      "gearId": "shoe-evo",
+      "gearName": "Evo SL",
+      "status": "overdue",
+      "progress": 1.3968,
+      "remaining": -317.4,
+      "unit": "km",
+      "dueDate": "2026-12-07"
+    }
+  }
+}
