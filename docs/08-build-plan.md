@@ -20,6 +20,13 @@ on a real iPhone, and a side-by-side pass against each mockup (demo launch arg `
 Done when every mockup screen is reachable by tapping and matches its artboard.
 
 **M2 — Backend live, single user**
+Status 22 Dec 2026 (paused here): verified end to end on the LOCAL stack — 8 migrations, `npm run test:db` (27 pgTAP
+checks), `npm run smoke` (21 checks), `deno check` on all functions. Not deployed: the Supabase project `gearlog`
+(yyniwmcqokpbpohwufhe, eu-west-1) is paused. To resume: restore it in the dashboard → `supabase migration list` →
+`supabase db push` (5 new migrations: running_shoes, m3_schedules, ios_push_snooze, counted_rides_columns,
+explicit_grants) → `supabase functions deploy` (all six) → set APNs secrets → Secrets.xcconfig with the Team ID.
+Local stack note: `mv supabase/.temp/rest-version supabase/.temp/rest-version.bak` was needed (cached PostgREST v17.1
+has no image); `supabase link` rewrites it.
 Supabase project (EU) · migrations · deploy functions · Auth: Apple (bundle id as client id), email redirect
 `gearlog://auth/callback` · Strava sign-in and connect from the device · `LiveRepository` for every view and RPC.
 Done when you sign in with Apple, connect Strava and see your real bikes.
