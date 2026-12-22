@@ -99,6 +99,8 @@ struct PartSwap: Sendable {
     var priceCents: Int?
     var oldGoes: OldPartFate
     var saleCents: Int?
+    var date: Date = .now
+    var odometerKm: Double?
 }
 
 // MARK: - Live (Supabase)
@@ -151,6 +153,8 @@ struct LiveRepository: Repository {
         let p_price_cents: Int?
         let p_old_goes: String
         let p_sale_cents: Int?
+        let p_at: String
+        let p_odometer_km: Double?
     }
 
     private struct RecomputeRequest: Encodable {
@@ -182,7 +186,9 @@ struct LiveRepository: Repository {
                 p_new_name: swap.newName,
                 p_price_cents: swap.priceCents,
                 p_old_goes: swap.oldGoes.rawValue,
-                p_sale_cents: swap.saleCents
+                p_sale_cents: swap.saleCents,
+                p_at: Self.iso(swap.date),
+                p_odometer_km: swap.odometerKm
             )
         ).execute()
         try await recompute(swap.gearId)

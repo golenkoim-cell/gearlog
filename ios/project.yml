@@ -62,6 +62,8 @@ targets:
         UIBackgroundModes: [remote-notification, fetch]
         BGTaskSchedulerPermittedIdentifiers: [app.gearlog.refresh]
         NSCameraUsageDescription: Scan receipts to fill in the part and price.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true   # local Supabase over http in the simulator only
         SUPABASE_HOST: $(SUPABASE_HOST)
         SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
 

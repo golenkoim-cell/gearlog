@@ -23,8 +23,10 @@ npm run check:functions          # deno check on every edge function
 cd ios && xcodegen generate      # (brew install xcodegen) then open Gearlog.xcodeproj
 cd ios/Packages/GearlogKit && swift test          # model decoding + formatting tests (macOS)
 xcodebuild -project ios/Gearlog.xcodeproj -scheme Gearlog -destination 'platform=iOS Simulator,name=iPhone 17' build
-supabase start && supabase db reset               # local backend with migrations
-supabase functions serve --env-file supabase/.env.local
+supabase start -x vector,logflare && supabase db reset   # local backend (Colima: vector can't mount the socket)
+TMPDIR=$PWD/supabase/.temp/tmp supabase functions serve --no-verify-jwt   # Colima only mounts ~, not /var/folders
+npm run test:db                  # pgTAP: every RPC the app calls + RLS isolation (supabase/tests/)
+npm run smoke                    # sign up, build a bike, every app-data view and write, against the local stack
 ```
 
 ## Read before building
@@ -58,7 +60,9 @@ supabase functions serve --env-file supabase/.env.local
   44 pt targets, Reduce Motion respected.
 - **Secrets never in the app.** Only `SUPABASE_HOST` + anon key ship. Strava client secret, service-role key and the
   APNs `.p8` key are Supabase secrets. Strava tokens live in `provider_tokens` (service-role only).
-- **RLS on every new table**, policy `user_id = (select auth.uid())`.
+- **RLS on every new table**, policy `user_id = (select auth.uid())`, AND explicit grants (`grant select, insert,
+  update, delete … to authenticated`) — new tables get no privileges by default (20261222000000_explicit_grants).
+- Views built with `select *` freeze their column list: re-create them when the base table gains a column.
 - Reference screens to copy patterns from: `GarageView`, `PartView`, `CostView`.
 
 ## Definition of done (per screen)

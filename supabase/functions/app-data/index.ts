@@ -47,7 +47,9 @@ Deno.serve(async (req) => {
     if (!build[view]) return json({ error: `unknown view ${view}` }, 400);
     return json(tidy(build[view]()));
   } catch (e) {
-    const message = e instanceof Error ? e.message : String(e);
+    // PostgREST errors are plain objects ({ message, code, details }), not Error instances.
+    const message = e instanceof Error ? e.message : ((e as { message?: string })?.message ?? JSON.stringify(e));
+    console.error('app-data', view, message);
     return json({ error: message }, /not found|not active/.test(message) ? 404 : 500);
   }
 });

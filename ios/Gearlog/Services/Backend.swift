@@ -11,7 +11,10 @@ enum Backend {
         !host.isEmpty && !anonKey.isEmpty && !host.contains("YOUR_")
     }
 
-    static var url: URL { URL(string: "https://\(isConfigured ? host : "localhost")")! }
+    /// Local Supabase (`supabase start`, host 127.0.0.1:54321) is plain http; everything else https.
+    static var isLocal: Bool { host.hasPrefix("127.0.0.1") || host.hasPrefix("localhost") }
+
+    static var url: URL { URL(string: "\(isLocal ? "http" : "https")://\(isConfigured ? host : "localhost")")! }
 
     static let client = SupabaseClient(supabaseURL: url, supabaseKey: anonKey)
 

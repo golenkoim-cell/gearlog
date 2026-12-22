@@ -192,7 +192,9 @@ private struct LogForm: View {
                         newName: newName.trimmingCharacters(in: .whitespaces),
                         priceCents: cents(price),
                         oldGoes: oldGoes,
-                        saleCents: oldGoes == .sold ? cents(salePrice) : nil
+                        saleCents: oldGoes == .sold ? cents(salePrice) : nil,
+                        date: date,
+                        odometerKm: Calendar.current.isDateInToday(date) ? data.odometerKm : nil
                     ))
                 case .service, .check:
                     try await repo.logService(ServiceEntry(
