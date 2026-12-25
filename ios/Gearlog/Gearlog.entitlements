@@ -10,7 +10,7 @@
 	</array>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.gearlog</string>
+		<string>group.app.gearlog.Gearlog</string>
 	</array>
 </dict>
 </plist>

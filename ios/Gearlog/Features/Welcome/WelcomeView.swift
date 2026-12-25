@@ -1,9 +1,13 @@
 // Mockup: mockups/ios-Welcome.dc.html — Sign in with Apple first, Strava second, email as fallback.
+// Sign in with Apple is postponed (25 Dec 2026): hidden behind `appleSignInEnabled`. Strava and email only for now.
 import AuthenticationServices
 import SwiftUI
 import GearlogKit
 
 struct WelcomeView: View {
+    /// Postponed — flip to true to bring back Sign in with Apple (AuthService.completeApple is kept).
+    static let appleSignInEnabled = false
+
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
@@ -26,14 +30,16 @@ struct WelcomeView: View {
             Spacer()
 
             VStack(spacing: 12) {
-                SignInWithAppleButton(.signIn) { request in
-                    model.auth?.prepare(request)
-                } onCompletion: { result in
-                    Task { await run { try await model.auth?.completeApple(result) } }
+                if Self.appleSignInEnabled {
+                    SignInWithAppleButton(.signIn) { request in
+                        model.auth?.prepare(request)
+                    } onCompletion: { result in
+                        Task { await run { try await model.auth?.completeApple(result) } }
+                    }
+                    .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                    .frame(height: 54)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
-                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                .frame(height: 54)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
 
                 Button {
                     Task { await signInWithStrava() }

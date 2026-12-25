@@ -4,7 +4,7 @@ import Foundation
 
 public enum WidgetStore {
     /// Must match the App Group in both targets' entitlements (ios/project.yml).
-    public static let appGroup = "group.app.gearlog"
+    public static let appGroup = "group.app.gearlog.Gearlog"
     static let key = "widget-data.v1"
 
     public static func save(_ data: WidgetData) {

@@ -25,6 +25,15 @@ checks), `npm run smoke` (21 checks), `deno check` on all functions. Not deploye
 (yyniwmcqokpbpohwufhe, eu-west-1) is paused. To resume: restore it in the dashboard → `supabase migration list` →
 `supabase db push` (5 new migrations: running_shoes, m3_schedules, ios_push_snooze, counted_rides_columns,
 explicit_grants) → `supabase functions deploy` (all six) → set APNs secrets → Secrets.xcconfig with the Team ID.
+Status 25 Dec 2026: project restored; `supabase db push` applied all 5 migrations (8/8 remote); all six functions
+deployed. `ios/Config/Secrets.xcconfig` (git-ignored) points at the live project. Still to do: `GEARLOG_TEAM_ID`,
+APNs secrets (APNS_KEY_P8, APNS_KEY_ID, APNS_TEAM_ID, APNS_BUNDLE_ID), Auth redirect URLs (
+`gearlog://auth/callback`, `gearlog://connect`) in the dashboard, then sign in on the device. `APP_ORIGIN` is a web-era secret (CORS + web
+redirect only); `STRAVA_SUBSCRIPTION_ID` arrives with M3.
+Sign in with Apple is postponed: the Welcome button is hidden (`WelcomeView.appleSignInEnabled = false`); sign in with
+Strava or email. M2 is done when Strava sign-in on the device shows real bikes.
+25 Dec 2026, later: the device build signs in against the live project and shows the bike saved by the web app.
+The App Group is now `group.app.gearlog.Gearlog`: `group.app.gearlog` belongs to another team.
 Local stack note: `mv supabase/.temp/rest-version supabase/.temp/rest-version.bak` was needed (cached PostgREST v17.1
 has no image); `supabase link` rewrites it.
 Supabase project (EU) · migrations · deploy functions · Auth: Apple (bundle id as client id), email redirect

@@ -49,7 +49,7 @@ targets:
       properties:
         com.apple.developer.applesignin: [Default]
         aps-environment: development
-        com.apple.security.application-groups: [group.app.gearlog]
+        com.apple.security.application-groups: [group.app.gearlog.Gearlog]
     info:
       path: Gearlog/Info.plist
       properties:
@@ -82,7 +82,7 @@ targets:
     entitlements:
       path: GearlogWidgets/GearlogWidgets.entitlements
       properties:
-        com.apple.security.application-groups: [group.app.gearlog]
+        com.apple.security.application-groups: [group.app.gearlog.Gearlog]
     info:
       path: GearlogWidgets/Info.plist
       properties:
